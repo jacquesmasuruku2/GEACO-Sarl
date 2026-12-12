@@ -31,7 +31,7 @@ export function Services() {
         ]}
         title={t('services.title')}
         lead={t('services.lead')}
-        heroImage="https://images.unsplash.com/photo-1545558014-8692077e9b5c?auto=format&fit=crop&w=1800&q=80"
+        heroImage="/media/geaco/geaco-construction-hero.png"
       />
 
       <section className="section">

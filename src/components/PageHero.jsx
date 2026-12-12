@@ -2,7 +2,7 @@ import { Fragment } from 'react'
 import { Link } from 'react-router-dom'
 
 /**
- * Hero type pages expertises VINCI : fil d’Ariane, titre, chapô sur image + dégradé bleu/rouge.
+ * Hero éditorial partagé : fil d’Ariane, titre, chapô et visuel de page.
  * @param {{ immersive?: boolean, heroImage?: string, actions?: import('react').ReactNode }} props
  */
 export function PageHero({ title, lead, breadcrumbItems, immersive = true, heroImage, actions, children, className = '' }) {

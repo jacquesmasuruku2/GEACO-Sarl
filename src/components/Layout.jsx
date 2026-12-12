@@ -23,7 +23,7 @@ export function Layout() {
     <>
       <JsonLdOrganization />
       <Header />
-      <main className="site-main">
+      <main className={`site-main${pathname === '/' ? ' site-main--home' : ''}`}>
         <div key={pathname} className={`page-transition page-transition--from-${direction}`}>
           <Outlet />
         </div>

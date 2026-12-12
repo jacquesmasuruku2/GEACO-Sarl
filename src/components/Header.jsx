@@ -94,7 +94,7 @@ export function Header() {
   const navLabel = (key) => formatNavLabel(t(key), locale)
 
   return (
-    <header className="site-header">
+    <header className={`site-header${location.pathname === '/' ? ' site-header--home' : ''}`}>
       <div className="site-topbar">
         <div className="site-topbar__inner">
           <span className="site-topbar__region">{t('header.regionLine')}</span>
@@ -205,6 +205,8 @@ export function Header() {
             </div>
           </div>
 
+          <NavLink to="/offres">{navLabel('nav.offers')}</NavLink>
+
           <div className={`nav-dropdown${resourcesActive ? ' nav-dropdown--active' : ''}`}>
             <button type="button" className="nav-dropdown__trigger" aria-haspopup="true">
               {navLabel('nav.resources')}
@@ -215,9 +217,6 @@ export function Header() {
             <div className="nav-dropdown__panel" role="menu">
               <Link className="nav-dropdown__link" to="/blog" role="menuitem">
                 {navLabel('nav.blog')}
-              </Link>
-              <Link className="nav-dropdown__link" to="/formations" role="menuitem">
-                {navLabel('nav.formations')}
               </Link>
               <Link className="nav-dropdown__link" to="/galerie" role="menuitem">
                 {navLabel('nav.gallery')}
@@ -286,6 +285,10 @@ export function Header() {
           ) : null}
         </div>
 
+        <NavLink to="/offres" onClick={closeAll}>
+          {navLabel('nav.offers')}
+        </NavLink>
+
         <div className="nav-mobile__group">
           <button
             type="button"
@@ -349,9 +352,6 @@ export function Header() {
             <div className="nav-mobile__sub">
               <NavLink to="/blog" onClick={closeAll}>
                 {navLabel('nav.blog')}
-              </NavLink>
-              <NavLink to="/formations" onClick={closeAll}>
-                {navLabel('nav.formations')}
               </NavLink>
               <NavLink to="/galerie" onClick={closeAll}>
                 {navLabel('nav.gallery')}

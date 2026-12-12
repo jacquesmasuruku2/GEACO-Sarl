@@ -42,7 +42,7 @@ export function Footer() {
           />
         </div>
 
-        <nav className="site-footer__col" aria-label={t('footer.expertiseTitle')}>
+        <nav className="site-footer__col site-footer__col--expertise" aria-label={t('footer.expertiseTitle')}>
           <h3>{t('footer.expertiseTitle')}</h3>
           <ul>
             {PILLAR_ROUTES.map(({ slug, detailKey }) => (
@@ -63,7 +63,7 @@ export function Footer() {
           </ul>
         </nav>
 
-        <nav className="site-footer__col" aria-label={t('footer.exploreTitle')}>
+        <nav className="site-footer__col site-footer__col--explore" aria-label={t('footer.exploreTitle')}>
           <h3>{t('footer.exploreTitle')}</h3>
           <ul>
             <li>
@@ -79,7 +79,7 @@ export function Footer() {
               <Link to="/blog">{nav('nav.blog')}</Link>
             </li>
             <li>
-              <Link to="/formations">{nav('nav.formations')}</Link>
+              <Link to="/offres">{nav('nav.offers')}</Link>
             </li>
             <li>
               <Link to="/galerie">{nav('nav.gallery')}</Link>

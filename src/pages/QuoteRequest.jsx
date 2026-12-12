@@ -35,9 +35,7 @@ export function QuoteRequest() {
 
           <div className="quote-page-layout">
             <div className="quote-form-shell">
-              <span className="quote-form-shell__accent" aria-hidden="true" />
               <header className="quote-form-shell__head">
-                <p className="quote-form-shell__eyebrow">{t('brand.short')}</p>
                 <h2 className="quote-form-shell__title">{t('quote.formTitle')}</h2>
                 <p className="quote-form-shell__intro">{t('quote.formIntro')}</p>
               </header>

@@ -178,8 +178,8 @@ export function FormationsAdmin() {
       ) : null}
       <p className="admin-muted">
         Ici vous créez, éditez et publiez les offres affichées sur{' '}
-        <Link to="/formations" target="_blank" rel="noreferrer">
-          /formations
+        <Link to="/offres" target="_blank" rel="noreferrer">
+          /offres
         </Link>
         . Chaque offre a une URL partageable <code>/formations/votre-slug</code>. Pour chaque fiche :
         image, texte, dates, statut d’inscription, puis cochez <strong>Publié sur le site</strong> et

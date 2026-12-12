@@ -22,7 +22,7 @@ export function formationStatusLabel(status, t) {
 
 export function formationPath(slug) {
   const s = String(slug ?? '').trim()
-  return s ? `/formations/${s}` : '/formations'
+  return s ? `/formations/${s}` : '/offres'
 }
 
 export function formationSeoDescription(formation) {

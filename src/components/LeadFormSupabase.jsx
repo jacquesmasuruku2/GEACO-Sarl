@@ -102,11 +102,9 @@ export function LeadFormSupabase({ source, redirectTo }) {
 
   if (!isSupabaseConfigured || !supabase) {
     return (
-      <div className="admin-card" style={{ padding: '1rem' }}>
-        <p className="admin-error" style={{ margin: 0 }}>
-          {t('forms.supabaseNotConfigured')}
-        </p>
-      </div>
+      <p className="admin-error form-error-notice" role="alert">
+        {t('forms.supabaseNotConfigured')}
+      </p>
     )
   }
 

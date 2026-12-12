@@ -11,6 +11,7 @@ import { PersonnelAdmin } from './editors/PersonnelAdmin'
 import { ServiceCardsAdmin } from './editors/ServiceCardsAdmin'
 import { GalleryAdmin } from './editors/GalleryAdmin'
 import { FormationsAdmin } from './editors/FormationsAdmin'
+import { JobOffersAdmin } from './editors/JobOffersAdmin'
 import {
   ContactMessagesAdmin,
   QuoteMessagesAdmin,
@@ -97,6 +98,13 @@ function PanelIcon({ name }) {
       </svg>
     )
   }
+  if (name === 'jobOffers') {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M9 5V3h6v2h5a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5Zm2 0h2V4h-2v1ZM4 9v10h16V9h-5v2h-6V9H4Zm7 0v1h2V9h-2Z" />
+      </svg>
+    )
+  }
   if (name === 'cardApps' || name === 'cards') {
     return (
       <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -172,8 +180,14 @@ export function AdminPanel() {
       {
         id: 'formations',
         label: 'Formations',
-        description: 'Créer, éditer, illustrer et publier les offres sur /formations.',
+        description: 'Créer, éditer, illustrer et publier les formations visibles sur /offres.',
         render: FormationsAdmin,
+      },
+      {
+        id: 'jobOffers',
+        label: 'Offres d’emploi',
+        description: 'Publier des offres d’emploi avec image et document PDF facultatif.',
+        render: JobOffersAdmin,
       },
       { id: 'personnel', label: 'Équipe', description: 'Fiches équipe, rôles et réseaux.', render: PersonnelAdmin },
       {

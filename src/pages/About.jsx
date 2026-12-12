@@ -61,13 +61,12 @@ export function About() {
         heroImage="/media/geaco/about-us.webp"
       />
 
-      <section className="section about-page" aria-labelledby="about-identity-title">
+      <section className="section about-page about-page--identity" aria-labelledby="about-identity-title">
         <div className="container about-page__wrap">
           <header className="about-block__head">
             <h2 id="about-identity-title">{t('about.identityTitle')}</h2>
             <p>{t('about.identityLead')}</p>
           </header>
-
           <dl className="about-identity">
             {identityRows.map((row) => (
               <div className="about-identity__row" key={row.label}>
@@ -77,9 +76,16 @@ export function About() {
             ))}
           </dl>
           <p className="about-identity__note">{t('about.registrationNote')}</p>
+        </div>
+      </section>
 
-          <header className="about-block__head about-block__head--spaced about-team__head">
-            <h2>{t('about.officesTitle')}</h2>
+      <section
+        className="section about-page about-page--offices section--muted"
+        aria-labelledby="about-offices-title"
+      >
+        <div className="container about-page__wrap">
+          <header className="about-block__head">
+            <h2 id="about-offices-title">{t('about.officesTitle')}</h2>
             <p>{t('about.officesLead')}</p>
           </header>
           <ul className="about-offices">
@@ -90,58 +96,83 @@ export function About() {
               </li>
             ))}
           </ul>
+        </div>
+      </section>
 
-          <header className="about-block__head about-block__head--spaced">
-            <h2>{t('about.objectTitle')}</h2>
+      <section
+        className="section about-page about-page--purpose"
+        aria-labelledby="about-purpose-title"
+      >
+        <div className="container about-page__wrap">
+          <header className="about-block__head">
+            <h2 id="about-purpose-title">{t('about.objectTitle')}</h2>
           </header>
           <ul className="about-list">
             {safeObject.map((item) => (
               <li key={item}>{item}</li>
             ))}
           </ul>
+        </div>
+      </section>
 
-          <div className="about-split about-block__head--spaced">
-            <div>
-              <h2>{t('about.valuesTitle')}</h2>
+      <section
+        className="section about-page about-page--principles section--muted"
+        aria-label={locale === 'en' ? 'Values and approach' : 'Valeurs et approche'}
+      >
+        <div className="container about-page__wrap">
+          <div className="about-split">
+            <article className="about-info-card">
+              <header className="about-block__head">
+                <h2>{t('about.valuesTitle')}</h2>
+              </header>
               <ul className="about-list">
                 {safeValues.map((item) => (
                   <li key={item}>{item}</li>
                 ))}
               </ul>
-            </div>
-            <div>
-              <h2>{t('about.approachTitle')}</h2>
+            </article>
+            <article className="about-info-card">
+              <header className="about-block__head">
+                <h2>{t('about.approachTitle')}</h2>
+              </header>
               <p className="about-prose">{t('about.approachText')}</p>
-            </div>
+            </article>
           </div>
+        </div>
+      </section>
 
-          <section className="section section--deep about-method" aria-labelledby="about-method-title">
-            <div className="container">
-              <div className="section__head section__head--wide">
-                <p className="section-kicker" style={{ color: '#7dd3fc' }}>
-                  {locale === 'en' ? 'Method' : 'Méthode'}
-                </p>
-                <h2 id="about-method-title" className="section__title">
-                  {t('home.methodTitle')}
-                </h2>
-                <p>{t('home.methodLead')}</p>
-              </div>
-              <ol className="method-steps">
-                {safeMethod.map((step, index) => (
-                  <li className="method-steps__item" key={step.title}>
-                    <span className="method-steps__index" aria-hidden="true">
-                      {String(index + 1).padStart(2, '0')}
-                    </span>
-                    <h3>{step.title}</h3>
-                    <p>{step.text}</p>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </section>
+      <section className="section section--deep about-method" aria-labelledby="about-method-title">
+        <div className="container">
+          <div className="section__head section__head--wide">
+            <p className="section-kicker">
+              {locale === 'en' ? 'Method' : 'Méthode'}
+            </p>
+            <h2 id="about-method-title" className="section__title">
+              {t('home.methodTitle')}
+            </h2>
+            <p>{t('home.methodLead')}</p>
+          </div>
+          <ol className="method-steps">
+            {safeMethod.map((step, index) => (
+              <li className="method-steps__item" key={step.title}>
+                <span className="method-steps__index" aria-hidden="true">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
 
-          <header className="about-block__head about-block__head--spaced">
-            <h2>{hasDatabaseMembers ? t('personnel.expertsTitle') : t('about.teamTitle')}</h2>
+      <section
+        className="section about-page about-page--team"
+        aria-labelledby="about-team-title"
+      >
+        <div className="container about-page__wrap">
+          <header className="about-block__head">
+            <h2 id="about-team-title">{hasDatabaseMembers ? t('personnel.expertsTitle') : t('about.teamTitle')}</h2>
             <p>{hasDatabaseMembers ? t('personnel.expertsLead') : t('about.teamLead')}</p>
           </header>
           {personnelError ? (
@@ -149,7 +180,7 @@ export function About() {
               {t('personnel.loadError')}: {personnelError.message}
             </p>
           ) : null}
-          <div className="personnel-grid personnel-grid--compact">
+          <div className="personnel-grid personnel-grid--compact about-team-grid">
             {displayedMembers.map((member) => {
               const profileSlug = String(member.slug || '').trim() || slugifyPersonnel(member.name)
               return (
@@ -173,68 +204,77 @@ export function About() {
               )
             })}
           </div>
+        </div>
+      </section>
 
-          <section className="about-partners" aria-labelledby="about-partners-title">
-            <header className="about-block__head about-block__head--spaced">
-              <h2 id="about-partners-title">{t('about.partnersTitle')}</h2>
-              <p>{t('about.partnersLead')}</p>
-            </header>
+      <section
+        className="section about-page about-page--partners section--muted"
+        aria-labelledby="about-partners-title"
+      >
+        <div className="container about-page__wrap">
+          <header className="about-block__head">
+            <h2 id="about-partners-title">{t('about.partnersTitle')}</h2>
+            <p>{t('about.partnersLead')}</p>
+          </header>
 
-            {partnersError ? (
-              <p className="about-prose" role="alert">
-                {t('partnerships.loadError')}: {partnersError.message}
-              </p>
-            ) : null}
-            {partnersLoading ? <p className="about-prose">{t('partnerships.loading')}</p> : null}
-            {!partnersLoading && !partnersError && partners.length ? (
-              <div className="about-partners__grid">
-                {partners.map((partner) => {
-                  const website = normalizeExternalUrl(partner.website_url)
-                  const initials = String(partner.name ?? '')
-                    .trim()
-                    .split(/\s+/)
-                    .slice(0, 2)
-                    .map((part) => part[0] ?? '')
-                    .join('')
-                    .toUpperCase()
-                  const description = String(
-                    partner.partnership_motive || partner.notes || partner.subtitle || '',
-                  ).trim()
+          {partnersError ? (
+            <p className="about-prose" role="alert">
+              {t('partnerships.loadError')}: {partnersError.message}
+            </p>
+          ) : null}
+          {partnersLoading ? <p className="about-prose">{t('partnerships.loading')}</p> : null}
+          {!partnersLoading && !partnersError && partners.length ? (
+            <div className="about-partners__grid">
+              {partners.map((partner) => {
+                const website = normalizeExternalUrl(partner.website_url)
+                const initials = String(partner.name ?? '')
+                  .trim()
+                  .split(/\s+/)
+                  .slice(0, 2)
+                  .map((part) => part[0] ?? '')
+                  .join('')
+                  .toUpperCase()
+                const description = String(
+                  partner.partnership_motive || partner.notes || partner.subtitle || '',
+                ).trim()
 
-                  return (
-                    <article className="about-partner-card" key={partner.id}>
-                      <div className="about-partner-card__logo" aria-hidden="true">
-                        {partner.logo_url ? (
-                          <img src={String(partner.logo_url).trim()} alt="" loading="lazy" decoding="async" />
-                        ) : (
-                          <span>{initials}</span>
-                        )}
-                      </div>
-                      <div className="about-partner-card__body">
-                        <h3>{partner.name}</h3>
-                        {partner.subtitle ? <p className="about-partner-card__subtitle">{partner.subtitle}</p> : null}
-                        {description ? <p>{description}</p> : null}
-                        {website ? (
-                          <a href={website} target="_blank" rel="noreferrer noopener">
-                            {t('partnerships.visitWebsite')}
-                          </a>
-                        ) : null}
-                      </div>
-                    </article>
-                  )
-                })}
-              </div>
-            ) : null}
-            {!partnersLoading && !partnersError && !partners.length ? (
-              <p className="about-prose">{t('partnerships.activeEmpty')}</p>
-            ) : null}
-            <div className="about-partners__footer">
-              <Link className="btn btn--primary" to="/partenariats">
-                {t('about.partnersCta')}
-              </Link>
+                return (
+                  <article className="about-partner-card" key={partner.id}>
+                    <div className="about-partner-card__logo" aria-hidden="true">
+                      {partner.logo_url ? (
+                        <img src={String(partner.logo_url).trim()} alt="" loading="lazy" decoding="async" />
+                      ) : (
+                        <span>{initials}</span>
+                      )}
+                    </div>
+                    <div className="about-partner-card__body">
+                      <h3>{partner.name}</h3>
+                      {partner.subtitle ? <p className="about-partner-card__subtitle">{partner.subtitle}</p> : null}
+                      {description ? <p>{description}</p> : null}
+                      {website ? (
+                        <a href={website} target="_blank" rel="noreferrer noopener">
+                          {t('partnerships.visitWebsite')}
+                        </a>
+                      ) : null}
+                    </div>
+                  </article>
+                )
+              })}
             </div>
-          </section>
+          ) : null}
+          {!partnersLoading && !partnersError && !partners.length ? (
+            <p className="about-prose">{t('partnerships.activeEmpty')}</p>
+          ) : null}
+          <div className="about-partners__footer">
+            <Link className="btn btn--primary" to="/partenariats">
+              {t('about.partnersCta')}
+            </Link>
+          </div>
+        </div>
+      </section>
 
+      <section className="section about-page about-page--closing">
+        <div className="container about-page__wrap">
           <div className="about-page__links">
             <Link className="btn btn--outline" to="/mentions-legales">
               {t('about.legalLink')}

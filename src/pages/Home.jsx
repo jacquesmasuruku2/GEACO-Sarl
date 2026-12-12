@@ -157,33 +157,20 @@ export function Home() {
         aria-label={locale === 'en' ? 'GEACO presentation' : 'Présentation de GEACO'}
         aria-roledescription="carousel"
       >
-        <div className="home-hero-immersive__media" aria-hidden="true">
-          {heroSlides.map((slide, index) => (
-            <img
-              key={slide}
-              src={slide}
-              alt=""
-              loading={index === 0 ? 'eager' : 'lazy'}
-              decoding="async"
-              fetchPriority={index === 0 ? 'high' : 'auto'}
-              className={index === activeHeroSlide ? 'is-active' : ''}
-            />
-          ))}
-          <div className="home-hero-immersive__veil" />
-        </div>
         <div className="container home-hero-immersive__inner">
-          <p className="home-hero-immersive__eyebrow">{t('brand.short')}</p>
-          <h1>{t('home.heroTitle')}</h1>
-          <p className="home-hero-immersive__lead">{t('home.heroLead')}</p>
-          <div className="page-hero__actions">
-            <Link className="btn btn--on-dark" to="/domaines">
-              {t('home.ctaExpertises')}
-            </Link>
-            <Link className="btn btn--ghost-on-dark" to="/devis">
-              {t('home.ctaQuote')}
-            </Link>
-          </div>
-          <div className="home-hero-immersive__controls">
+          <div className="home-hero-immersive__content">
+            <p className="home-hero-immersive__eyebrow">{t('brand.short')}</p>
+            <h1>{t('home.heroTitle')}</h1>
+            <p className="home-hero-immersive__lead">{t('home.heroLead')}</p>
+            <div className="page-hero__actions">
+              <Link className="btn btn--on-dark" to="/domaines">
+                {t('home.ctaExpertises')}
+              </Link>
+              <Link className="btn btn--ghost-on-dark" to="/devis">
+                {t('home.ctaQuote')}
+              </Link>
+            </div>
+            <div className="home-hero-immersive__controls">
               <div
                 className="home-hero-immersive__indicators"
                 role="group"
@@ -231,6 +218,37 @@ export function Home() {
                   <span aria-hidden="true">→</span>
                 </button>
               </div>
+            </div>
+          </div>
+
+          <div className="home-hero-immersive__visual" aria-hidden="true">
+            <div className="home-hero-immersive__media">
+              {heroSlides.map((slide, index) => (
+                <img
+                  key={slide}
+                  src={slide}
+                  alt=""
+                  loading={index === 0 ? 'eager' : 'lazy'}
+                  decoding="async"
+                  fetchPriority={index === 0 ? 'high' : 'auto'}
+                  className={index === activeHeroSlide ? 'is-active' : ''}
+                />
+              ))}
+              <div className="home-hero-immersive__veil" />
+            </div>
+            <div className="home-hero-immersive__photo-card">
+              <img
+                src={heroSlides[(activeHeroSlide + 1) % heroSlides.length]}
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+              <span>{locale === 'en' ? 'On the ground in North Kivu' : 'Au cœur du Nord-Kivu'}</span>
+            </div>
+            <div className="home-hero-immersive__badge">
+              <strong>03</strong>
+              <span>{locale === 'en' ? 'areas of expertise' : 'domaines d’expertise'}</span>
+            </div>
           </div>
         </div>
       </section>
@@ -352,8 +370,8 @@ export function Home() {
           ) : null}
 
           <p className="home-trainings__all">
-            <Link className="btn btn--outline" to="/formations">
-              {t('formations.backToList')}
+            <Link className="btn btn--outline" to="/offres">
+              {t('offers.viewAll')}
             </Link>
           </p>
         </div>

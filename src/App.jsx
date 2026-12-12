@@ -20,6 +20,8 @@ import { PersonnelDetail } from './pages/PersonnelDetail'
 import { Gallery } from './pages/Gallery'
 import { Formations } from './pages/Formations'
 import { FormationDetail } from './pages/FormationDetail'
+import { Offers } from './pages/Offers'
+import { JobOfferDetail } from './pages/JobOfferDetail'
 import { CardApplication } from './pages/CardApplication'
 import { AuthAdmin } from './pages/admin/AuthAdmin'
 import { AdminPanel } from './pages/admin/AdminPanel'
@@ -47,6 +49,8 @@ export default function App() {
           <Route path="/personnel" element={<Personnel />} />
           <Route path="/galerie" element={<Gallery />} />
           <Route path="/gallery" element={<Gallery />} />
+          <Route path="/offres/emploi/:slug" element={<JobOfferDetail />} />
+          <Route path="/offres" element={<Offers />} />
           <Route path="/blog/:slug" element={<BlogPost />} />
           <Route path="/blog" element={<Blog />} />
           <Route path="/services/solution-cafe" element={<Navigate to="/projets/solution-cafe" replace />} />

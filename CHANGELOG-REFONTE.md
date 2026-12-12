@@ -72,3 +72,9 @@ Passer d’une vitrine généraliste à une plateforme orientée **domaines d’
 - Sections profondes pour la méthode, footer sombre
 - Pas de copie de marque Cardano
 
+## Mise à jour du design (inspiration XTRA — 12 déc. 2026)
+- En-tête anthracite et CTA jaune sur l’ensemble des pages publiques
+- Héros éditoriaux avec texte à gauche et photos GEACO à droite
+- Surfaces claires, cartes arrondies et accent jaune pour les interactions
+- Contenus, logo et photos GEACO conservés ; inspiration limitée au système visuel
+

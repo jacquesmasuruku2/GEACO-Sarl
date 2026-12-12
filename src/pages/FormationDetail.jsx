@@ -55,7 +55,7 @@ export function FormationDetail() {
             {t('formations.loadError')}
           </p>
           <p>
-            <Link to="/formations">{t('formations.backToList')}</Link>
+            <Link to="/offres">{t('offers.backToOffers')}</Link>
           </p>
         </div>
       </section>
@@ -116,7 +116,7 @@ export function FormationDetail() {
           <nav className="breadcrumb formation-article__breadcrumb" aria-label="Fil d’Ariane">
             <Link to="/">{t('nav.home')}</Link>
             <span className="breadcrumb__sep">›</span>
-            <Link to="/formations">{t('formations.title')}</Link>
+            <Link to="/offres">{t('nav.offers')}</Link>
             <span className="breadcrumb__sep">›</span>
             <span aria-current="page">{row.title}</span>
           </nav>
@@ -152,8 +152,8 @@ export function FormationDetail() {
             <button type="button" className="btn btn--outline" onClick={copyShareLink}>
               {t('formations.copyLink')}
             </button>
-            <Link className="btn btn--ghost" to="/formations">
-              {t('formations.backToList')}
+            <Link className="btn btn--ghost" to="/offres">
+              {t('offers.backToOffers')}
             </Link>
           </footer>
         </div>
