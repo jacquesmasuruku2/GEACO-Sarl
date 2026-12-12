@@ -74,7 +74,15 @@ export function JobOfferDetail() {
             <h1>{row.title}</h1>
             {row.summary ? <p className="job-offer-article__summary">{row.summary}</p> : null}
             <ul className="job-offer-article__meta">
-              {row.location ? <li>{row.location}</li> : null}
+                {row.location ? (
+                  <li>{t('offers.workLocation')}: {row.location}</li>
+                ) : null}
+                {row.competency_domain ? (
+                  <li>{t('offers.competencyDomain')}: {row.competency_domain}</li>
+                ) : null}
+                {row.required_experience ? (
+                  <li>{t('offers.requiredExperience')}: {row.required_experience}</li>
+                ) : null}
               {row.employment_type ? <li>{row.employment_type}</li> : null}
               {deadline ? <li>{t('offers.deadline')}: {deadline}</li> : null}
             </ul>

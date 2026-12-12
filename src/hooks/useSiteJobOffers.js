@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { supabase } from '../lib/supabase'
 
 const JOB_OFFER_SELECT =
-  'id,slug,locale,title,summary,description,location,employment_type,closes_on,image_url,attachment_url,sort_order,created_at'
+  'id,slug,locale,title,summary,description,location,competency_domain,required_experience,employment_type,closes_on,image_url,attachment_url,sort_order,created_at'
 
 /**
  * Offres d'emploi publiées pour la page publique /offres.

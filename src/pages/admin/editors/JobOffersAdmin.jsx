@@ -18,7 +18,7 @@ function slugify(value) {
 
 function migrationMessage(message) {
   return message.includes('site_job_offers')
-    ? `${message} — Appliquez la migration 028 (offres d’emploi) dans Supabase.`
+    ? `${message} — Appliquez les migrations 028 et 029 (offres d’emploi) dans Supabase.`
     : message
 }
 
@@ -66,6 +66,8 @@ export function JobOffersAdmin() {
         summary: '',
         description: '',
         location: '',
+        competency_domain: '',
+        required_experience: '',
         employment_type: '',
         closes_on: null,
         image_url: null,
@@ -91,8 +93,18 @@ export function JobOffersAdmin() {
     }
     const title = String(row.title ?? '').trim()
     const slug = String(row.slug ?? '').trim() || slugify(title)
+    const location = String(row.location ?? '').trim()
+    const competencyDomain = String(row.competency_domain ?? '').trim()
+    const requiredExperience = String(row.required_experience ?? '').trim()
+    const description = String(row.description ?? '').trim()
     if (title.length < 2 || slug.length < 2) {
       setError('Le titre et le slug doivent contenir au moins deux caractères.')
+      return
+    }
+    if (row.published && (!location || !competencyDomain || !requiredExperience || !description)) {
+      setError(
+        'Pour publier, renseignez le lieu de travail, le domaine de compétence, l’expérience exigée et la description.',
+      )
       return
     }
 
@@ -105,8 +117,10 @@ export function JobOffersAdmin() {
         slug,
         locale: row.locale === 'en' ? 'en' : 'fr',
         summary: String(row.summary ?? '').trim() || null,
-        description: String(row.description ?? ''),
-        location: String(row.location ?? '').trim() || null,
+        description,
+        location: location || null,
+        competency_domain: competencyDomain || null,
+        required_experience: requiredExperience || null,
         employment_type: String(row.employment_type ?? '').trim() || null,
         closes_on: row.closes_on || null,
         image_url: String(row.image_url ?? '').trim() || null,
@@ -273,10 +287,34 @@ export function JobOffersAdmin() {
                   />
                 </label>
                 <label>
-                  Lieu
+                  Lieu de travail
                   <input
                     value={row.location ?? ''}
                     onChange={(event) => updateLocal(row.id, { location: event.target.value })}
+                    placeholder="Ex. Goma, Nord-Kivu"
+                    required={Boolean(row.published)}
+                  />
+                </label>
+                <label>
+                  Domaine de compétence
+                  <input
+                    value={row.competency_domain ?? ''}
+                    onChange={(event) =>
+                      updateLocal(row.id, { competency_domain: event.target.value })
+                    }
+                    placeholder="Ex. Agronomie, génie civil, WASH"
+                    required={Boolean(row.published)}
+                  />
+                </label>
+                <label>
+                  Expérience exigée
+                  <input
+                    value={row.required_experience ?? ''}
+                    onChange={(event) =>
+                      updateLocal(row.id, { required_experience: event.target.value })
+                    }
+                    placeholder="Ex. 3 ans minimum dans un poste similaire"
+                    required={Boolean(row.published)}
                   />
                 </label>
                 <label>

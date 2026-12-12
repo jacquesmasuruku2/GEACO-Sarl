@@ -825,6 +825,8 @@ html.site-header-topbar-hidden .site-topbar {
 
 /* Hero « plain » (secours) */
 .page-hero--plain {
+  position: relative;
+  overflow: hidden;
   background: var(--color-bg-muted);
   border-bottom: 1px solid var(--color-border);
   padding: var(--space-lg) 0 var(--space-xl);
@@ -846,6 +848,46 @@ html.site-header-topbar-hidden .site-topbar {
   max-width: var(--max-text);
   font-size: 1.125rem;
   line-height: 1.6;
+}
+
+.page-hero--plain .page-hero__inner,
+.page-hero--immersive .page-hero__inner,
+.formation-article__header,
+.project-article__header,
+.job-offer-article__header {
+  position: relative;
+  isolation: isolate;
+}
+
+.page-hero--plain .page-hero__inner::before,
+.page-hero--immersive .page-hero__inner::before,
+.home-hero-immersive::before,
+.formation-article__header::before,
+.project-article__header::before,
+.job-offer-article__header::before {
+  content: 'GEACO';
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: 0;
+  color: rgba(255, 255, 255, 0.055);
+  font-family: var(--font-display);
+  font-size: clamp(5rem, 13vw, 12rem);
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: -0.08em;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  transform: translateY(-50%);
+}
+
+.page-hero--plain .page-hero__inner::before,
+.formation-article__header::before,
+.project-article__header::before,
+.job-offer-article__header::before {
+  color: rgba(21, 83, 61, 0.06);
 }
 
 /* Hero immersif (type VINCI : image + dégradé bleu / touche rouge) */
@@ -1560,6 +1602,25 @@ html.site-header-topbar-hidden .site-topbar {
   background: #292929;
   color: #aeb4b8;
   margin-top: 0;
+}
+
+.site-footer::before {
+  content: 'GEACO';
+  position: absolute;
+  z-index: 0;
+  top: 1.5rem;
+  left: 50%;
+  color: rgba(255, 255, 255, 0.05);
+  font-family: var(--font-display);
+  font-size: clamp(7rem, 23vw, 22rem);
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: -0.08em;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  transform: translateX(-50%);
 }
 
 .site-footer__glow {
@@ -11859,6 +11920,8 @@ a.personnel-profile__more {
 }
 
 .home-hero-immersive {
+  position: relative;
+  isolation: isolate;
   min-height: min(78vh, 720px);
   align-items: center;
   overflow: hidden;
@@ -11867,7 +11930,16 @@ a.personnel-profile__more {
     linear-gradient(118deg, #242424 0%, #303030 56%, #3b3b3b 100%);
 }
 
+.home-hero-immersive::before {
+  left: 50%;
+  color: rgba(255, 255, 255, 0.07);
+  font-size: clamp(7rem, 20vw, 18rem);
+  transform: translate(-50%, -50%);
+}
+
 .home-hero-immersive__inner {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
   align-items: center;

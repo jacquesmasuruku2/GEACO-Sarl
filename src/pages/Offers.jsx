@@ -81,7 +81,15 @@ export function Offers() {
                         </h3>
                         {offer.summary ? <p className="offer-card__summary">{offer.summary}</p> : null}
                         <ul className="offer-card__meta">
-                          {offer.location ? <li>{offer.location}</li> : null}
+                          {offer.location ? (
+                            <li>{t('offers.workLocation')}: {offer.location}</li>
+                          ) : null}
+                          {offer.competency_domain ? (
+                            <li>{t('offers.competencyDomain')}: {offer.competency_domain}</li>
+                          ) : null}
+                          {offer.required_experience ? (
+                            <li>{t('offers.requiredExperience')}: {offer.required_experience}</li>
+                          ) : null}
                           {offer.employment_type ? <li>{offer.employment_type}</li> : null}
                           {deadline ? <li>{t('offers.deadline')}: {deadline}</li> : null}
                         </ul>
