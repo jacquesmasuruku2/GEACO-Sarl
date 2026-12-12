@@ -3,12 +3,13 @@ import { useI18n } from '../i18n/useI18n'
 import { Seo } from '../components/Seo'
 import { ContactThanksBanner } from '../components/ContactThanksBanner'
 import { PersonnelApplicationForm } from '../components/PersonnelApplicationForm'
+import { LanguageToggle } from '../components/LanguageToggle'
 
 /**
  * Page partageable type Google Form pour candidature carte de service.
  */
 export function CardApplication() {
-  const { t, locale, setLocale } = useI18n()
+  const { t } = useI18n()
   const [params] = useSearchParams()
   const merci = params.get('merci') === '1'
 
@@ -27,14 +28,7 @@ export function CardApplication() {
             <div className="gform-card__accent" aria-hidden="true" />
             <div className="gform-card__top">
               <p className="gform-card__brand">GEACO SARL</p>
-              <div className="gform-lang" role="group" aria-label="Language">
-                <button type="button" aria-pressed={locale === 'fr'} onClick={() => setLocale('fr')}>
-                  FR
-                </button>
-                <button type="button" aria-pressed={locale === 'en'} onClick={() => setLocale('en')}>
-                  EN
-                </button>
-              </div>
+              <LanguageToggle className="gform-lang" />
             </div>
             <h1 className="gform-card__title">{t('cardApplication.title')}</h1>
             <p className="gform-card__desc">{t('cardApplication.lead')}</p>

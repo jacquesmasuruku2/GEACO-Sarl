@@ -244,10 +244,11 @@ export function BlogPost() {
 
       <PageHero
         immersive={false}
+        className="page-hero--blog-post"
         breadcrumbItems={[
           { href: '/', label: formatNavLabel(t('nav.home'), locale) },
           { href: '/blog', label: t('blog.title') },
-          { label: row.title },
+          { label: t('blog.articleLabel') },
         ]}
         title={row.title}
         lead={row.excerpt || ''}

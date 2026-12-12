@@ -5,6 +5,7 @@ import { SERVICE_ROUTES, serviceNavLabel } from '../data/servicesNav'
 import { formatNavLabel } from '../lib/formatNavLabel'
 import { SITE_CONTACT } from '../data/siteContact'
 import { ThemeToggle } from './ThemeToggle'
+import { LanguageToggle } from './LanguageToggle'
 
 /** Au-delà de ce décalage vertical, la topbar (ligne RDC + email/tél.) se replie. */
 const TOPBAR_HIDE_SCROLL_Y = 36
@@ -43,7 +44,7 @@ function IconWhatsApp() {
 }
 
 export function Header() {
-  const { t, locale, setLocale } = useI18n()
+  const { t, locale } = useI18n()
   const [open, setOpen] = useState(false)
   const [mobileAboutOpen, setMobileAboutOpen] = useState(false)
   const [mobileProjectsOpen, setMobileProjectsOpen] = useState(false)
@@ -136,6 +137,31 @@ export function Header() {
           <img className="site-logo__image" src="/banniere.png" alt={t('brand.long')} />
         </NavLink>
 
+        <div className="site-header__utility">
+          <a className="site-header__phone" href={`tel:${SITE_CONTACT.phonePrimaryTel}`}>
+            <IconPhone />
+            <span>{SITE_CONTACT.phonePrimaryDisplay}</span>
+          </a>
+          <Link className="nav-desktop__cta" to="/devis">
+            {navLabel('nav.quote')}
+          </Link>
+          <LanguageToggle />
+          <ThemeToggle />
+        </div>
+
+        <button
+          type="button"
+          className="nav-toggle"
+          aria-expanded={open}
+          aria-controls="nav-mobile"
+          onClick={() => setOpen((v) => !v)}
+          aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'}
+        >
+          {open ? '×' : '☰'}
+        </button>
+      </div>
+
+      <div className="site-header__navigation">
         <nav className="nav-desktop" aria-label="Principal">
           <NavLink to="/" end>
             {navLabel('nav.home')}
@@ -228,32 +254,7 @@ export function Header() {
           </div>
 
           <NavLink to="/contact">{navLabel('nav.contact')}</NavLink>
-
-          <Link className="nav-desktop__cta" to="/devis">
-            {navLabel('nav.quote')}
-          </Link>
-
-          <div className="lang-switch" role="group" aria-label="Langue">
-            <button type="button" aria-pressed={locale === 'fr'} onClick={() => setLocale('fr')}>
-              FR
-            </button>
-            <button type="button" aria-pressed={locale === 'en'} onClick={() => setLocale('en')}>
-              EN
-            </button>
-          </div>
-          <ThemeToggle />
         </nav>
-
-        <button
-          type="button"
-          className="nav-toggle"
-          aria-expanded={open}
-          aria-controls="nav-mobile"
-          onClick={() => setOpen((v) => !v)}
-          aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'}
-        >
-          {open ? '×' : '☰'}
-        </button>
       </div>
 
       <nav id="nav-mobile" className={`nav-mobile${open ? ' is-open' : ''}`} aria-label="Mobile">
@@ -370,14 +371,7 @@ export function Header() {
           {navLabel('nav.quote')}
         </NavLink>
 
-        <div className="lang-switch" role="group" aria-label="Langue" style={{ marginTop: '0.5rem' }}>
-          <button type="button" aria-pressed={locale === 'fr'} onClick={() => setLocale('fr')}>
-            FR
-          </button>
-          <button type="button" aria-pressed={locale === 'en'} onClick={() => setLocale('en')}>
-            EN
-          </button>
-        </div>
+        <LanguageToggle className="lang-switch lang-switch--mobile" />
         <ThemeToggle />
       </nav>
     </header>

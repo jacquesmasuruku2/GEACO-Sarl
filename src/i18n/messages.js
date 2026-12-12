@@ -11,6 +11,9 @@ export const messages = {
     },
     header: {
       regionLine: "Groupe d'Etudes Agronomiques et de Construction",
+      currentLanguage: 'Langue actuelle',
+      switchToEnglish: 'Passer en anglais',
+      switchToFrench: 'Passer en français',
       switchToDark: 'Activer le mode sombre',
       switchToLight: 'Activer le mode clair',
       darkMode: 'Sombre',
@@ -750,6 +753,7 @@ export const messages = {
       metaTitle: 'Blog — GEACO SARL',
       metaDesc: 'Actualités, retours de terrain et regards sur nos filières et infrastructures.',
       title: 'Blog',
+      articleLabel: 'Article',
       lead: 'Articles publiés par l’équipe : priorité au terrain, aux projets et aux partenariats.',
       empty:
         'Aucun article pour cette langue pour le moment. Publiez un article depuis l’administration (Supabase) ou revenez plus tard.',
@@ -1200,6 +1204,9 @@ export const messages = {
     },
     header: {
       regionLine: "Groupe d'Etudes Agronomiques et de Construction",
+      currentLanguage: 'Current language',
+      switchToEnglish: 'Switch to English',
+      switchToFrench: 'Switch to French',
       switchToDark: 'Switch to dark mode',
       switchToLight: 'Switch to light mode',
       darkMode: 'Dark',
@@ -1911,6 +1918,7 @@ export const messages = {
       metaTitle: 'Blog — GEACO SARL',
       metaDesc: 'News, field insights and perspectives on our value chains and infrastructure work.',
       title: 'Blog',
+      articleLabel: 'Article',
       lead: 'Articles from our team—field operations, projects and partnerships first.',
       empty:
         'No articles in this language yet. Publish from the admin panel (Supabase) or check back later.',
