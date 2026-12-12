@@ -145,6 +145,7 @@ function formatDashboardTime(date) {
 
 export function AdminPanel() {
   const { loading, session, isAdmin, verificationFailed, recheckAdmin } = useAdminAccess()
+  const sessionUserId = session?.user?.id
   useAdminIdleTimeout({ enabled: Boolean(session && isAdmin) })
   const allowUnloadRef = useRef(false)
   const modules = useMemo(
@@ -453,10 +454,10 @@ export function AdminPanel() {
   }, [])
 
   useEffect(() => {
-    if (session && isAdmin) {
+    if (sessionUserId && isAdmin) {
       loadDashboard()
     }
-  }, [session, isAdmin, loadDashboard])
+  }, [sessionUserId, isAdmin, loadDashboard])
 
   useEffect(() => {
     if (!session || !isAdmin) return
@@ -527,7 +528,7 @@ export function AdminPanel() {
     return <Navigate to="/login" replace />
   }
 
-  if (loading) {
+  if (loading && (!session || !isAdmin)) {
     return (
       <div className="admin-app admin-app--status">
         <p className="admin-muted">Vérification de la session…</p>

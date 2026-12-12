@@ -15047,6 +15047,16 @@ a.personnel-profile__more {
   background: rgba(255, 197, 22, 0.14);
 }
 
+.chatbot__message a {
+  color: #155da8;
+  text-decoration: underline;
+  text-underline-offset: 0.12em;
+}
+
+:root[data-theme='dark'] .chatbot__message a {
+  color: #9cc8ff;
+}
+
 .chatbot__typing,
 .chatbot__error {
   margin: 0;

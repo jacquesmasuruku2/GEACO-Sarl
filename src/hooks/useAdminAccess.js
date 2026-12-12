@@ -36,6 +36,7 @@ export function useAdminAccess() {
   const [isAdmin, setIsAdmin] = useState(false)
   const [verificationFailed, setVerificationFailed] = useState(false)
   const cancelledRef = useRef(false)
+  const sessionUserIdRef = useRef(null)
   /** Ignore les réponses de vérifications lancées avant la plus récente (course init / onAuthStateChange). */
   const checkGenRef = useRef(0)
 
@@ -45,6 +46,7 @@ export function useAdminAccess() {
 
     if (!supabase) {
       if (stale()) return
+      sessionUserIdRef.current = null
       setSession(null)
       setIsAdmin(false)
       setVerificationFailed(false)
@@ -53,12 +55,14 @@ export function useAdminAccess() {
     }
     if (!s) {
       if (stale()) return
+      sessionUserIdRef.current = null
       setSession(null)
       setIsAdmin(false)
       setVerificationFailed(false)
       setLoading(false)
       return
     }
+    sessionUserIdRef.current = s.user.id
     setSession(s)
     const { ok, isAdmin: admin, error } = await rpcIsAppAdmin()
     if (stale()) return
@@ -110,6 +114,10 @@ export function useAdminAccess() {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((_event, s) => {
       if (cancelledRef.current) return
+      if (s?.user?.id && s.user.id === sessionUserIdRef.current) {
+        setSession(s)
+        return
+      }
       setLoading(true)
       applySession(s)
     })

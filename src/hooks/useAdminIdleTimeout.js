@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 
-/** Inactivité admin : entre 5 et 10 min — 8 min. */
+/** Inactivité admin au premier plan : 8 min, hors périodes en arrière-plan. */
 export const ADMIN_IDLE_TIMEOUT_MS = 8 * 60 * 1000
 
 const ACTIVITY_EVENTS = ['mousemove', 'mousedown', 'keydown', 'touchstart', 'scroll', 'click']
@@ -13,7 +13,7 @@ const ACTIVITY_EVENTS = ['mousemove', 'mousedown', 'keydown', 'touchstart', 'scr
  */
 export function useAdminIdleTimeout({ enabled = true } = {}) {
   const navigate = useNavigate()
-  const lastActivityRef = useRef(Date.now())
+  const lastActivityRef = useRef(0)
   const timerRef = useRef(null)
   const loggingOutRef = useRef(false)
 
@@ -38,9 +38,16 @@ export function useAdminIdleTimeout({ enabled = true } = {}) {
       }
     }
 
+    function isPageActive() {
+      return document.visibilityState === 'visible' && document.hasFocus()
+    }
+
     function schedule() {
       clearTimer()
+      if (!isPageActive()) return
       timerRef.current = window.setTimeout(() => {
+        timerRef.current = null
+        if (!isPageActive()) return
         const idleFor = Date.now() - lastActivityRef.current
         if (idleFor >= ADMIN_IDLE_TIMEOUT_MS) {
           logoutForIdle()
@@ -51,31 +58,45 @@ export function useAdminIdleTimeout({ enabled = true } = {}) {
     }
 
     function markActivity() {
+      if (!isPageActive()) return
       lastActivityRef.current = Date.now()
       schedule()
     }
 
-    function onVisibility() {
-      if (document.visibilityState !== 'visible') return
-      if (Date.now() - lastActivityRef.current >= ADMIN_IDLE_TIMEOUT_MS) {
-        logoutForIdle()
+    function resumeTimer() {
+      if (!isPageActive()) {
+        clearTimer()
         return
       }
+      lastActivityRef.current = Date.now()
       schedule()
+    }
+
+    function pauseTimer() {
+      clearTimer()
+    }
+
+    function onVisibilityChange() {
+      if (document.visibilityState === 'visible') resumeTimer()
+      else pauseTimer()
     }
 
     markActivity()
     for (const eventName of ACTIVITY_EVENTS) {
       window.addEventListener(eventName, markActivity, { passive: true })
     }
-    document.addEventListener('visibilitychange', onVisibility)
+    window.addEventListener('focus', resumeTimer)
+    window.addEventListener('blur', pauseTimer)
+    document.addEventListener('visibilitychange', onVisibilityChange)
 
     return () => {
       clearTimer()
       for (const eventName of ACTIVITY_EVENTS) {
         window.removeEventListener(eventName, markActivity)
       }
-      document.removeEventListener('visibilitychange', onVisibility)
+      window.removeEventListener('focus', resumeTimer)
+      window.removeEventListener('blur', pauseTimer)
+      document.removeEventListener('visibilitychange', onVisibilityChange)
     }
   }, [enabled, navigate])
 }

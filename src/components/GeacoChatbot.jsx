@@ -2,6 +2,33 @@ import { useEffect, useRef, useState } from 'react'
 import { useI18n } from '../i18n/useI18n'
 import { supabase } from '../lib/supabase'
 
+function renderMessageWithLinks(text) {
+  const urlPattern = /https:\/\/(?:www\.)?geacosarl\.org(?:\/[^\s<>"']*)?/g
+  const parts = []
+  let cursor = 0
+
+  for (const match of text.matchAll(urlPattern)) {
+    let url = match[0]
+    let punctuation = ''
+    while (/[.,;:!?)]$/.test(url)) {
+      punctuation = url.slice(-1) + punctuation
+      url = url.slice(0, -1)
+    }
+
+    if (match.index > cursor) parts.push(text.slice(cursor, match.index))
+    parts.push(
+      <a href={url} key={`${url}-${match.index}`} rel="noopener noreferrer" target="_blank">
+        {url}
+      </a>,
+      punctuation,
+    )
+    cursor = match.index + match[0].length
+  }
+
+  if (cursor < text.length) parts.push(text.slice(cursor))
+  return parts
+}
+
 export function GeacoChatbot() {
   const { t } = useI18n()
   const [open, setOpen] = useState(false)
@@ -59,7 +86,7 @@ export function GeacoChatbot() {
                 className={`chatbot__message chatbot__message--${message.role === 'user' ? 'user' : 'assistant'}`}
                 key={`${message.role}-${index}`}
               >
-                {message.text}
+                {message.role === 'user' ? message.text : renderMessageWithLinks(message.text)}
               </p>
             ))}
             {busy ? <p className="chatbot__typing" role="status">{t('forms.formSending')}</p> : null}
