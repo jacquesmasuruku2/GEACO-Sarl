@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { useI18n } from '../i18n/useI18n'
 import { supabase, isSupabaseConfigured } from '../lib/supabase'
 import { SITE_CONTACT } from '../data/siteContact'
+import { publicDataErrorMessage } from '../lib/publicDataMessage'
 
 function trimOrNull(v) {
   if (v == null) return null
@@ -84,13 +85,20 @@ export function PersonnelApplicationForm({
     const ext = file.name.includes('.') ? file.name.split('.').pop() : 'jpg'
     const fileName = sanitizeName(file.name.replace(/\.[^/.]+$/, '')) || `photo-${Date.now()}`
     const path = `applications/${Date.now()}-${fileName}.${ext}`
-    const { error: uploadErr } = await supabase.storage.from('site-media').upload(path, file, {
-      cacheControl: '3600',
-      upsert: false,
-    })
+    let uploadErr
+    try {
+      ;({ error: uploadErr } = await supabase.storage.from('site-media').upload(path, file, {
+        cacheControl: '3600',
+        upsert: false,
+      }))
+    } catch (error) {
+      setUploading(false)
+      setError(publicDataErrorMessage(error, t, 'cardApplication.uploadError'))
+      return
+    }
     if (uploadErr) {
       setUploading(false)
-      setError(t('cardApplication.uploadError'))
+      setError(publicDataErrorMessage(uploadErr, t, 'cardApplication.uploadError'))
       return
     }
     const { data } = supabase.storage.from('site-media').getPublicUrl(path)
@@ -119,30 +127,40 @@ export function PersonnelApplicationForm({
     }
 
     setBusy(true)
-    const { error: insErr } = await supabase.from('site_personnel_applications').insert({
-      locale: locale === 'en' ? 'en' : 'fr',
-      status: 'pending',
-      last_name: ln,
-      post_name: trimOrNull(postName),
-      first_name: fn,
-      sex: trimOrNull(sex),
-      birth_place: trimOrNull(birthPlace),
-      birth_date: birthDate || null,
-      role: roleVal,
-      department: trimOrNull(department),
-      address: trimOrNull(address),
-      email: mail,
-      phone: trimOrNull(phone),
-      photo_url: trimOrNull(photoUrl),
-      blood_group: trimOrNull(bloodGroup),
-      notes: trimOrNull(notes),
-    })
+    let insErr
+    try {
+      ;({ error: insErr } = await supabase.from('site_personnel_applications').insert({
+        locale: locale === 'en' ? 'en' : 'fr',
+        status: 'pending',
+        last_name: ln,
+        post_name: trimOrNull(postName),
+        first_name: fn,
+        sex: trimOrNull(sex),
+        birth_place: trimOrNull(birthPlace),
+        birth_date: birthDate || null,
+        role: roleVal,
+        department: trimOrNull(department),
+        address: trimOrNull(address),
+        email: mail,
+        phone: trimOrNull(phone),
+        photo_url: trimOrNull(photoUrl),
+        blood_group: trimOrNull(bloodGroup),
+        notes: trimOrNull(notes),
+      }))
+    } catch (submitError) {
+      setBusy(false)
+      setError(publicDataErrorMessage(submitError, t, 'forms.formErrorSend'))
+      return
+    }
     setBusy(false)
     if (insErr) {
+      const errorDetails = String(insErr.message ?? '')
+      const needsUpdate =
+        errorDetails.includes('site_personnel_applications') || errorDetails.includes('blood_group')
       setError(
-        insErr.message.includes('site_personnel_applications') || insErr.message.includes('blood_group')
-          ? `${insErr.message} — ${t('cardApplication.migrationHint')}`
-          : insErr.message || t('forms.formErrorSend'),
+        needsUpdate
+          ? t('cardApplication.migrationHint')
+          : publicDataErrorMessage(insErr, t, 'forms.formErrorSend'),
       )
       return
     }

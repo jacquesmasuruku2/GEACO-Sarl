@@ -1,0 +1,13 @@
+project_id = "geaco-sarl"
+
+[functions.geaco-chatbot]
+verify_jwt = false
+
+[functions.newsletter-subscription]
+verify_jwt = false
+
+[functions.newsletter-campaign]
+verify_jwt = true
+
+[auth.email]
+enable_confirmations = false

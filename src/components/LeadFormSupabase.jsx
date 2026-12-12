@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { useI18n } from '../i18n/useI18n'
 import { supabase, isSupabaseConfigured } from '../lib/supabase'
+import { publicDataErrorMessage } from '../lib/publicDataMessage'
 
 const PARTNERSHIP_SUBJECT = '[GEACO] Proposition de partenariat'
 const PARTNERSHIP_UPLOAD_BUCKET = 'partnership-uploads'
@@ -157,11 +158,11 @@ export function LeadFormSupabase({ source, redirectTo }) {
             })
           if (uploadErr) {
             attachmentMayExist = false
-            const missingBucket = /bucket not found/i.test(uploadErr.message)
+            const missingBucket = /bucket not found/i.test(String(uploadErr.message ?? ''))
             setError(
               missingBucket
                 ? t('partnerships.formImageMigrationError')
-                : uploadErr.message || t('partnerships.formImageUploadError'),
+                : publicDataErrorMessage(uploadErr, t, 'partnerships.formImageUploadError'),
             )
             return
           }
@@ -187,12 +188,13 @@ export function LeadFormSupabase({ source, redirectTo }) {
               attachmentMayExist = false
             }
           }
+          const errorDetails = String(insErr.message ?? '')
           const migrationMissing =
-            insErr.code === '42703' || /attachment_path|partnership-uploads|bucket not found/i.test(insErr.message)
+            insErr.code === '42703' || /attachment_path|partnership-uploads|bucket not found/i.test(errorDetails)
           setError(
             migrationMissing
               ? t('partnerships.formImageMigrationError')
-              : insErr.message || t('forms.formErrorSend'),
+              : publicDataErrorMessage(insErr, t, 'forms.formErrorSend'),
           )
           return
         }
@@ -210,7 +212,7 @@ export function LeadFormSupabase({ source, redirectTo }) {
             console.error('Could not remove an unlinked partnership attachment.', cleanupError)
           }
         }
-        setError(submitError.message || t('forms.formErrorSend'))
+        setError(publicDataErrorMessage(submitError, t, 'forms.formErrorSend'))
         return
       } finally {
         setBusy(false)
@@ -274,10 +276,17 @@ export function LeadFormSupabase({ source, redirectTo }) {
       phone: tel,
       message: finalMessage.slice(0, 8000),
     }
-    const { error: insErr } = await supabase.from('site_lead_messages').insert(row)
+    let insErr
+    try {
+      ;({ error: insErr } = await supabase.from('site_lead_messages').insert(row))
+    } catch (submitError) {
+      setBusy(false)
+      setError(publicDataErrorMessage(submitError, t, 'forms.formErrorSend'))
+      return
+    }
     setBusy(false)
     if (insErr) {
-      setError(insErr.message || t('forms.formErrorSend'))
+      setError(publicDataErrorMessage(insErr, t, 'forms.formErrorSend'))
       return
     }
     clearForm()

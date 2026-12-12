@@ -3,6 +3,7 @@ import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom'
 import { useI18n } from '../i18n/useI18n'
 import { Seo } from '../components/Seo'
 import { ContactThanksBanner } from '../components/ContactThanksBanner'
+import { ContentSkeleton } from '../components/ContentSkeleton'
 import { FormationRegistrationForm } from '../components/FormationRegistrationForm'
 import { RichTextContent } from '../components/RichTextContent'
 import { useSiteFormation } from '../hooks/useSiteFormations'
@@ -13,6 +14,7 @@ import {
   formationStatusLabel,
   resolveFormationRegistrationStatus,
 } from '../lib/formationDisplay'
+import { publicDataErrorMessage } from '../lib/publicDataMessage'
 
 export function FormationDetail() {
   const { slug } = useParams()
@@ -41,7 +43,7 @@ export function FormationDetail() {
     return (
       <section className="section">
         <div className="container">
-          <p className="form-note">{t('formations.loading')}</p>
+          <ContentSkeleton label={t('formations.loading')} count={1} variant="article" />
         </div>
       </section>
     )
@@ -52,7 +54,7 @@ export function FormationDetail() {
       <section className="section">
         <div className="container">
           <p className="admin-error" role="alert">
-            {t('formations.loadError')}
+            {publicDataErrorMessage(error, t, 'formations.loadError')}
           </p>
           <p>
             <Link to="/offres">{t('offers.backToOffers')}</Link>

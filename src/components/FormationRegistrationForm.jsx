@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useState } from 'react'
-import { useNavigate, useSearchParams } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useI18n } from '../i18n/useI18n'
 import { isFormationRegistrationOpen } from '../lib/formationStatus'
 import { supabase, isSupabaseConfigured } from '../lib/supabase'
+import { publicDataErrorMessage } from '../lib/publicDataMessage'
+import { useAuthSession } from '../hooks/useAuthSession'
 
 function trimOrNull(v) {
   if (v == null) return null
@@ -28,6 +30,7 @@ export function FormationRegistrationForm({
   onSuccess,
 }) {
   const { t, locale } = useI18n()
+  const { user } = useAuthSession()
   const navigate = useNavigate()
   const [params] = useSearchParams()
   const [busy, setBusy] = useState(false)
@@ -91,19 +94,27 @@ export function FormationRegistrationForm({
     }
 
     setBusy(true)
-    const { error: insErr } = await supabase.from('site_formation_registrations').insert({
-      formation_id: selected.id,
-      formation_title: selected.title,
-      locale: locale === 'en' ? 'en' : 'fr',
-      full_name: name,
-      email: mail,
-      phone: trimOrNull(phone),
-      organization: trimOrNull(organization),
-      motivation: msg,
-    })
+    let insErr
+    try {
+      ;({ error: insErr } = await supabase.from('site_formation_registrations').insert({
+        user_id: user?.id || null,
+        formation_id: selected.id,
+        formation_title: selected.title,
+        locale: locale === 'en' ? 'en' : 'fr',
+        full_name: name,
+        email: mail,
+        phone: trimOrNull(phone),
+        organization: trimOrNull(organization),
+        motivation: msg,
+      }))
+    } catch (submitError) {
+      setBusy(false)
+      setError(publicDataErrorMessage(submitError, t, 'forms.formErrorSend'))
+      return
+    }
     setBusy(false)
     if (insErr) {
-      setError(insErr.message || t('forms.formErrorSend'))
+      setError(publicDataErrorMessage(insErr, t, 'forms.formErrorSend'))
       return
     }
     setConsent(false)
@@ -119,6 +130,11 @@ export function FormationRegistrationForm({
 
   return (
     <form className="form form--simple" onSubmit={onSubmit} noValidate>
+      {!user ? (
+        <p className="form-note">
+          <Link to="/compte">{t('account.signIn')}</Link> {t('account.trainingTrackingNote')}
+        </p>
+      ) : null}
       <label className="visually-hidden" htmlFor="formation-gotcha">
         {t('forms.honeypot')}
       </label>

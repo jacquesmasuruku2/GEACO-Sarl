@@ -10,11 +10,13 @@ export function useSiteGalleryPhotos() {
     if (!supabase) {
       setRows([])
       setLoading(false)
+      setError(new Error('Public content is unavailable.'))
       return
     }
 
     let cancelled = false
     setLoading(true)
+    setError(null)
 
     supabase
       .from('site_gallery_photos')
@@ -31,6 +33,12 @@ export function useSiteGalleryPhotos() {
           setError(null)
           setRows(data ?? [])
         }
+        setLoading(false)
+      })
+      .catch((loadError) => {
+        if (cancelled) return
+        setError(loadError)
+        setRows([])
         setLoading(false)
       })
 

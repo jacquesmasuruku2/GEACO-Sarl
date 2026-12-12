@@ -6,6 +6,7 @@ import { SITE_OFFICES } from '../data/siteContact'
 import { slugifyPersonnel } from '../lib/personnelSlug'
 import { useSitePersonnel } from '../hooks/useSitePersonnel'
 import { useSitePartners } from '../hooks/useSitePartners'
+import { publicDataErrorMessage } from '../lib/publicDataMessage'
 import { normalizeExternalUrl } from '../lib/externalUrl'
 
 function isPhotoUrl(value) {
@@ -177,7 +178,7 @@ export function About() {
           </header>
           {personnelError ? (
             <p className="about-prose" role="alert">
-              {t('personnel.loadError')}: {personnelError.message}
+              {publicDataErrorMessage(personnelError, t, 'personnel.loadError')}
             </p>
           ) : null}
           <div className="personnel-grid personnel-grid--compact about-team-grid">
@@ -219,7 +220,7 @@ export function About() {
 
           {partnersError ? (
             <p className="about-prose" role="alert">
-              {t('partnerships.loadError')}: {partnersError.message}
+              {publicDataErrorMessage(partnersError, t, 'partnerships.loadError')}
             </p>
           ) : null}
           {partnersLoading ? <p className="about-prose">{t('partnerships.loading')}</p> : null}

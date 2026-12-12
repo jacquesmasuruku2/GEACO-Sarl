@@ -1,11 +1,14 @@
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { PageHero } from '../components/PageHero'
+import { ContentSkeleton } from '../components/ContentSkeleton'
+import { JobApplicationForm } from '../components/JobApplicationForm'
 import { RichTextContent } from '../components/RichTextContent'
 import { Seo } from '../components/Seo'
 import { useSiteJobOffer } from '../hooks/useSiteJobOffers'
 import { useI18n } from '../i18n/useI18n'
 import { normalizeExternalUrl } from '../lib/externalUrl'
 import { formatJobOfferDate, jobOfferPath } from '../lib/jobOfferDisplay'
+import { publicDataErrorMessage } from '../lib/publicDataMessage'
 
 export function JobOfferDetail() {
   const { slug } = useParams()
@@ -16,7 +19,7 @@ export function JobOfferDetail() {
     return (
       <section className="section">
         <div className="container">
-          <p className="form-note">{t('offers.jobsLoading')}</p>
+          <ContentSkeleton label={t('offers.jobsLoading')} count={1} variant="article" />
         </div>
       </section>
     )
@@ -27,7 +30,7 @@ export function JobOfferDetail() {
       <section className="section">
         <div className="container">
           <p className="admin-error" role="alert">
-            {t('offers.jobsError')}
+            {publicDataErrorMessage(error, t, 'offers.jobsError')}
           </p>
           <p>
             <Link to="/offres">{t('offers.backToOffers')}</Link>
@@ -95,6 +98,10 @@ export function JobOfferDetail() {
           ) : (
             <p className="form-note">{t('offers.jobNoDescription')}</p>
           )}
+
+          <section className="job-application__section" id="candidature">
+            <JobApplicationForm offer={row} />
+          </section>
 
           <footer className="job-offer-article__footer">
             {pdfUrl ? (

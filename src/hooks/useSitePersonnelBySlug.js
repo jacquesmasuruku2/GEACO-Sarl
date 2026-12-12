@@ -12,14 +12,22 @@ export function useSitePersonnelBySlug(slug) {
 
   useEffect(() => {
     const clean = String(slug || '').trim()
-    if (!supabase || !clean) {
+    if (!supabase) {
       setMember(null)
       setLoading(false)
+      setError(new Error('Public content is unavailable.'))
+      return
+    }
+    if (!clean) {
+      setMember(null)
+      setLoading(false)
+      setError(null)
       return
     }
 
     let cancelled = false
     setLoading(true)
+    setError(null)
 
     supabase
       .from('site_personnel')
@@ -39,6 +47,12 @@ export function useSitePersonnelBySlug(slug) {
           setError(null)
           setMember(preferred)
         }
+        setLoading(false)
+      })
+      .catch((loadError) => {
+        if (cancelled) return
+        setError(loadError)
+        setMember(null)
         setLoading(false)
       })
 

@@ -14,10 +14,12 @@ export function useSitePersonnel(locale) {
     if (!supabase) {
       setGroups([])
       setLoading(false)
+      setError(new Error('Public content is unavailable.'))
       return
     }
     let cancelled = false
     setLoading(true)
+    setError(null)
     const loc = locale === 'en' ? 'en' : 'fr'
     supabase
       .from('site_personnel')
@@ -35,6 +37,12 @@ export function useSitePersonnel(locale) {
           setError(null)
           setGroups(groupPersonnelRows(data ?? []))
         }
+        setLoading(false)
+      })
+      .catch((loadError) => {
+        if (cancelled) return
+        setError(loadError)
+        setGroups([])
         setLoading(false)
       })
     return () => {

@@ -17,11 +17,13 @@ export function useSiteFormations(locale = 'fr') {
     if (!supabase) {
       setRows([])
       setLoading(false)
+      setError(new Error('Public content is unavailable.'))
       return
     }
     let cancelled = false
     const loc = locale === 'en' ? 'en' : 'fr'
     setLoading(true)
+    setError(null)
     supabase
       .from('site_formations')
       .select(FORMATION_SELECT)
@@ -38,6 +40,12 @@ export function useSiteFormations(locale = 'fr') {
           setError(null)
           setRows(data ?? [])
         }
+        setLoading(false)
+      })
+      .catch((loadError) => {
+        if (cancelled) return
+        setError(loadError)
+        setRows([])
         setLoading(false)
       })
     return () => {
@@ -60,14 +68,22 @@ export function useSiteFormation(slug, locale = 'fr') {
 
   useEffect(() => {
     const clean = String(slug ?? '').trim()
-    if (!supabase || !clean) {
+    if (!supabase) {
       setRow(null)
       setLoading(false)
+      setError(new Error('Public content is unavailable.'))
+      return
+    }
+    if (!clean) {
+      setRow(null)
+      setLoading(false)
+      setError(null)
       return
     }
     let cancelled = false
     const loc = locale === 'en' ? 'en' : 'fr'
     setLoading(true)
+    setError(null)
     supabase
       .from('site_formations')
       .select(FORMATION_SELECT)
@@ -84,6 +100,12 @@ export function useSiteFormation(slug, locale = 'fr') {
           setError(null)
           setRow(data ?? null)
         }
+        setLoading(false)
+      })
+      .catch((loadError) => {
+        if (cancelled) return
+        setError(loadError)
+        setRow(null)
         setLoading(false)
       })
     return () => {

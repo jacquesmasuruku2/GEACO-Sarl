@@ -2,8 +2,10 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { useI18n } from '../i18n/useI18n'
 import { Seo } from '../components/Seo'
 import { PageHero } from '../components/PageHero'
+import { ContentSkeleton } from '../components/ContentSkeleton'
 import { ContactThanksBanner } from '../components/ContactThanksBanner'
 import { useSiteFormations } from '../hooks/useSiteFormations'
+import { publicDataErrorMessage } from '../lib/publicDataMessage'
 import {
   formatFormationDate,
   formationPath,
@@ -49,10 +51,10 @@ export function Formations() {
             <p>{t('formations.listLead')}</p>
           </header>
 
-          {loading ? <p className="form-note">{t('formations.loading')}</p> : null}
+          {loading ? <ContentSkeleton label={t('formations.loading')} /> : null}
           {error ? (
             <p className="admin-error" role="alert">
-              {t('formations.loadError')}
+              {publicDataErrorMessage(error, t, 'formations.loadError')}
             </p>
           ) : null}
 

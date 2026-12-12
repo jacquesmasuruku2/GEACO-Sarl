@@ -11,13 +11,21 @@ export function useBlogPost(slug, locale) {
   const [error, setError] = useState(null)
 
   useEffect(() => {
-    if (!supabase || !slug) {
+    if (!supabase) {
       setRow(null)
       setLoading(false)
+      setError(new Error('Public content is unavailable.'))
+      return
+    }
+    if (!slug) {
+      setRow(null)
+      setLoading(false)
+      setError(null)
       return
     }
     let cancelled = false
     setLoading(true)
+    setError(null)
     supabase
       .from('site_blog_posts')
       .select('*')
@@ -34,6 +42,12 @@ export function useBlogPost(slug, locale) {
           setError(null)
           setRow(data)
         }
+        setLoading(false)
+      })
+      .catch((loadError) => {
+        if (cancelled) return
+        setError(loadError)
+        setRow(null)
         setLoading(false)
       })
     return () => {

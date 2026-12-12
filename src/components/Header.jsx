@@ -6,6 +6,7 @@ import { formatNavLabel } from '../lib/formatNavLabel'
 import { SITE_CONTACT } from '../data/siteContact'
 import { ThemeToggle } from './ThemeToggle'
 import { LanguageToggle } from './LanguageToggle'
+import { SocialFollowBlock } from './SocialFollowBlock'
 
 /** Au-delà de ce décalage vertical, la topbar (ligne RDC + email/tél.) se replie. */
 const TOPBAR_HIDE_SCROLL_Y = 36
@@ -144,6 +145,9 @@ export function Header() {
           </a>
           <Link className="nav-desktop__cta" to="/devis">
             {navLabel('nav.quote')}
+          </Link>
+          <Link className="site-header__account" to="/compte">
+            {navLabel('nav.account')}
           </Link>
           <LanguageToggle />
           <ThemeToggle />
@@ -370,9 +374,18 @@ export function Header() {
         <NavLink to="/devis" onClick={closeAll}>
           {navLabel('nav.quote')}
         </NavLink>
+        <NavLink to="/compte" onClick={closeAll}>
+          {navLabel('nav.account')}
+        </NavLink>
 
         <LanguageToggle className="lang-switch lang-switch--mobile" />
         <ThemeToggle />
+        <SocialFollowBlock
+          variant="iconsOnly"
+          navLabel={t('footer.socialNav')}
+          facebookLabel={t('footer.followFacebook')}
+          linkedinLabel={t('footer.followLinkedin')}
+        />
       </nav>
     </header>
   )

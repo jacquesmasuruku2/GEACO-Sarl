@@ -12,6 +12,9 @@ import { ServiceCardsAdmin } from './editors/ServiceCardsAdmin'
 import { GalleryAdmin } from './editors/GalleryAdmin'
 import { FormationsAdmin } from './editors/FormationsAdmin'
 import { JobOffersAdmin } from './editors/JobOffersAdmin'
+import { JobApplicationsAdmin } from './editors/JobApplicationsAdmin'
+import { SupportInboxAdmin } from './editors/SupportInboxAdmin'
+import { NewsletterAdmin } from './editors/NewsletterAdmin'
 import {
   ContactMessagesAdmin,
   QuoteMessagesAdmin,
@@ -105,6 +108,13 @@ function PanelIcon({ name }) {
       </svg>
     )
   }
+  if (name === 'jobApps' || name === 'support') {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 5h16v11H9l-5 4V5Zm4 4h8M8 12h5" />
+      </svg>
+    )
+  }
   if (name === 'cardApps' || name === 'cards') {
     return (
       <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -168,6 +178,20 @@ export function AdminPanel() {
         group: 'inbox',
       },
       {
+        id: 'jobApps',
+        label: 'Candidatures emploi',
+        description: 'Consulter les dossiers reçus et mettre à jour leur statut.',
+        render: JobApplicationsAdmin,
+        group: 'inbox',
+      },
+      {
+        id: 'support',
+        label: 'Chat des candidats',
+        description: 'Répondre aux conversations des candidats en temps réel.',
+        render: SupportInboxAdmin,
+        group: 'inbox',
+      },
+      {
         id: 'cardApps',
         label: 'Candidatures cartes',
         description: 'Demandes reçues via /candidature-carte — à approuver avant publication.',
@@ -188,6 +212,12 @@ export function AdminPanel() {
         label: 'Offres d’emploi',
         description: 'Publier des offres d’emploi avec image et document PDF facultatif.',
         render: JobOffersAdmin,
+      },
+      {
+        id: 'newsletter',
+        label: 'Newsletter',
+        description: 'Envoyer une offre publiée aux abonnés confirmés.',
+        render: NewsletterAdmin,
       },
       { id: 'personnel', label: 'Équipe', description: 'Fiches équipe, rôles et réseaux.', render: PersonnelAdmin },
       {
@@ -222,6 +252,8 @@ export function AdminPanel() {
       formations: { total: 0, published: 0 },
       formationRegs: { total: 0 },
       cardApps: { total: 0, pending: 0 },
+      jobApps: { total: 0, pending: 0 },
+      support: { total: 0, open: 0 },
     },
   })
 
@@ -240,7 +272,9 @@ export function AdminPanel() {
     dashboard.data.quotes.total +
     dashboard.data.partnerships.total +
     dashboard.data.formationRegs.total +
-    dashboard.data.cardApps.pending
+    dashboard.data.cardApps.pending +
+    dashboard.data.jobApps.pending +
+    dashboard.data.support.open
 
   const kpiTiles = useMemo(
     () => [
@@ -320,6 +354,10 @@ export function AdminPanel() {
       formationRegsTotal,
       cardAppsTotal,
       cardAppsPending,
+      jobAppsTotal,
+      jobAppsPending,
+      supportTotal,
+      supportOpen,
     ] = await Promise.all([
       countQuery(supabase.from('site_projects').select('*', { count: 'exact', head: true })),
       countQuery(supabase.from('site_projects').select('*', { count: 'exact', head: true }).eq('published', true)),
@@ -349,6 +387,20 @@ export function AdminPanel() {
           .select('*', { count: 'exact', head: true })
           .eq('status', 'pending'),
       ),
+      countQuery(supabase.from('site_job_applications').select('*', { count: 'exact', head: true })),
+      countQuery(
+        supabase
+          .from('site_job_applications')
+          .select('*', { count: 'exact', head: true })
+          .eq('status', 'pending'),
+      ),
+      countQuery(supabase.from('site_support_conversations').select('*', { count: 'exact', head: true })),
+      countQuery(
+        supabase
+          .from('site_support_conversations')
+          .select('*', { count: 'exact', head: true })
+          .eq('status', 'open'),
+      ),
     ])
 
     const hasAnyMissing = [
@@ -371,6 +423,10 @@ export function AdminPanel() {
       formationRegsTotal,
       cardAppsTotal,
       cardAppsPending,
+      jobAppsTotal,
+      jobAppsPending,
+      supportTotal,
+      supportOpen,
     ].some((v) => v === null)
 
     setDashboard({
@@ -389,6 +445,8 @@ export function AdminPanel() {
         formations: { total: formationsTotal ?? 0, published: formationsPublished ?? 0 },
         formationRegs: { total: formationRegsTotal ?? 0 },
         cardApps: { total: cardAppsTotal ?? 0, pending: cardAppsPending ?? 0 },
+        jobApps: { total: jobAppsTotal ?? 0, pending: jobAppsPending ?? 0 },
+        support: { total: supportTotal ?? 0, open: supportOpen ?? 0 },
       },
     })
     setDashboardUpdatedAt(new Date())
@@ -566,7 +624,11 @@ export function AdminPanel() {
                       ? dashboard.data.partnerships.total
                       : module.id === 'cardApps'
                         ? dashboard.data.cardApps.pending
-                        : dashboard.data.formationRegs.total}
+                        : module.id === 'formationRegs'
+                          ? dashboard.data.formationRegs.total
+                          : module.id === 'jobApps'
+                            ? dashboard.data.jobApps.pending
+                            : dashboard.data.support.open}
               </span>
             </button>
           ))}

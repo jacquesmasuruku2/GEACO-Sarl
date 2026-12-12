@@ -13,10 +13,12 @@ export function useSiteProjects(category = null) {
     if (!supabase) {
       setRows([])
       setLoading(false)
+      setError(new Error('Public content is unavailable.'))
       return
     }
     let cancelled = false
     setLoading(true)
+    setError(null)
     let query = supabase
       .from('site_projects')
       .select(PROJECT_SELECT)
@@ -39,6 +41,12 @@ export function useSiteProjects(category = null) {
       }
       setLoading(false)
     })
+      .catch((loadError) => {
+        if (cancelled) return
+        setError(loadError)
+        setRows([])
+        setLoading(false)
+      })
     return () => {
       cancelled = true
     }
@@ -53,13 +61,21 @@ export function useSiteProject(slug) {
   const [error, setError] = useState(null)
 
   useEffect(() => {
-    if (!supabase || !slug) {
+    if (!supabase) {
       setRow(null)
       setLoading(false)
+      setError(new Error('Public content is unavailable.'))
+      return
+    }
+    if (!slug) {
+      setRow(null)
+      setLoading(false)
+      setError(null)
       return
     }
     let cancelled = false
     setLoading(true)
+    setError(null)
     supabase
       .from('site_projects')
       .select(PROJECT_SELECT)
@@ -75,6 +91,12 @@ export function useSiteProject(slug) {
           setError(null)
           setRow(data ?? null)
         }
+        setLoading(false)
+      })
+      .catch((loadError) => {
+        if (cancelled) return
+        setError(loadError)
+        setRow(null)
         setLoading(false)
       })
     return () => {

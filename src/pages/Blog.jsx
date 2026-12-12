@@ -2,8 +2,10 @@ import { Link } from 'react-router-dom'
 import { useI18n } from '../i18n/useI18n'
 import { Seo } from '../components/Seo'
 import { PageHero } from '../components/PageHero'
+import { ContentSkeleton } from '../components/ContentSkeleton'
 import { useBlogPosts } from '../hooks/useBlogPosts'
 import { formatNavLabel } from '../lib/formatNavLabel'
+import { publicDataErrorMessage } from '../lib/publicDataMessage'
 
 function blogCoverUrl(post) {
   const url = String(post?.hero_image_url ?? '').trim()
@@ -14,7 +16,7 @@ function blogCoverUrl(post) {
 
 export function Blog() {
   const { t, locale } = useI18n()
-  const { rows, loading } = useBlogPosts(locale)
+  const { rows, loading, error } = useBlogPosts(locale)
   const recentPosts = rows.slice(0, 5)
 
   function formatDate(dateValue) {
@@ -39,7 +41,11 @@ export function Blog() {
       <section className="section">
         <div className="container">
           {loading ? (
-            <p style={{ color: 'var(--color-text-muted)' }}>{t('blog.loading')}</p>
+            <ContentSkeleton label={t('blog.loading')} />
+          ) : error ? (
+            <p className="admin-error" role="alert">
+              {publicDataErrorMessage(error, t, 'blog.loadError')}
+            </p>
           ) : rows.length === 0 ? (
             <p style={{ color: 'var(--color-text-muted)' }}>{t('blog.empty')}</p>
           ) : (

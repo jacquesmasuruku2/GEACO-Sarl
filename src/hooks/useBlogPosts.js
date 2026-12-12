@@ -13,7 +13,7 @@ export function useBlogPosts(locale, limit, imagesOnly = false, fallbackToFrench
     if (!supabase) {
       setRows([])
       setLoading(false)
-      setError(null)
+      setError(new Error('Public content is unavailable.'))
       return
     }
     let cancelled = false
@@ -65,7 +65,12 @@ export function useBlogPosts(locale, limit, imagesOnly = false, fallbackToFrench
       setLoading(false)
     }
 
-    loadPosts()
+    loadPosts().catch((loadError) => {
+      if (cancelled) return
+      setError(loadError)
+      setRows([])
+      setLoading(false)
+    })
     return () => {
       cancelled = true
     }

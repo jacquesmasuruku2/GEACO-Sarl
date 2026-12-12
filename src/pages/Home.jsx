@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { useI18n } from '../i18n/useI18n'
 import { Seo } from '../components/Seo'
 import { PillarIcon } from '../components/PillarIcon'
+import { ContentSkeleton } from '../components/ContentSkeleton'
 import { PILLAR_ROUTES } from '../data/servicesNav'
 import { useSiteFormations } from '../hooks/useSiteFormations'
 import { useSitePartners } from '../hooks/useSitePartners'
@@ -11,6 +12,7 @@ import { useBlogPosts } from '../hooks/useBlogPosts'
 import { useSiteProjects } from '../hooks/useSiteProjects'
 import { formatFormationDate, formationPath } from '../lib/formationDisplay'
 import { formatProjectDate, plainExcerpt, projectCategoryLabel } from '../lib/projectDisplay'
+import { publicDataErrorMessage } from '../lib/publicDataMessage'
 import { resolveFormationRegistrationStatus } from '../lib/formationStatus'
 import { slugifyPersonnel } from '../lib/personnelSlug'
 
@@ -34,10 +36,10 @@ const PILLAR_META = {
 
 export function Home() {
   const { t, locale } = useI18n()
-  const { rows: partners } = useSitePartners()
+  const { rows: partners, error: partnersError } = useSitePartners()
   const { rows: formationRows, loading: formationsLoading, error: formationsError } = useSiteFormations(locale)
   const { rows: blogPosts, loading: blogLoading, error: blogError } = useBlogPosts(locale, 3, true, true)
-  const { groups: personnelGroups, loading: personnelLoading } = useSitePersonnel(locale)
+  const { groups: personnelGroups, loading: personnelLoading, error: personnelError } = useSitePersonnel(locale)
   const { rows: projectRows, loading: projectsLoading, error: projectsError } = useSiteProjects()
   const heroSlides = [
     '/media/geaco/geaco-24.jpeg',
@@ -321,10 +323,10 @@ export function Home() {
             <p>{t('home.trainingLead')}</p>
           </header>
 
-          {formationsLoading ? <p className="home-trainings__message">{t('formations.loading')}</p> : null}
+          {formationsLoading ? <ContentSkeleton label={t('formations.loading')} count={4} /> : null}
           {formationsError ? (
             <p className="home-trainings__message" role="alert">
-              {t('formations.loadError')}
+              {publicDataErrorMessage(formationsError, t, 'formations.loadError')}
             </p>
           ) : null}
           {!formationsLoading && !formationsError && latestFormations.length ? (
@@ -379,9 +381,10 @@ export function Home() {
 
       {blogError ? (
         <p className="home-blog__error" role="alert">
-          {t('blog.loadError')}
+          {publicDataErrorMessage(blogError, t, 'blog.loadError')}
         </p>
       ) : null}
+      {blogLoading ? <ContentSkeleton label={t('blog.loading')} count={3} /> : null}
       {!blogLoading && !blogError && latestImageBlogPosts.length ? (
         <section className="section home-blog" aria-labelledby="home-blog-title">
           <div className="container">
@@ -423,6 +426,11 @@ export function Home() {
               </h2>
               <p className="personnel-page__lead">{t('personnel.expertsLead')}</p>
             </header>
+            {personnelError ? (
+              <p className="home-trainings__message" role="alert">
+                {publicDataErrorMessage(personnelError, t, 'personnel.loadError')}
+              </p>
+            ) : null}
             <div className="personnel-grid personnel-grid--compact home-personnel__grid">
               {personnelMembers.map((member, index) => {
                 const photoUrl = String(member.photo_url ?? '').trim()
@@ -487,10 +495,10 @@ export function Home() {
             </h2>
             <p>{t('home.trustLead')}</p>
           </div>
-          {projectsLoading ? <p className="projects-empty">{t('projects.loading')}</p> : null}
+          {projectsLoading ? <ContentSkeleton label={t('projects.loading')} count={3} /> : null}
           {projectsError ? (
             <p className="admin-error" role="alert">
-              {t('projects.loadError')}: {projectsError.message}
+              {publicDataErrorMessage(projectsError, t, 'projects.loadError')}
             </p>
           ) : null}
           {!projectsLoading && !projectsError && recentProjects.length ? (
@@ -541,7 +549,11 @@ export function Home() {
             </h2>
           </div>
           <p className="partners-showcase__lead">{t('home.partnersTeaser')}</p>
-          {partnersWithLogos.length ? (
+          {partnersError ? (
+            <p className="admin-muted" role="alert">
+              {publicDataErrorMessage(partnersError, t, 'partnerships.loadError')}
+            </p>
+          ) : partnersWithLogos.length ? (
             <div className="home-partner-logos" aria-label={t('home.partnersTeaserTitle')}>
               {partnersWithLogos.map((partner) => (
                 <img
@@ -554,7 +566,9 @@ export function Home() {
               ))}
             </div>
           ) : (
-            <p className="admin-muted">{partners.length ? t('home.partnerLogosEmpty') : t('home.partnersEmpty')}</p>
+            <p className="admin-muted">
+              {partners.length ? t('home.partnerLogosEmpty') : t('home.partnersEmpty')}
+            </p>
           )}
           <div className="partners-showcase__footer">
             <Link className="btn btn--primary partners-showcase__cta" to="/partenariats">

@@ -8,6 +8,7 @@ import { useSiteServiceContent } from '../hooks/useSiteServiceContent'
 import { pickNonEmptyString, pickSections } from '../lib/mergePublishedContent'
 import { PillarIcon } from '../components/PillarIcon'
 import { SITE_CONTACT } from '../data/siteContact'
+import { publicDataErrorMessage } from '../lib/publicDataMessage'
 
 function SectionBlock({ section }) {
   const hasTitle = Boolean(section.title?.trim())
@@ -34,7 +35,7 @@ export function ServiceDetail() {
   const valid = Boolean(slug && !redirectSlug && isValidServiceSlug(slug))
   const dk = valid && slug ? detailKeyFromSlug(slug) : null
   const dbKey = dk ? serviceKeyFromDetailKey(dk) : ''
-  const { row: contentRow } = useSiteServiceContent(dbKey)
+  const { row: contentRow, error: contentError } = useSiteServiceContent(dbKey)
 
   if (redirectSlug) {
     return <Navigate to={`/domaines/${redirectSlug}`} replace />
@@ -117,6 +118,11 @@ export function ServiceDetail() {
       <section className={`section service-detail-page${dk === 'agriculture' ? ' service-detail-page--agriculture' : ''}`}>
         <div className="container service-detail-layout">
           <div className="service-detail-main">
+            {contentError ? (
+              <p className="admin-error" role="alert">
+                {publicDataErrorMessage(contentError, t)}
+              </p>
+            ) : null}
             {hasApproach ? (
               <section className="service-section service-section--approach">
                 <div className={`service-pillar-badge ${pillarClass}`}>

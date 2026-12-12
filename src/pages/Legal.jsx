@@ -16,6 +16,10 @@ export function Legal() {
     { label: t('legal.capital'), value: t('legal.capitalValue') },
     { label: t('legal.duration'), value: t('legal.durationValue') },
     { label: t('legal.statutes'), value: t('legal.statutesValue') },
+    { label: t('legal.taxNumber'), value: 'A2614327C' },
+    { label: t('legal.commercialRegister'), value: 'CD/BBO/RCCM/26-B-570' },
+    { label: t('legal.nationalId'), value: '19-H5300-N78801J' },
+    { label: t('legal.socialSecurityNumber'), value: '10133800' },
   ]
 
   return (

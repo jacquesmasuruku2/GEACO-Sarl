@@ -6,6 +6,7 @@ import { formatNavLabel } from '../lib/formatNavLabel'
 import { useSitePersonnelBySlug } from '../hooks/useSitePersonnelBySlug'
 import { PersonnelCardLinks } from '../components/PersonnelCardLinks'
 import { personnelContactEmail } from '../data/personnelContacts'
+import { publicDataErrorMessage } from '../lib/publicDataMessage'
 
 function isPhotoUrl(url) {
   return typeof url === 'string' && /^https?:\/\//i.test(url.trim())
@@ -64,11 +65,15 @@ export function PersonnelDetail() {
             { label: slug || '—' },
           ]}
           title={t('personnel.profileLabel')}
-          lead={error?.message || t('personnel.noBio')}
+          lead={error ? publicDataErrorMessage(error, t, 'personnel.loadError') : t('personnel.noBio')}
         />
         <section className="section">
           <div className="container">
-            <p>{t('personnel.loadError')}</p>
+            <p role={error ? 'alert' : undefined}>
+              {error
+                ? publicDataErrorMessage(error, t, 'personnel.loadError')
+                : t('personnel.loadError')}
+            </p>
             <Link className="btn btn--primary" to="/personnel">
               {t('personnel.title')}
             </Link>

@@ -7,6 +7,7 @@ import {
   formatProjectDate,
   plainExcerpt,
 } from '../lib/projectDisplay'
+import { publicDataErrorMessage } from '../lib/publicDataMessage'
 
 function categoryFromPath(pathname) {
   if (pathname.startsWith('/projets/agriculture') || pathname.startsWith('/projets/agricoles')) return 'agricole'
@@ -18,13 +19,13 @@ function categoryFromPath(pathname) {
 export function Projects() {
   const { t, locale } = useI18n()
   const location = useLocation()
+  const category = categoryFromPath(location.pathname)
+  const { rows, loading, error } = useSiteProjects(category)
 
   if (location.pathname === '/projets/agricoles') {
     return <Navigate to="/projets/agriculture" replace />
   }
 
-  const category = categoryFromPath(location.pathname)
-  const { rows, loading, error } = useSiteProjects(category)
   const onlyConstruction = category === 'construction'
   const onlyAgricole = category === 'agricole'
   const onlyWash = category === 'wash'
@@ -170,7 +171,7 @@ export function Projects() {
           {loading ? <p className="projects-empty">{t('projects.loading')}</p> : null}
           {error ? (
             <p className="admin-error" role="alert">
-              {t('projects.loadError')}: {error.message}
+              {publicDataErrorMessage(error, t, 'projects.loadError')}
             </p>
           ) : null}
 

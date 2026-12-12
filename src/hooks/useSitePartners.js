@@ -10,10 +10,12 @@ export function useSitePartners() {
     if (!supabase) {
       setRows([])
       setLoading(false)
+      setError(new Error('Public content is unavailable.'))
       return
     }
     let cancelled = false
     setLoading(true)
+    setError(null)
     supabase
       .from('site_partners')
       .select('id,name,subtitle,logo_url,website_url,notes,partnership_motive,sort_order')
@@ -40,6 +42,12 @@ export function useSitePartners() {
           setError(null)
           setRows(partnerRows ?? [])
         }
+        setLoading(false)
+      })
+      .catch((loadError) => {
+        if (cancelled) return
+        setError(loadError)
+        setRows([])
         setLoading(false)
       })
     return () => {

@@ -23,9 +23,11 @@ import { FormationDetail } from './pages/FormationDetail'
 import { Offers } from './pages/Offers'
 import { JobOfferDetail } from './pages/JobOfferDetail'
 import { CardApplication } from './pages/CardApplication'
+import { Account } from './pages/Account'
 import { AuthAdmin } from './pages/admin/AuthAdmin'
 import { AdminPanel } from './pages/admin/AdminPanel'
 import { NotFound } from './pages/NotFound'
+import { OfflineNotice } from './components/OfflineNotice'
 
 function LegacyServiceRedirect() {
   const { slug } = useParams()
@@ -36,11 +38,13 @@ export default function App() {
   return (
     <>
       <ScrollToTop />
+      <OfflineNotice />
       <Routes>
         <Route path="/login" element={<AuthAdmin />} />
         <Route path="/auth-admin" element={<Navigate to="/login" replace />} />
         <Route path="/auth-admin/panel" element={<AdminPanel />} />
         <Route path="/candidature-carte" element={<CardApplication />} />
+        <Route path="/compte" element={<Account />} />
         <Route element={<Layout />}>
           <Route path="/" element={<Home />} />
           <Route path="/a-propos" element={<About />} />

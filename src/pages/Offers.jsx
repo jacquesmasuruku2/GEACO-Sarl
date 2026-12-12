@@ -1,11 +1,13 @@
 import { Link } from 'react-router-dom'
 import { PageHero } from '../components/PageHero'
+import { ContentSkeleton } from '../components/ContentSkeleton'
 import { Seo } from '../components/Seo'
 import { useI18n } from '../i18n/useI18n'
 import { formatFormationDate, formationPath, formationStatusLabel, resolveFormationRegistrationStatus } from '../lib/formationDisplay'
 import { formatJobOfferDate, jobOfferPath } from '../lib/jobOfferDisplay'
 import { useSiteFormations } from '../hooks/useSiteFormations'
 import { useSiteJobOffers } from '../hooks/useSiteJobOffers'
+import { publicDataErrorMessage } from '../lib/publicDataMessage'
 
 export function Offers() {
   const { t, locale } = useI18n()
@@ -53,10 +55,10 @@ export function Offers() {
               <p>{t('offers.jobsLead')}</p>
             </header>
 
-            {jobsLoading ? <p className="offers-state">{t('offers.jobsLoading')}</p> : null}
+            {jobsLoading ? <ContentSkeleton label={t('offers.jobsLoading')} /> : null}
             {jobsError ? (
               <p className="offers-state" role="alert">
-                {t('offers.jobsError')}
+                {publicDataErrorMessage(jobsError, t, 'offers.jobsError')}
               </p>
             ) : null}
             {!jobsLoading && !jobsError && jobOffers.length === 0 ? (
@@ -114,10 +116,10 @@ export function Offers() {
               <p>{t('offers.trainingsLead')}</p>
             </header>
 
-            {formationsLoading ? <p className="offers-state">{t('formations.loading')}</p> : null}
+            {formationsLoading ? <ContentSkeleton label={t('formations.loading')} /> : null}
             {formationsError ? (
               <p className="offers-state" role="alert">
-                {t('formations.loadError')}
+                {publicDataErrorMessage(formationsError, t, 'formations.loadError')}
               </p>
             ) : null}
             {!formationsLoading && !formationsError && formations.length === 0 ? (

@@ -17,7 +17,7 @@ export function useSiteJobOffers(locale = 'fr') {
     if (!supabase) {
       setRows([])
       setLoading(false)
-      setError(null)
+      setError(new Error('Public content is unavailable.'))
       return
     }
 
@@ -41,6 +41,12 @@ export function useSiteJobOffers(locale = 'fr') {
         }
         setLoading(false)
       })
+      .catch((loadError) => {
+        if (cancelled) return
+        setRows([])
+        setError(loadError)
+        setLoading(false)
+      })
 
     return () => {
       cancelled = true
@@ -62,7 +68,13 @@ export function useSiteJobOffer(slug, locale = 'fr') {
 
   useEffect(() => {
     const cleanSlug = String(slug ?? '').trim()
-    if (!supabase || !cleanSlug) {
+    if (!supabase) {
+      setRow(null)
+      setLoading(false)
+      setError(new Error('Public content is unavailable.'))
+      return
+    }
+    if (!cleanSlug) {
       setRow(null)
       setLoading(false)
       setError(null)
@@ -87,6 +99,12 @@ export function useSiteJobOffer(slug, locale = 'fr') {
         } else {
           setRow(data ?? null)
         }
+        setLoading(false)
+      })
+      .catch((loadError) => {
+        if (cancelled) return
+        setRow(null)
+        setError(loadError)
         setLoading(false)
       })
 

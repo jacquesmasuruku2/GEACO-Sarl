@@ -1,8 +1,10 @@
 import { useI18n } from '../i18n/useI18n'
 import { Seo } from '../components/Seo'
 import { PageHero } from '../components/PageHero'
+import { ContentSkeleton } from '../components/ContentSkeleton'
 import { formatNavLabel } from '../lib/formatNavLabel'
 import { useSiteGalleryPhotos } from '../hooks/useSiteGalleryPhotos'
+import { publicDataErrorMessage } from '../lib/publicDataMessage'
 
 function isImageUrl(url) {
   return typeof url === 'string' && /^(https?:\/\/|\/)/i.test(url.trim())
@@ -99,14 +101,14 @@ export function Gallery() {
 
       <section className="section">
         <div className="container">
-          {loading ? <p className="admin-muted">{t('gallery.loading')}</p> : null}
+          {loading ? <ContentSkeleton label={t('gallery.loading')} /> : null}
           {error ? (
             <p className="admin-error" role="alert">
-              {t('gallery.loadError')}: {error.message}
+              {publicDataErrorMessage(error, t, 'gallery.loadError')}
             </p>
           ) : null}
 
-          {!loading && !mergedRows.length ? <p className="admin-muted">{t('gallery.empty')}</p> : null}
+          {!loading && !error && !mergedRows.length ? <p className="admin-muted">{t('gallery.empty')}</p> : null}
 
           {albumSections.length ? (
             <div className="gallery-albums">

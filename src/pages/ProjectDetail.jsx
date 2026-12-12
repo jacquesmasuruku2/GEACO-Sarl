@@ -1,9 +1,11 @@
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { useI18n } from '../i18n/useI18n'
 import { Seo } from '../components/Seo'
+import { ContentSkeleton } from '../components/ContentSkeleton'
 import { useSiteProject } from '../hooks/useSiteProjects'
 import { RichTextContent } from '../components/RichTextContent'
 import { formatProjectDate, projectCategoryPath, projectCategoryLabel } from '../lib/projectDisplay'
+import { publicDataErrorMessage } from '../lib/publicDataMessage'
 
 const RESERVED = new Set(['construction', 'agriculture', 'agricoles', 'wash', 'solution-cafe'])
 
@@ -22,7 +24,7 @@ export function ProjectDetail() {
     return (
       <section className="section">
         <div className="container">
-          <p className="projects-empty">{t('projects.loading')}</p>
+          <ContentSkeleton label={t('projects.loading')} count={1} variant="article" />
         </div>
       </section>
     )
@@ -33,7 +35,7 @@ export function ProjectDetail() {
       <section className="section">
         <div className="container">
           <p className="admin-error" role="alert">
-            {t('projects.loadError')}: {error.message}
+            {publicDataErrorMessage(error, t, 'projects.loadError')}
           </p>
         </div>
       </section>

@@ -406,6 +406,8 @@ export function FormationRegistrationsAdmin() {
   const [error, setError] = useState('')
   const [openId, setOpenId] = useState(null)
   const [loading, setLoading] = useState(true)
+  const [busy, setBusy] = useState(false)
+  const [reviewNote, setReviewNote] = useState('')
 
   const load = useCallback(async () => {
     if (!supabase) return
@@ -436,14 +438,40 @@ export function FormationRegistrationsAdmin() {
   async function removeRow(id) {
     if (!supabase) return
     if (!window.confirm('Supprimer cette inscription ?')) return
-    const { error: delErr } = await supabase.from('site_formation_registrations').delete().eq('id', id)
-    if (delErr) {
-      setError(delErr.message)
-      return
+    try {
+      const { error: delErr } = await supabase.from('site_formation_registrations').delete().eq('id', id)
+      if (delErr) throw delErr
+      setMessage('Inscription supprimée.')
+      if (openId === id) setOpenId(null)
+      await load()
+    } catch {
+      setError('Cette inscription n’a pas pu être supprimée.')
     }
-    setMessage('Inscription supprimée.')
-    if (openId === id) setOpenId(null)
-    load()
+  }
+
+  async function changeStatus(row, status) {
+    if (!supabase) return
+    setBusy(true)
+    setError('')
+    setMessage('')
+    try {
+      const { error: updateError } = await supabase
+        .from('site_formation_registrations')
+        .update({
+          status,
+          reviewed_at: new Date().toISOString(),
+          review_note: reviewNote.trim() || null,
+        })
+        .eq('id', row.id)
+      if (updateError) throw updateError
+      setRows((current) => current.map((item) => item.id === row.id ? { ...item, status, review_note: reviewNote.trim() || null } : item))
+      setReviewNote('')
+      setMessage(`Inscription ${status === 'approved' ? 'approuvée' : 'rejetée'}.`)
+    } catch {
+      setError('Le statut de cette inscription n’a pas pu être mis à jour.')
+    } finally {
+      setBusy(false)
+    }
   }
 
   const openRow = rows.find((r) => r.id === openId) ?? null
@@ -483,14 +511,20 @@ export function FormationRegistrationsAdmin() {
                   {row.formation_title}
                   {row.email ? ` · ${row.email}` : ''}
                 </p>
-                <p className="admin-status-pill is-live">{formatWhen(row.created_at)}</p>
+                <p className={`admin-status-pill ${row.status === 'approved' ? 'is-live' : 'is-draft'}`}>
+                  {row.status === 'approved' ? 'Approuvée' : row.status === 'rejected' ? 'Rejetée' : 'En attente'}
+                  {' · '}{formatWhen(row.created_at)}
+                </p>
               </div>
             </div>
             <div className="admin-compact-item__actions">
               <button
                 type="button"
                 className="btn btn--ghost"
-                onClick={() => setOpenId((prev) => (prev === row.id ? null : row.id))}
+                onClick={() => {
+                  setOpenId((prev) => (prev === row.id ? null : row.id))
+                  setReviewNote(row.review_note || '')
+                }}
               >
                 {openId === row.id ? 'Fermer' : 'Ouvrir'}
               </button>
@@ -537,6 +571,17 @@ export function FormationRegistrationsAdmin() {
             </div>
           </dl>
           <pre className="admin-inbox__body">{openRow.motivation}</pre>
+          <div className="simple-form__field">
+            <label htmlFor="formation-review-note">Note communiquée au candidat (facultative)</label>
+            <textarea
+              id="formation-review-note"
+              value={reviewNote}
+              onChange={(event) => setReviewNote(event.target.value)}
+              maxLength={2000}
+              rows={3}
+              placeholder="Explication ou information à transmettre au candidat"
+            />
+          </div>
           <div className="admin-actions">
             <a
               className="btn btn--primary"
@@ -544,6 +589,16 @@ export function FormationRegistrationsAdmin() {
             >
               Répondre par e-mail
             </a>
+            {openRow.status !== 'approved' ? (
+              <button type="button" className="btn btn--primary" onClick={() => changeStatus(openRow, 'approved')} disabled={busy}>
+                Approuver
+              </button>
+            ) : null}
+            {openRow.status !== 'rejected' ? (
+              <button type="button" className="btn btn--outline" onClick={() => changeStatus(openRow, 'rejected')} disabled={busy}>
+                Rejeter
+              </button>
+            ) : null}
             <button type="button" className="btn btn--ghost" onClick={() => setOpenId(null)}>
               Fermer
             </button>

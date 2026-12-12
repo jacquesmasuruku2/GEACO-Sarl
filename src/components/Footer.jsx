@@ -82,6 +82,9 @@ export function Footer() {
               <Link to="/offres">{nav('nav.offers')}</Link>
             </li>
             <li>
+              <Link to="/compte">{nav('nav.account')}</Link>
+            </li>
+            <li>
               <Link to="/galerie">{nav('nav.gallery')}</Link>
             </li>
             <li>

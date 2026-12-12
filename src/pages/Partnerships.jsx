@@ -2,10 +2,12 @@ import { useSearchParams } from 'react-router-dom'
 import { useI18n } from '../i18n/useI18n'
 import { Seo } from '../components/Seo'
 import { PageHero } from '../components/PageHero'
+import { ContentSkeleton } from '../components/ContentSkeleton'
 import { LeadFormSupabase } from '../components/LeadFormSupabase'
 import { ContactThanksBanner } from '../components/ContactThanksBanner'
 import { useSitePartners } from '../hooks/useSitePartners'
 import { normalizeExternalUrl } from '../lib/externalUrl'
+import { publicDataErrorMessage } from '../lib/publicDataMessage'
 
 export function Partnerships() {
   const { t } = useI18n()
@@ -13,7 +15,7 @@ export function Partnerships() {
   const merci = params.get('merci') === '1'
   const types = t('partnerships.types')
   const typesList = Array.isArray(types) ? types : []
-  const { rows: partners, loading } = useSitePartners()
+  const { rows: partners, loading, error } = useSitePartners()
 
   function getInitials(name) {
     return String(name ?? '')
@@ -65,13 +67,19 @@ export function Partnerships() {
             <p>{t('partnerships.activeLead')}</p>
           </header>
 
-          {loading ? <p className="form-note">{t('partnerships.loading')}</p> : null}
+          {loading ? <ContentSkeleton label={t('partnerships.loading')} count={3} /> : null}
 
-          {!loading && partners.length === 0 ? (
+          {!loading && error ? (
+            <p className="admin-error" role="alert">
+              {publicDataErrorMessage(error, t, 'partnerships.loadError')}
+            </p>
+          ) : null}
+
+          {!loading && !error && partners.length === 0 ? (
             <p className="form-note">{t('partnerships.activeEmpty')}</p>
           ) : null}
 
-          {partners.length ? (
+          {!error && partners.length ? (
             <ul className="partners-directory__list">
               {partners.map((partner) => {
                 const website = normalizeExternalUrl(partner.website_url)

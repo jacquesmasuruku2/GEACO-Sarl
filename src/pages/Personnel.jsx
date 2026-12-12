@@ -3,11 +3,13 @@ import { Link } from 'react-router-dom'
 import { useI18n } from '../i18n/useI18n'
 import { Seo } from '../components/Seo'
 import { PageHero } from '../components/PageHero'
+import { ContentSkeleton } from '../components/ContentSkeleton'
 import { formatNavLabel } from '../lib/formatNavLabel'
 import { useSitePersonnel } from '../hooks/useSitePersonnel'
 import { PersonnelCardLinks } from '../components/PersonnelCardLinks'
 import { slugifyPersonnel } from '../lib/personnelSlug'
 import { personnelContactEmail } from '../data/personnelContacts'
+import { publicDataErrorMessage } from '../lib/publicDataMessage'
 
 function isPhotoUrl(url) {
   return typeof url === 'string' && /^https?:\/\//i.test(url.trim())
@@ -142,11 +144,11 @@ export function Personnel() {
             ) : null}
           </header>
 
-          {loading ? <p className="personnel-page__status">{t('personnel.loadingStaff')}</p> : null}
+          {loading ? <ContentSkeleton label={t('personnel.loadingStaff')} count={6} /> : null}
 
           {!loading && personnelError ? (
             <p className="personnel-page__error" role="alert">
-              {t('personnel.loadError')}: {personnelError.message}
+              {publicDataErrorMessage(personnelError, t, 'personnel.loadError')}
             </p>
           ) : null}
 

@@ -1,18 +1,20 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { useI18n } from '../i18n/useI18n'
 import { Seo } from '../components/Seo'
 import { PageHero } from '../components/PageHero'
+import { ContentSkeleton } from '../components/ContentSkeleton'
 import { useBlogPost } from '../hooks/useBlogPost'
 import { formatNavLabel } from '../lib/formatNavLabel'
 import { BlogShareBar } from '../components/BlogShareBar'
 import { RichTextContent } from '../components/RichTextContent'
 import { supabase } from '../lib/supabase'
+import { publicDataErrorMessage } from '../lib/publicDataMessage'
 
 export function BlogPost() {
   const { slug } = useParams()
   const { t, locale } = useI18n()
-  const { row, loading } = useBlogPost(slug || '', locale)
+  const { row, loading, error: postError } = useBlogPost(slug || '', locale)
   const [session, setSession] = useState(null)
   const [likesCount, setLikesCount] = useState(0)
   const [avgRating, setAvgRating] = useState(0)
@@ -59,58 +61,62 @@ export function BlogPost() {
     }
   }, [])
 
-  async function loadEngagement(postId) {
+  const loadEngagement = useCallback(async (postId) => {
     if (!supabase || !postId) return
-    const [reactionRes, commentRes] = await Promise.all([
-      supabase
-        .from('site_blog_post_reactions')
-        .select('user_id,user_display_name,user_email,liked,rating,created_at')
-        .eq('post_id', postId)
-        .order('created_at', { ascending: false }),
-      supabase
-        .from('site_blog_post_comments')
-        .select('id,user_id,user_display_name,user_email,comment,created_at')
-        .eq('post_id', postId)
-        .order('created_at', { ascending: false }),
-    ])
+    try {
+      const [reactionRes, commentRes] = await Promise.all([
+        supabase
+          .from('site_blog_post_reactions')
+          .select('user_id,user_display_name,user_email,liked,rating,created_at')
+          .eq('post_id', postId)
+          .order('created_at', { ascending: false }),
+        supabase
+          .from('site_blog_post_comments')
+          .select('id,user_id,user_display_name,user_email,comment,created_at')
+          .eq('post_id', postId)
+          .order('created_at', { ascending: false }),
+      ])
 
-    if (reactionRes.error) {
-      setErrorMsg(reactionRes.error.message)
-    } else {
-      const reactionRows = reactionRes.data ?? []
-      const likeRows = reactionRows.filter((item) => item.liked)
-      setLikesCount(likeRows.length)
-      setAvgRating(
-        reactionRows.length
-          ? reactionRows.reduce((sum, item) => sum + (Number(item.rating) || 0), 0) / reactionRows.length
-          : 0,
-      )
-      setLikesUsers(
-        likeRows.map((item) => ({
-          key: `${item.user_id}-${item.created_at}`,
-          name: item.user_display_name || (item.user_email ? String(item.user_email).split('@')[0] : 'Membre'),
-        })),
-      )
-      if (user) {
-        const own = reactionRows.find((item) => item.user_id === user.id)
-        if (own) {
-          setLiked(Boolean(own.liked))
-          setRating(Number(own.rating) || 5)
+      if (reactionRes.error) {
+        setErrorMsg(publicDataErrorMessage(reactionRes.error, t, 'blog.engagementError'))
+      } else {
+        const reactionRows = reactionRes.data ?? []
+        const likeRows = reactionRows.filter((item) => item.liked)
+        setLikesCount(likeRows.length)
+        setAvgRating(
+          reactionRows.length
+            ? reactionRows.reduce((sum, item) => sum + (Number(item.rating) || 0), 0) / reactionRows.length
+            : 0,
+        )
+        setLikesUsers(
+          likeRows.map((item) => ({
+            key: `${item.user_id}-${item.created_at}`,
+            name: item.user_display_name || (item.user_email ? String(item.user_email).split('@')[0] : 'Membre'),
+          })),
+        )
+        if (user?.id) {
+          const own = reactionRows.find((item) => item.user_id === user.id)
+          if (own) {
+            setLiked(Boolean(own.liked))
+            setRating(Number(own.rating) || 5)
+          }
         }
       }
-    }
 
-    if (commentRes.error) {
-      setErrorMsg(commentRes.error.message)
-    } else {
-      setComments(commentRes.data ?? [])
+      if (commentRes.error) {
+        setErrorMsg(publicDataErrorMessage(commentRes.error, t, 'blog.engagementError'))
+      } else {
+        setComments(commentRes.data ?? [])
+      }
+    } catch (loadError) {
+      setErrorMsg(publicDataErrorMessage(loadError, t, 'blog.engagementError'))
     }
-  }
+  }, [t, user])
 
   useEffect(() => {
     if (!row?.id) return
     loadEngagement(row.id)
-  }, [row?.id, user?.id])
+  }, [row?.id, loadEngagement])
 
   useEffect(() => {
     if (typeof window === 'undefined') return
@@ -161,12 +167,7 @@ export function BlogPost() {
     )
     setBusy(false)
     if (error) {
-      const msg = String(error.message || '')
-      setErrorMsg(
-        msg.includes('ON CONFLICT') || msg.includes('unique or exclusion constraint')
-          ? `${msg} — Appliquez la migration 020 (contrainte UNIQUE likes) dans Supabase.`
-          : msg,
-      )
+      setErrorMsg(publicDataErrorMessage(error, t, 'blog.actionError'))
       return
     }
     setStatusMsg(t('blog.memberSaved'))
@@ -199,7 +200,7 @@ export function BlogPost() {
     })
     setBusy(false)
     if (error) {
-      setErrorMsg(error.message)
+      setErrorMsg(publicDataErrorMessage(error, t, 'blog.actionError'))
       return
     }
     setCommentText('')
@@ -215,9 +216,24 @@ export function BlogPost() {
     return (
       <div className="section">
         <div className="container">
-          <p style={{ color: 'var(--color-text-muted)' }}>{t('blog.loading')}</p>
+          <ContentSkeleton label={t('blog.loading')} count={1} variant="article" />
         </div>
       </div>
+    )
+  }
+
+  if (postError) {
+    return (
+      <section className="section">
+        <div className="container">
+          <p className="admin-error" role="alert">
+            {publicDataErrorMessage(postError, t, 'blog.loadError')}
+          </p>
+          <Link className="btn btn--outline" to="/blog">
+            {t('blog.backToList')}
+          </Link>
+        </div>
+      </section>
     )
   }
 

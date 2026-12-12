@@ -34,6 +34,20 @@ Les envois passent par **Supabase** : **contact** dans `public.site_lead_message
 
 Le formulaire partenariat peut joindre une image JPEG, PNG ou WebP de 2 Mo maximum. Appliquer aussi `supabase/migrations/026_partnership_request_images.sql` après `006` et `007` : cette migration crée le bucket privé de téléversement et le champ de pièce jointe visible dans la boîte de réception admin.
 
+### Comptes candidats, chatbot et newsletter
+
+Appliquer `supabase/migrations/030_member_services.sql` après les migrations `001` à `029`. Cette migration active le suivi des candidatures aux formations et aux emplois, le stockage privé des PDF, le chat candidat et le quota du chatbot.
+
+Les Edge Functions utilisent des secrets côté serveur uniquement. Dans le projet Supabase, configurer `GEMINI_API_KEY`, `BREVO_API_KEY`, `BREVO_SENDER_EMAIL`, `SITE_URL` (URL publique exacte du site) et `NEWSLETTER_TOKEN_SECRET` (valeur aléatoire longue, générée indépendamment). `SUPABASE_URL`, `SUPABASE_ANON_KEY` et `SUPABASE_SERVICE_ROLE_KEY` sont les variables fournies par Supabase; ne jamais exposer la clé `service_role` dans Vite.
+
+Déployer `geaco-chatbot`, `newsletter-subscription` et `newsletter-campaign` avec le CLI Supabase. Le fichier `supabase/config.toml` laisse les deux routes publiques sans JWT pour permettre les questions du visiteur et les liens de confirmation/désinscription; la campagne exige un JWT et vérifie aussi le rôle admin. La clé Brevo doit autoriser l’envoi depuis l’adresse configurée comme expéditeur.
+
+Pour les tests avec un Supabase local, `supabase/config.toml` désactive explicitement la confirmation (`auth.email.enable_confirmations = false`). Sur le projet Supabase hébergé, ce fichier ne change pas les réglages à distance : désactiver **Confirm email** dans **Authentication → Sign In / Providers → Email**. Dans les deux cas, une inscription réussie ouvre directement une session et les adresses e-mail ne sont pas vérifiées.
+
+Pour un test entièrement local, démarrer Supabase avec le CLI et Docker (`supabase start`), récupérer l’URL API et la clé anon locales avec `supabase status`, puis les utiliser comme `VITE_SUPABASE_URL` et `VITE_SUPABASE_ANON_KEY` dans `.env` avant de redémarrer Vite. Si l’application pointe encore vers l’URL hébergée, le réglage local ne s’applique pas.
+
+Si une inscription antérieure a déjà créé un utilisateur non confirmé, désactiver ce réglage ne garantit pas que cet ancien compte obtiendra une session. Dans **Authentication → Users**, vérifiez l’utilisateur concerné : confirmez-le manuellement si l’option est disponible, ou supprimez uniquement ce compte de test avant de refaire l’inscription.
+
 ### Page blanche ou « rien » sur mobile / ordinateur
 
 1. Vercel → **Deployments** → dernier déploiement : statut **Ready** ? Ouvrir les **Build Logs** (erreur de build = site vide).

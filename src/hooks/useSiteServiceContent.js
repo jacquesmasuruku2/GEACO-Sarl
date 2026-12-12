@@ -10,13 +10,21 @@ export function useSiteServiceContent(serviceKey) {
   const [error, setError] = useState(null)
 
   useEffect(() => {
-    if (!supabase || !serviceKey) {
+    if (!supabase) {
       setRow(null)
       setLoading(false)
+      setError(new Error('Public content is unavailable.'))
+      return
+    }
+    if (!serviceKey) {
+      setRow(null)
+      setLoading(false)
+      setError(null)
       return
     }
     let cancelled = false
     setLoading(true)
+    setError(null)
     supabase
       .from('site_service_content')
       .select('*')
@@ -31,6 +39,12 @@ export function useSiteServiceContent(serviceKey) {
           setError(null)
           setRow(data)
         }
+        setLoading(false)
+      })
+      .catch((loadError) => {
+        if (cancelled) return
+        setError(loadError)
+        setRow(null)
         setLoading(false)
       })
     return () => {
