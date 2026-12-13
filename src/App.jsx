@@ -15,6 +15,7 @@ import { QuoteRequest } from './pages/QuoteRequest'
 import { Legal } from './pages/Legal'
 import { Blog } from './pages/Blog'
 import { BlogPost } from './pages/BlogPost'
+import { Newsletter } from './pages/Newsletter'
 import { Personnel } from './pages/Personnel'
 import { PersonnelDetail } from './pages/PersonnelDetail'
 import { Gallery } from './pages/Gallery'
@@ -57,6 +58,7 @@ export default function App() {
           <Route path="/offres" element={<Offers />} />
           <Route path="/blog/:slug" element={<BlogPost />} />
           <Route path="/blog" element={<Blog />} />
+          <Route path="/newsletter" element={<Newsletter />} />
           <Route path="/services/solution-cafe" element={<Navigate to="/projets/solution-cafe" replace />} />
           <Route path="/domaines" element={<Services />} />
           <Route path="/domaines/:slug" element={<ServiceDetail />} />

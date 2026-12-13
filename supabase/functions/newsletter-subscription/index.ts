@@ -183,8 +183,9 @@ Deno.serve(async (request) => {
       htmlContent: `<p>${escapeHtml(lead)}</p><p>${confirmationLink}</p>`,
       textContent: `${lead}\n${confirmationUrl}`,
     })
-  } catch {
-    console.error('Newsletter confirmation email could not be sent.')
+  } catch (emailError) {
+    const reason = emailError instanceof Error ? emailError.message : 'Unknown email delivery error.'
+    console.error(`Newsletter confirmation email could not be sent: ${reason}`)
     return jsonResponse(request, { error: 'Confirmation email could not be sent. Please try again later.' }, 503)
   }
 

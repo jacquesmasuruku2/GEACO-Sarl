@@ -44,6 +44,27 @@ function IconWhatsApp() {
   )
 }
 
+function IconAccount() {
+  return (
+    <svg
+      className="site-header__account-icon"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      width="20"
+      height="20"
+      fill="none"
+    >
+      <circle cx="12" cy="8" r="3.5" stroke="currentColor" strokeWidth="1.8" />
+      <path
+        d="M5.5 20a6.5 6.5 0 0 1 13 0"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+      />
+    </svg>
+  )
+}
+
 export function Header() {
   const { t, locale } = useI18n()
   const [open, setOpen] = useState(false)
@@ -61,6 +82,7 @@ export function Header() {
     location.pathname.startsWith('/partenariats')
   const resourcesActive =
     location.pathname.startsWith('/blog') ||
+    location.pathname === '/newsletter' ||
     location.pathname.startsWith('/formations') ||
     location.pathname.startsWith('/galerie') ||
     location.pathname.startsWith('/gallery') ||
@@ -147,6 +169,7 @@ export function Header() {
             {navLabel('nav.quote')}
           </Link>
           <Link className="site-header__account" to="/compte">
+            <IconAccount />
             {navLabel('nav.account')}
           </Link>
           <LanguageToggle />
@@ -247,6 +270,9 @@ export function Header() {
             <div className="nav-dropdown__panel" role="menu">
               <Link className="nav-dropdown__link" to="/blog" role="menuitem">
                 {navLabel('nav.blog')}
+              </Link>
+              <Link className="nav-dropdown__link" to="/newsletter" role="menuitem">
+                {navLabel('nav.newsletter')}
               </Link>
               <Link className="nav-dropdown__link" to="/galerie" role="menuitem">
                 {navLabel('nav.gallery')}
@@ -358,6 +384,9 @@ export function Header() {
               <NavLink to="/blog" onClick={closeAll}>
                 {navLabel('nav.blog')}
               </NavLink>
+              <NavLink to="/newsletter" onClick={closeAll}>
+                {navLabel('nav.newsletter')}
+              </NavLink>
               <NavLink to="/galerie" onClick={closeAll}>
                 {navLabel('nav.gallery')}
               </NavLink>
@@ -374,7 +403,8 @@ export function Header() {
         <NavLink to="/devis" onClick={closeAll}>
           {navLabel('nav.quote')}
         </NavLink>
-        <NavLink to="/compte" onClick={closeAll}>
+        <NavLink className="nav-mobile__account" to="/compte" onClick={closeAll}>
+          <IconAccount />
           {navLabel('nav.account')}
         </NavLink>
 
