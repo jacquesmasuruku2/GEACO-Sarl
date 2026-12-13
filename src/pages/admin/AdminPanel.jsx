@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Link, Navigate } from 'react-router-dom'
+import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
 import { supabase, isSupabaseConfigured } from '../../lib/supabase'
 import { useAdminAccess } from '../../hooks/useAdminAccess'
 import { useAdminIdleTimeout } from '../../hooks/useAdminIdleTimeout'
@@ -22,6 +22,29 @@ import {
   FormationRegistrationsAdmin,
   PersonnelApplicationsAdmin,
 } from './editors/InboxMessagesAdmin'
+
+const ADMIN_MODULE_PATHS = {
+  contacts: 'contact',
+  quotes: 'devis',
+  partnerships: 'partenariats',
+  formationRegs: 'inscriptions-formations',
+  jobApps: 'candidatures-emploi',
+  support: 'chat-candidats',
+  cardApps: 'candidatures-cartes',
+  projects: 'projets',
+  partners: 'partenaires',
+  blog: 'blog',
+  formations: 'formations',
+  jobOffers: 'offres-emploi',
+  newsletter: 'newsletter',
+  personnel: 'equipe',
+  cards: 'cartes',
+  gallery: 'galerie',
+  services: 'services',
+}
+const ADMIN_MODULE_IDS_BY_PATH = Object.fromEntries(
+  Object.entries(ADMIN_MODULE_PATHS).map(([id, path]) => [path, id]),
+)
 
 function PanelIcon({ name }) {
   if (name === 'dashboard') {
@@ -144,6 +167,8 @@ function formatDashboardTime(date) {
 }
 
 export function AdminPanel() {
+  const navigate = useNavigate()
+  const { moduleSlug } = useParams()
   const { loading, session, isAdmin, verificationFailed, recheckAdmin } = useAdminAccess()
   const sessionUserId = session?.user?.id
   useAdminIdleTimeout({ enabled: Boolean(session && isAdmin) })
@@ -234,7 +259,7 @@ export function AdminPanel() {
   )
   const contentModules = useMemo(() => modules.filter((m) => m.group !== 'inbox'), [modules])
   const inboxModules = useMemo(() => modules.filter((m) => m.group === 'inbox'), [modules])
-  const [activeModuleId, setActiveModuleId] = useState('dashboard')
+  const activeModuleId = moduleSlug ? ADMIN_MODULE_IDS_BY_PATH[moduleSlug] : 'dashboard'
   const [dashboardUpdatedAt, setDashboardUpdatedAt] = useState(null)
   const [navOpen, setNavOpen] = useState(false)
   const [dashboard, setDashboard] = useState({
@@ -512,7 +537,8 @@ export function AdminPanel() {
     if (id !== activeModuleId && typeof window.__geacoAdminLeaveGuard === 'function') {
       if (!window.__geacoAdminLeaveGuard()) return
     }
-    setActiveModuleId(id)
+    const path = id === 'dashboard' ? '/auth-admin/panel' : `/auth-admin/panel/${ADMIN_MODULE_PATHS[id]}`
+    navigate(path)
     setNavOpen(false)
   }
 
@@ -579,6 +605,10 @@ export function AdminPanel() {
         </div>
       </div>
     )
+  }
+
+  if (moduleSlug && !activeModuleId) {
+    return <Navigate to="/auth-admin/panel" replace />
   }
 
   return (

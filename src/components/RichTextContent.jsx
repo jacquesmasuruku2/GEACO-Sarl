@@ -1,3 +1,7 @@
+import { sanitizeRichTextHtml } from '../lib/richTextHtml'
+
+const HTML_BLOCK_TAG_PATTERN = /<(?:a|blockquote|br|code|em|h[1-3]|hr|i|li|ol|p|pre|s|strong|u|ul)\b/i
+
 function parseInline(text) {
   const tokens = []
   const pattern = /(\*\*[^*]+\*\*|\*[^*]+\*|\[[^\]]+\]\((https?:\/\/[^\s)]+)\))/g
@@ -102,6 +106,18 @@ function toBlocks(text) {
  * Supporte : # ## ###, **gras**, *italique*, listes (-, 1.) et liens [texte](https://...).
  */
 export function RichTextContent({ value, className = '' }) {
+  const content = String(value ?? '')
+  if (HTML_BLOCK_TAG_PATTERN.test(content)) {
+    const safeHtml = sanitizeRichTextHtml(content)
+    if (!safeHtml) return null
+    return (
+      <div
+        className={`rich-text-content ${className}`.trim()}
+        dangerouslySetInnerHTML={{ __html: safeHtml }}
+      />
+    )
+  }
+
   const blocks = toBlocks(value)
   if (!blocks.length) return null
 

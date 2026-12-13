@@ -13,8 +13,12 @@
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.103.0",
+    "@tiptap/react": "^3.35.2",
+    "@tiptap/starter-kit": "^3.35.2",
+    "dompurify": "^3.5.1",
     "html-to-image": "^1.11.13",
     "jszip": "^3.10.2",
+    "marked": "^18.4.1",
     "qrcode.react": "^4.2.0",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",

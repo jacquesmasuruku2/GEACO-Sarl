@@ -6,8 +6,12 @@ verify_jwt = false
 [functions.newsletter-subscription]
 verify_jwt = false
 
+# These handlers verify the user JWT and admin role themselves so CORS preflights can reach them.
 [functions.newsletter-campaign]
-verify_jwt = true
+verify_jwt = false
+
+[functions.newsletter-admin-subscribers]
+verify_jwt = false
 
 [auth.email]
 enable_confirmations = false
