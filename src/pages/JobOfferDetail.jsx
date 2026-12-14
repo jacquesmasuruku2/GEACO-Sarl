@@ -4,6 +4,7 @@ import { ContentSkeleton } from '../components/ContentSkeleton'
 import { JobApplicationForm } from '../components/JobApplicationForm'
 import { RichTextContent } from '../components/RichTextContent'
 import { Seo } from '../components/Seo'
+import { SocialShareBar } from '../components/SocialShareBar'
 import { useSiteJobOffer } from '../hooks/useSiteJobOffers'
 import { useI18n } from '../i18n/useI18n'
 import { normalizeExternalUrl } from '../lib/externalUrl'
@@ -90,6 +91,12 @@ export function JobOfferDetail() {
               {deadline ? <li>{t('offers.deadline')}: {deadline}</li> : null}
             </ul>
           </header>
+
+          <SocialShareBar
+            itemTitle={row.title}
+            shareTitle="sharing.shareJob"
+            className="social-share--detail"
+          />
 
           {row.description ? (
             <div className="job-offer-article__body">

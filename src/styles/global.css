@@ -5327,6 +5327,10 @@ a.personnel-profile__more {
   align-items: start;
 }
 
+.personnel-detail__visual {
+  min-width: 0;
+}
+
 .personnel-detail__media {
   position: relative;
   aspect-ratio: 4 / 5;
@@ -5345,6 +5349,12 @@ a.personnel-profile__more {
 
 .personnel-detail__media[data-has-photo='false'] {
   min-height: 280px;
+}
+
+.personnel-profile__links.personnel-detail__contact-links {
+  justify-content: center;
+  margin-top: 0.75rem;
+  padding-top: 0;
 }
 
 .personnel-detail__content {
@@ -7936,73 +7946,104 @@ a.personnel-profile__more {
   line-height: 1.55;
 }
 
-/* ——— Blog : partage réseaux ——— */
-.blog-share {
-  margin-top: 2rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--color-border);
+/* ——— Share actions ——— */
+.social-share {
+  width: fit-content;
+  margin-top: 1.25rem;
 }
 
-.blog-share__title {
-  margin: 0 0 0.75rem;
-  font-family: var(--font-display);
-  font-size: 0.8125rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--color-vinci-blue-dark);
-}
-
-.blog-share__actions {
+.social-share__inner {
   display: flex;
-  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.social-share__toggle {
+  display: inline-flex;
+  min-height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 150ms ease, background 150ms ease, color 150ms ease;
+}
+
+.social-share__toggle:hover,
+.social-share__toggle[aria-expanded='true'] {
+  border-color: #d79800;
+  background: #ffc516;
+  color: #202a35;
+}
+
+.social-share__toggle:focus-visible {
+  outline: 3px solid rgba(255, 197, 22, 0.65);
+  outline-offset: 3px;
+}
+
+.social-share__actions {
+  display: flex;
+  align-items: center;
   gap: 0.5rem;
 }
 
-.blog-share__btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.55rem 0.9rem;
-  border-radius: 0;
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 0.8125rem;
+.social-share__btn {
+  display: grid;
+  width: 2.65rem;
+  height: 2.65rem;
+  place-items: center;
+  border: 1px solid rgba(14, 28, 44, 0.08);
+  border-radius: 50%;
+  color: #fff;
   text-decoration: none;
+  transition: transform 160ms ease, filter 160ms ease, box-shadow 160ms ease;
+}
+
+.social-share__btn:hover {
   color: #fff;
-  border: none;
-  transition:
-    filter 0.15s ease,
-    box-shadow 0.15s ease;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+  filter: brightness(1.07);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(14, 28, 44, 0.16);
 }
 
-.blog-share__btn:hover {
-  color: #fff;
-  filter: brightness(1.06);
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+.social-share__btn:focus-visible {
+  outline: 3px solid rgba(255, 197, 22, 0.65);
+  outline-offset: 3px;
 }
 
-.blog-share__btn:focus-visible {
-  outline: 2px solid var(--color-vinci-blue);
-  outline-offset: 2px;
+.social-share__btn--whatsapp {
+  background: #128c52;
 }
 
-.blog-share__btn--whatsapp {
-  background: #25d366;
-}
-
-.blog-share__btn--facebook {
+.social-share__btn--facebook {
   background: #1877f2;
 }
 
-.blog-share__btn--linkedin {
+.social-share__btn--linkedin {
   background: #0a66c2;
 }
 
-.blog-share__icon {
-  flex-shrink: 0;
+.social-share__icon {
   display: block;
+  width: 19px;
+  height: 19px;
+}
+
+.social-share--detail {
+  margin-block: 1rem;
+}
+
+@media (max-width: 640px) {
+  .social-share__btn {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
 }
 
 /* ——— Blog : liste cartes avec images ——— */

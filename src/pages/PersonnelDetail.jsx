@@ -2,6 +2,7 @@ import { Link, useParams } from 'react-router-dom'
 import { useI18n } from '../i18n/useI18n'
 import { Seo } from '../components/Seo'
 import { PageHero } from '../components/PageHero'
+import { SocialShareBar } from '../components/SocialShareBar'
 import { formatNavLabel } from '../lib/formatNavLabel'
 import { useSitePersonnelBySlug } from '../hooks/useSitePersonnelBySlug'
 import { PersonnelCardLinks } from '../components/PersonnelCardLinks'
@@ -105,14 +106,23 @@ export function PersonnelDetail() {
 
       <section className="section personnel-detail">
         <div className="container personnel-detail__layout">
-          <div className="personnel-detail__media" data-has-photo={hasPhoto ? 'true' : 'false'}>
-            {hasPhoto ? (
-              <img src={String(member.photo_url).trim()} alt="" />
-            ) : (
-              <span className="personnel-profile__initials" aria-hidden="true">
-                {memberInitials(member.name)}
-              </span>
-            )}
+          <div className="personnel-detail__visual">
+            <div className="personnel-detail__media" data-has-photo={hasPhoto ? 'true' : 'false'}>
+              {hasPhoto ? (
+                <img src={String(member.photo_url).trim()} alt="" />
+              ) : (
+                <span className="personnel-profile__initials" aria-hidden="true">
+                  {memberInitials(member.name)}
+                </span>
+              )}
+            </div>
+            <PersonnelCardLinks
+              className="personnel-detail__contact-links"
+              email={personnelContactEmail({ slug, name: member.name, email: member.email })}
+              facebookUrl={member.facebook_url}
+              linkedinUrl={member.linkedin_url}
+              labels={linkLabels}
+            />
           </div>
 
           <div className="personnel-detail__content">
@@ -125,11 +135,10 @@ export function PersonnelDetail() {
             ) : (
               <p className="personnel-modal__bio personnel-modal__bio--empty">{t('personnel.noBio')}</p>
             )}
-            <PersonnelCardLinks
-              email={personnelContactEmail({ slug, name: member.name, email: member.email })}
-              facebookUrl={member.facebook_url}
-              linkedinUrl={member.linkedin_url}
-              labels={linkLabels}
+            <SocialShareBar
+              itemTitle={member.name}
+              shareTitle="sharing.shareProfile"
+              className="social-share--detail"
             />
             <p style={{ marginTop: '1.25rem' }}>
               <Link className="btn btn--outline" to="/personnel">

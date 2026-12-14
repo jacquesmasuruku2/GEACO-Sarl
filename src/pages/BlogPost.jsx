@@ -6,7 +6,7 @@ import { PageHero } from '../components/PageHero'
 import { ContentSkeleton } from '../components/ContentSkeleton'
 import { useBlogPost } from '../hooks/useBlogPost'
 import { formatNavLabel } from '../lib/formatNavLabel'
-import { BlogShareBar } from '../components/BlogShareBar'
+import { SocialShareBar } from '../components/SocialShareBar'
 import { RichTextContent } from '../components/RichTextContent'
 import { supabase } from '../lib/supabase'
 import { publicDataErrorMessage } from '../lib/publicDataMessage'
@@ -446,7 +446,7 @@ export function BlogPost() {
               </div>
             </section>
           </section>
-          <BlogShareBar articleTitle={row.title} />
+          <SocialShareBar itemTitle={row.title} shareTitle="sharing.shareArticle" />
           <p style={{ marginTop: '2rem' }}>
             <Link className="btn btn--outline" to="/blog">
               {t('blog.backToList')}

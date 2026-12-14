@@ -9,6 +9,16 @@ export const messages = {
       noInternet: 'Pas de connexion à Internet. Connectez-vous pour afficher le contenu.',
       contentUnavailable: 'Impossible de charger le contenu pour le moment. Réessayez plus tard.',
     },
+    sharing: {
+      show: 'Partager',
+      shareArticle: 'Partager cet article',
+      shareJob: 'Partager cette offre d’emploi',
+      shareTraining: 'Partager cette formation',
+      shareProfile: 'Partager ce profil',
+      whatsapp: 'WhatsApp',
+      facebook: 'Facebook',
+      linkedin: 'LinkedIn',
+    },
     account: {
       title: 'Espace candidat',
       lead: 'Gérez votre profil, vos candidatures, vos commentaires et vos échanges avec GEACO.',
@@ -1381,6 +1391,16 @@ export const messages = {
     common: {
       noInternet: 'No internet connection. Connect to the internet to view this content.',
       contentUnavailable: 'Content is unavailable right now. Please try again later.',
+    },
+    sharing: {
+      show: 'Share',
+      shareArticle: 'Share this article',
+      shareJob: 'Share this job opening',
+      shareTraining: 'Share this training',
+      shareProfile: 'Share this profile',
+      whatsapp: 'WhatsApp',
+      facebook: 'Facebook',
+      linkedin: 'LinkedIn',
     },
     account: {
       title: 'Candidate account',

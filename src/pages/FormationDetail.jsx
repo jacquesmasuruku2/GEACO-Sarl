@@ -6,6 +6,7 @@ import { ContactThanksBanner } from '../components/ContactThanksBanner'
 import { ContentSkeleton } from '../components/ContentSkeleton'
 import { FormationRegistrationForm } from '../components/FormationRegistrationForm'
 import { RichTextContent } from '../components/RichTextContent'
+import { SocialShareBar } from '../components/SocialShareBar'
 import { useSiteFormation } from '../hooks/useSiteFormations'
 import {
   formatFormationDate,
@@ -142,6 +143,12 @@ export function FormationDetail() {
           ) : (
             <p className="form-note">{t('formations.noDescription')}</p>
           )}
+
+          <SocialShareBar
+            itemTitle={row.title}
+            shareTitle="sharing.shareTraining"
+            className="social-share--detail"
+          />
 
           <footer className="formation-article__footer">
             {open ? (
