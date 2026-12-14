@@ -2580,6 +2580,34 @@ html.site-header-topbar-hidden .site-topbar {
   cursor: wait;
 }
 
+.admin-login__forgot {
+  align-self: flex-end;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #155fc4;
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 650;
+  text-align: right;
+  cursor: pointer;
+}
+
+.admin-login__forgot:hover {
+  color: #0038a8;
+  text-decoration: underline;
+}
+
+.admin-login__forgot:focus-visible {
+  outline: 3px solid rgba(26, 95, 208, 0.25);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+.admin-login__forgot--back {
+  margin-top: 1rem;
+}
+
 .admin-login__back {
   display: inline-flex;
   margin-top: 1.25rem;

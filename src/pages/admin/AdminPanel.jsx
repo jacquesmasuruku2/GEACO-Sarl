@@ -529,7 +529,7 @@ export function AdminPanel() {
   function signOutSafely() {
     allowUnloadRef.current = true
     supabase.auth.signOut().finally(() => {
-      window.location.assign('/login')
+      window.location.assign('/my-account-login')
     })
   }
 
@@ -551,7 +551,7 @@ export function AdminPanel() {
   }
 
   if (!isSupabaseConfigured || !supabase) {
-    return <Navigate to="/login" replace />
+    return <Navigate to="/my-account-login" replace />
   }
 
   if (loading && (!session || !isAdmin)) {
@@ -563,7 +563,7 @@ export function AdminPanel() {
   }
 
   if (!session) {
-    return <Navigate to="/login" replace />
+    return <Navigate to="/my-account-login" replace />
   }
 
   if (verificationFailed) {

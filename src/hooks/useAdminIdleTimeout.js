@@ -28,7 +28,7 @@ export function useAdminIdleTimeout({ enabled = true } = {}) {
       } catch {
         // ignore
       }
-      navigate('/login', { replace: true, state: { reason: 'idle' } })
+      navigate('/my-account-login', { replace: true, state: { reason: 'idle' } })
     }
 
     function clearTimer() {

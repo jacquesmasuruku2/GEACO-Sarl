@@ -41,8 +41,7 @@ export default function App() {
       <ScrollToTop />
       <OfflineNotice />
       <Routes>
-        <Route path="/login" element={<AuthAdmin />} />
-        <Route path="/auth-admin" element={<Navigate to="/login" replace />} />
+        <Route path="/my-account-login" element={<AuthAdmin />} />
         <Route path="/auth-admin/panel" element={<AdminPanel />} />
         <Route path="/auth-admin/panel/:moduleSlug" element={<AdminPanel />} />
         <Route path="/candidature-carte" element={<CardApplication />} />
