@@ -8,7 +8,6 @@ import { Services } from './pages/Services'
 import { ServiceDetail } from './pages/ServiceDetail'
 import { Projects } from './pages/Projects'
 import { ProjectDetail } from './pages/ProjectDetail'
-import { ProjectSolutionCafe } from './pages/ProjectSolutionCafe'
 import { Partnerships } from './pages/Partnerships'
 import { Contact } from './pages/Contact'
 import { QuoteRequest } from './pages/QuoteRequest'
@@ -65,7 +64,6 @@ export default function App() {
           <Route path="/domaines/:slug" element={<ServiceDetail />} />
           <Route path="/services/:slug" element={<LegacyServiceRedirect />} />
           <Route path="/services" element={<Navigate to="/domaines" replace />} />
-          <Route path="/projets/solution-cafe" element={<ProjectSolutionCafe />} />
           <Route path="/projets/construction" element={<Projects />} />
           <Route path="/projets/agriculture" element={<Projects />} />
           <Route path="/projets/agricoles" element={<Projects />} />

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { supabase } from '../lib/supabase'
 
 /**
- * @param {string} serviceKey agronomie | civil | hydro | solution_cafe
+ * @param {string} serviceKey agronomie | civil | hydro
  */
 export function useSiteServiceContent(serviceKey) {
   const [row, setRow] = useState(null)

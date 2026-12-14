@@ -175,17 +175,6 @@ export function Projects() {
             </p>
           ) : null}
 
-          {!loading && !error && onlyAgricole ? (
-            <aside className="project-featured-note">
-              <p className="project-featured-note__kicker">{t('projects.agricultureTitle')}</p>
-              <h2>{t('projects.solutionCafe.title')}</h2>
-              <p>{t('projects.solutionCafe.lead')}</p>
-              <Link className="projects-entry__link" to="/projets/solution-cafe">
-                {t('projects.viewProject')}
-              </Link>
-            </aside>
-          ) : null}
-
           {!loading && !error && !isDomainPage ? (
             <>
               {renderDomainSection(

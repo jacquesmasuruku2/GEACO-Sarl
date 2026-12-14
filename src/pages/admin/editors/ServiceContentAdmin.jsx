@@ -6,11 +6,10 @@ const LABELS = {
   agronomie: 'Agriculture (/domaines/agriculture)',
   civil: 'Construction (/domaines/construction)',
   hydro: 'WASH (/domaines/wash)',
-  solution_cafe: 'Solution Café (projet → /projets/solution-cafe)',
 }
 
 export function ServiceContentAdmin() {
-  const [serviceKey, setServiceKey] = useState('solution_cafe')
+  const [serviceKey, setServiceKey] = useState('agronomie')
   const [editingKey, setEditingKey] = useState(null)
   const [metaTitle, setMetaTitle] = useState('')
   const [metaDescription, setMetaDescription] = useState('')

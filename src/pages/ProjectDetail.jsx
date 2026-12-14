@@ -7,7 +7,7 @@ import { RichTextContent } from '../components/RichTextContent'
 import { formatProjectDate, projectCategoryPath, projectCategoryLabel } from '../lib/projectDisplay'
 import { publicDataErrorMessage } from '../lib/publicDataMessage'
 
-const RESERVED = new Set(['construction', 'agriculture', 'agricoles', 'wash', 'solution-cafe'])
+const RESERVED = new Set(['construction', 'agriculture', 'agricoles', 'wash'])
 
 export function ProjectDetail() {
   const { slug } = useParams()

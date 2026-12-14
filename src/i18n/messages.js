@@ -305,18 +305,6 @@ export const messages = {
       panelHydroKicker: 'Hydraulique',
       panelHydroLead:
         'Irrigation, drainage, forages et adductions : sécuriser l’eau pour les cultures et les communautés.',
-      solutionCafeSpotlight: {
-        badge: 'Projet agricole',
-        title: 'Solution Café — achat, décorticage et commercialisation',
-        lead:
-          'Projet agricole de GEACO SARL : achat de café, traitement / décorticage, puis vente du café décortiqué.',
-        bullets: [
-          'Achat de café auprès des producteurs',
-          'Traitement et décorticage',
-          'Commercialisation du café décortiqué',
-        ],
-        cta: 'Voir le projet Solution Café',
-      },
       promoEyebrow: 'Essentiel GEACO',
       promoTitle: 'Une entreprise intégrée au service des territoires',
       promoText:
@@ -541,9 +529,6 @@ export const messages = {
         text:
           'Achat, importation et vente de matériaux de construction, équipements électriques et informatiques ; produits agricoles ; formation professionnelle et transfert de compétences.',
       },
-      solutionCafe: {
-        navTitle: 'solution café',
-      },
       hub: {
         backToHub: 'Toutes les expertises',
         contactCta: 'Nous contacter',
@@ -682,64 +667,6 @@ export const messages = {
             },
           ],
         },
-        solutionCafe: {
-          metaTitle: 'Solution Café — GEACO SARL',
-          metaDesc:
-            'Filière café du champ à l’export : production, transformation et marchés internationaux pour le café congolais.',
-          title: 'Solution Café',
-          projectBadge: 'Projet opérationnel — filière café GEACO',
-          heroImage:
-            'https://images.unsplash.com/photo-1447933601408-4c668d815b56?auto=format&fit=crop&w=1800&q=80',
-          intro:
-            'Le Groupe d’études agronomiques et de construction (GEACO SARL) porte le projet Solution Café : une filière structurante qui valorise le café congolais, de la production à l’exportation, avec une exigence de qualité et de traçabilité.',
-          approachTitle: 'Notre approche',
-          approachText:
-            'Relier producteurs, post-récolte et marchés internationaux avec traçabilité et qualité, pour revaloriser le travail des coopératives.',
-          deliverables: [
-            'Itinéraires techniques café et fiches qualité',
-            'Protocoles post-récolte (tri, séchage, défauts)',
-            'Documentation d’export et suivi logistique',
-          ],
-          sections: [
-            {
-              title: 'Un projet d’entreprise, ancré terrain et marchés',
-              text:
-                'Solution Café n’est pas un simple slogan : il s’agit d’un programme opérationnel qui relie les producteurs, les étapes de tri et de transformation, et l’accès aux acheteurs internationaux.',
-            },
-            {
-              title: 'Périmètre « du champ à la tasse »',
-              items: [
-                'Sélection variétale, conduite culturale et récolte encadrée',
-                'Post-récolte : tri, séchage, contrôle de défauts et préparation export',
-                'Logistique, documentation d’export et relations acheteurs',
-              ],
-            },
-            {
-              title: 'Nos prestations sur la filière',
-              items: [
-                'Production de café de qualité',
-                'Traitement et transformation',
-                'Exportations vers les marchés internationaux',
-              ],
-            },
-            {
-              title: 'Qualité et durabilité',
-              text: 'Avec Solution Café, nous garantissons un café naturel, authentique et durable, cultivé avec passion et respect de l’environnement.',
-            },
-            {
-              title: 'Notre engagement',
-              text: 'Soutenir les producteurs locaux, promouvoir l’agriculture durable et offrir aux consommateurs un café qui reflète la richesse du terroir congolais.',
-            },
-            {
-              title: 'Contact Solution Café',
-              text: 'Pour plus d’informations : +243 808 368 955 / 097 747 2158 — geacosarl@gmail.com',
-            },
-            {
-              title: '',
-              text: 'GEACO SARL — Cultiver l’avenir, bâtir le durable.',
-            },
-          ],
-        },
       },
     },
     projects: {
@@ -749,13 +676,6 @@ export const messages = {
       lead:
         'Cette section présente des typologies d’interventions réalisées ou accompagnées par nos équipes. Les fiches détaillées pourront être enrichies au fil des projets.',
       items: [
-        {
-          title: 'Solution Café',
-          tag: 'Agriculture · Café',
-          desc: 'Projet agricole GEACO : achat de café, traitement et décorticage, puis commercialisation du café décortiqué.',
-          impact: 'Valorisation locale de la filière café et accès au marché pour le café traité.',
-          href: '/projets/solution-cafe',
-        },
         {
           title: 'Aménagement hydro-agricole villageois',
           tag: 'WASH',
@@ -850,42 +770,6 @@ export const messages = {
         ],
       },
       agricultureTitle: 'Projets agricoles',
-      solutionCafe: {
-        metaTitle: 'Solution Café — Projet agricole — GEACO SARL',
-        metaDesc:
-          'Projet agricole GEACO : achat de café, traitement et décorticage, vente du café décortiqué au Nord-Kivu.',
-        title: 'Solution Café',
-        lead:
-          'Projet agricole de GEACO SARL centré sur l’achat de café, son traitement / décorticage, puis la vente du café décortiqué.',
-        status: 'Projet agricole en cours',
-        activityTitle: 'Activité du projet',
-        activityText:
-          'Solution Café n’est pas un domaine de services séparé : c’est un projet agricole opérationnel. GEACO achète le café, assure le traitement et le décorticage, puis commercialise le café décortiqué.',
-        chainTitle: 'Chaîne opérationnelle',
-        steps: [
-          {
-            title: 'Achat',
-            text: 'Approvisionnement auprès des producteurs et opérateurs locaux.',
-          },
-          {
-            title: 'Traitement / décorticage',
-            text: 'Préparation du café pour obtenir un produit décortiqué prêt à la vente.',
-          },
-          {
-            title: 'Commercialisation',
-            text: 'Vente du café décortiqué sur les circuits de marché.',
-          },
-        ],
-        offerTitle: 'Ce que couvre le projet',
-        offerItems: [
-          'Achat de café',
-          'Traitement et décorticage',
-          'Vente du café décortiqué',
-          'Ancrage agricole au Nord-Kivu',
-        ],
-        ctaTitle: 'Intéressé par ce projet ou un projet similaire ?',
-        ctaLead: 'Contactez-nous pour un partenariat d’approvisionnement, de traitement ou de commercialisation.',
-      },
     },
     partnerships: {
       metaTitle: 'Partenariats — GEACO SARL',
@@ -1909,9 +1793,6 @@ export const messages = {
         text:
           'Import and sale of construction materials, electrical and IT equipment; agricultural products; vocational training and skills transfer.',
       },
-      solutionCafe: {
-        navTitle: 'solution coffee',
-      },
       hub: {
         backToHub: 'All expertise areas',
         contactCta: 'Contact us',
@@ -2050,51 +1931,6 @@ export const messages = {
             },
           ],
         },
-        solutionCafe: {
-          metaTitle: 'Solution Café — GEACO SARL',
-          metaDesc:
-            'Coffee value chain from field to export: production, processing and international markets for Congolese coffee.',
-          title: 'Solution Café',
-          projectBadge: 'Operational programme — GEACO coffee value chain',
-          heroImage:
-            'https://images.unsplash.com/photo-1447933601408-4c668d815b56?auto=format&fit=crop&w=1800&q=80',
-          intro:
-            'GEACO SARL presents Solution Café, a full value chain programme that promotes Congolese coffee from production through export.',
-          approachTitle: 'Our approach',
-          approachText:
-            'Connect growers, post-harvest and international markets with traceability and quality, to revalue cooperative work.',
-          deliverables: [
-            'Coffee technical itineraries and quality sheets',
-            'Post-harvest protocols (sorting, drying, defects)',
-            'Export documentation and logistics tracking',
-          ],
-          sections: [
-            {
-              title: 'What we deliver on the chain',
-              items: [
-                'Quality coffee production',
-                'Processing and transformation',
-                'Exports to international markets',
-              ],
-            },
-            {
-              title: 'Quality and sustainability',
-              text: 'With Solution Café we commit to natural, authentic and sustainable coffee, grown with care and respect for the environment.',
-            },
-            {
-              title: 'Our commitment',
-              text: 'Support local growers, promote sustainable agriculture and offer consumers coffee that reflects the richness of Congolese terroir.',
-            },
-            {
-              title: 'Solution Café contact',
-              text: 'For more information: +243 808 368 955 / 097 747 2158 — geacosarl@gmail.com',
-            },
-            {
-              title: '',
-              text: 'GEACO SARL — Cultivate the future, build for sustainability.',
-            },
-          ],
-        },
       },
     },
     projects: {
@@ -2104,13 +1940,6 @@ export const messages = {
       lead:
         'Illustrative types of assignments delivered or supported by our teams. Detailed case studies can be added over time.',
       items: [
-        {
-          title: 'Solution Café',
-          tag: 'Agriculture · Coffee',
-          desc: 'GEACO agricultural project: coffee purchasing, processing/hulling, then sale of hulled coffee.',
-          impact: 'Local value addition in the coffee chain and market access for processed coffee.',
-          href: '/projets/solution-cafe',
-        },
         {
           title: 'Village hydro-agricultural scheme',
           tag: 'WASH',
@@ -2205,42 +2034,6 @@ export const messages = {
         ],
       },
       agricultureTitle: 'Agricultural projects',
-      solutionCafe: {
-        metaTitle: 'Solution Café — Agricultural project — GEACO SARL',
-        metaDesc:
-          'GEACO agricultural project: coffee buying, processing/hulling, and sale of hulled coffee in North Kivu.',
-        title: 'Solution Café',
-        lead:
-          'GEACO SARL agricultural project focused on buying coffee, processing/hulling it, then selling hulled coffee.',
-        status: 'Ongoing agricultural project',
-        activityTitle: 'Project activity',
-        activityText:
-          'Solution Café is not a separate service domain: it is an operational agricultural project. GEACO buys coffee, handles processing and hulling, then sells hulled coffee.',
-        chainTitle: 'Operational chain',
-        steps: [
-          {
-            title: 'Buying',
-            text: 'Sourcing from local producers and operators.',
-          },
-          {
-            title: 'Processing / hulling',
-            text: 'Preparing coffee into hulled product ready for sale.',
-          },
-          {
-            title: 'Sales',
-            text: 'Commercialisation of hulled coffee through market channels.',
-          },
-        ],
-        offerTitle: 'What the project covers',
-        offerItems: [
-          'Coffee purchasing',
-          'Processing and hulling',
-          'Sale of hulled coffee',
-          'Agricultural footprint in North Kivu',
-        ],
-        ctaTitle: 'Interested in this project or a similar one?',
-        ctaLead: 'Contact us for sourcing, processing or commercialisation partnerships.',
-      },
     },
     partnerships: {
       metaTitle: 'Partnerships — GEACO SARL',
