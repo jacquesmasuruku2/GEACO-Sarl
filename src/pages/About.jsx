@@ -45,6 +45,10 @@ export function About() {
     { label: t('about.durationLabel'), value: t('about.durationValue') },
     { label: t('about.statutesLabel'), value: t('about.statutesValue') },
     { label: t('about.managerLabel'), value: t('about.managerValue') },
+    { label: t('legal.taxNumber'), value: 'A2614327C' },
+    { label: t('legal.commercialRegister'), value: 'CD/BBO/RCCM/26-B-570' },
+    { label: t('legal.nationalId'), value: '19-H5300-N78801J' },
+    { label: t('legal.socialSecurityNumber'), value: '10133800' },
   ]
 
   return (
@@ -76,7 +80,6 @@ export function About() {
               </div>
             ))}
           </dl>
-          <p className="about-identity__note">{t('about.registrationNote')}</p>
         </div>
       </section>
 

@@ -2,7 +2,8 @@ import { useCallback, useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { useI18n } from '../i18n/useI18n'
 
-const SESSION_KEY = 'geaco-newsletter-popup-shown'
+const DISMISSAL_KEY = 'geaco-newsletter-popup-dismissed'
+const LEGACY_SESSION_KEY = 'geaco-newsletter-popup-shown'
 
 export function NewsletterPopup() {
   const { t } = useI18n()
@@ -11,9 +12,9 @@ export function NewsletterPopup() {
   const close = useCallback(() => {
     setOpen(false)
     try {
-      window.sessionStorage.setItem(SESSION_KEY, '1')
+      window.localStorage.setItem(DISMISSAL_KEY, '1')
     } catch {
-      // Closing the prompt still works when storage is disabled.
+      // Closing the prompt still works when storage is unavailable.
     }
   }, [])
 
@@ -24,9 +25,13 @@ export function NewsletterPopup() {
       || pathname.startsWith('/auth-admin')
     ) return undefined
     try {
-      if (window.sessionStorage.getItem(SESSION_KEY)) return undefined
+      if (window.localStorage.getItem(DISMISSAL_KEY)) return undefined
+      if (window.sessionStorage.getItem(LEGACY_SESSION_KEY)) {
+        window.localStorage.setItem(DISMISSAL_KEY, '1')
+        return undefined
+      }
     } catch {
-      // The timed prompt remains available when session storage is disabled.
+      // The timed prompt remains available when storage is unavailable.
     }
 
     const timerId = window.setTimeout(() => setOpen(true), 18000)

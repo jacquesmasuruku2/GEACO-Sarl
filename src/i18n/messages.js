@@ -325,7 +325,7 @@ export const messages = {
       legalInfoTitle: 'Informations légales essentielles',
       legalInfoLead: 'Extraits des statuts de la société (siège social et informations administratives).',
       rccmLabel: 'RCCM',
-      rccmValue: 'RCCM et numéro Impôt en cours de négociation',
+      rccmValue: 'CD/BBO/RCCM/26-B-570',
       hqLabel: 'Siège social',
       hqValue: 'Goma, RDC — Province du Nord-Kivu, Avenue Erengeti, N°46, Quartier Kyeshero, Commune de Goma.',
       branchLabel: 'Adresse complémentaire',
@@ -353,8 +353,6 @@ export const messages = {
       statutesValue: 'Mai 2025',
       managerLabel: 'Gérant',
       managerValue: 'Baraka Musa Eric — mandat initial de quatre années, renouvelable',
-      registrationNote:
-        'Le numéro RCCM et le numéro d’impôt sont en cours d’obtention ; ils seront publiés dès confirmation officielle.',
       officesTitle: 'Implantations',
       officesLead: 'Trois implantations au Nord-Kivu : siège, agence et bureau de terrain.',
       objectTitle: 'Objet social (synthèse)',
@@ -1233,9 +1231,9 @@ export const messages = {
       financeTitle: 'Bénéfices et dividendes',
       financeText:
         'Les produits nets de l’exercice, déduction faite des frais généraux et charges, constituent les bénéfices nets. Une réserve légale est constituée à hauteur d’un dixième des bénéfices. Les dividendes sont mis en paiement après approbation des comptes par l’assemblée générale.',
-      finalTitle: 'Entrée en vigueur et litiges',
+      finalTitle: 'Litiges',
       finalText:
-        'Les statuts entrent en vigueur après obtention du numéro de Registre du Commerce et du Crédit Mobilier (RCCM). Toute contestation est d’abord réglée par arbitrage.',
+        'Toute contestation est d’abord réglée par arbitrage.',
       aboutLink: 'À propos de GEACO',
       contactLink: 'Nous contacter',
     },
@@ -1592,7 +1590,7 @@ export const messages = {
       legalInfoTitle: 'Key legal information',
       legalInfoLead: 'Extracts from the company statutes (registered office and administrative details).',
       rccmLabel: 'RCCM',
-      rccmValue: 'RCCM and tax number under negotiation',
+      rccmValue: 'CD/BBO/RCCM/26-B-570',
       hqLabel: 'Registered office',
       hqValue: 'Goma, DRC — North Kivu Province, Avenue Erengeti, No. 46, Kyeshero District, Commune of Goma.',
       branchLabel: 'Additional address',
@@ -1620,8 +1618,6 @@ export const messages = {
       statutesValue: 'May 2025',
       managerLabel: 'Managing director',
       managerValue: 'Baraka Musa Eric — initial four-year term, renewable',
-      registrationNote:
-        'RCCM and tax numbers are being obtained and will be published once officially confirmed.',
       officesTitle: 'Locations',
       officesLead: 'Three locations in North Kivu: head office, branch and field office.',
       objectTitle: 'Corporate purpose (summary)',
@@ -2492,9 +2488,9 @@ export const messages = {
       financeTitle: 'Profits and dividends',
       financeText:
         'Net income for the year, after general expenses and charges, constitutes net profit. A legal reserve is built up to one tenth of profits. Dividends are paid after accounts are approved by the general meeting.',
-      finalTitle: 'Entry into force and disputes',
+      finalTitle: 'Disputes',
       finalText:
-        'The statutes take effect after obtaining the RCCM registration number. Any dispute shall first be settled by arbitration.',
+        'Any dispute shall first be settled by arbitration.',
       aboutLink: 'About GEACO',
       contactLink: 'Contact us',
     },

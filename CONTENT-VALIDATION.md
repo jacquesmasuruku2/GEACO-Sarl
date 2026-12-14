@@ -9,8 +9,10 @@ Document généré lors de la refonte structurelle (12 septembre 2026).
 | --- | --- | --- |
 | Dénomination | GEACO SARL (site) | Confirmer |
 | Page Facebook | Libellé « GEACO ASBL » | Clarifier SARL vs ASBL et liens officiels |
-| RCCM | Affiché « en cours de négociation » | Ne plus utiliser comme argument de confiance ; publier uniquement si exact |
-| Numéro d’impôt | Idem | À confirmer |
+| NIF | `A2614327C` (valeur communiquée par GEACO) | Publié dans les informations légales |
+| RCCM | `CD/BBO/RCCM/26-B-570` (valeur communiquée par GEACO) | Publié dans les informations légales |
+| ID.NAT | `19-H5300-N78801J` (valeur communiquée par GEACO) | Publié dans les informations légales |
+| CNSS | `10133800` (valeur communiquée par GEACO) | Publié dans les informations légales |
 
 ## Téléphones (contradiction)
 
