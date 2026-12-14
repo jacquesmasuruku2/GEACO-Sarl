@@ -24,6 +24,28 @@
       "destination": "/api/formation-preview/:slug"
     },
     {
+      "source": "/personnel/:slug",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": "(?i).*(facebookexternalhit|facebot|twitterbot|linkedinbot|whatsapp|telegrambot|slackbot|discordbot|skypeuripreview|pinterest).*"
+        }
+      ],
+      "destination": "/api/social-preview/personnel/:slug"
+    },
+    {
+      "source": "/offres/emploi/:slug",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": "(?i).*(facebookexternalhit|facebot|twitterbot|linkedinbot|whatsapp|telegrambot|slackbot|discordbot|skypeuripreview|pinterest).*"
+        }
+      ],
+      "destination": "/api/social-preview/job/:slug"
+    },
+    {
       "source": "/((?!assets/|favicon\\.svg|icons\\.svg).*)",
       "destination": "/index.html"
     }

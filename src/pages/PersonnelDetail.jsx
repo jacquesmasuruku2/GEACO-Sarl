@@ -89,6 +89,8 @@ export function PersonnelDetail() {
         title={`${member.name} — ${t('personnel.title')}`}
         description={member.role || t('personnel.metaDesc')}
         path={path}
+        image={member.photo_url}
+        type="profile"
       />
 
       <PageHero
