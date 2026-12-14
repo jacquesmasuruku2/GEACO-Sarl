@@ -77,7 +77,7 @@ export function FormationDetail() {
   const cover = String(row.image_url ?? '').trim()
   const path = formationPath(row.slug)
   const shareUrl =
-    typeof window !== 'undefined' ? `${window.location.origin}${path}` : path
+    typeof window !== 'undefined' ? `${window.location.origin}${window.location.pathname}` : path
 
   async function copyShareLink() {
     try {

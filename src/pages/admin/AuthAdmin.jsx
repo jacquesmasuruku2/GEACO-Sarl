@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { supabase, isSupabaseConfigured } from '../../lib/supabase'
+import { useI18n } from '../../i18n/useI18n'
 
 export function AuthAdmin() {
+  const { locale } = useI18n()
   const navigate = useNavigate()
   const location = useLocation()
   const idleExpired = location.state?.reason === 'idle'
@@ -91,7 +93,7 @@ export function AuthAdmin() {
 
       const normalizedEmail = email.trim().toLowerCase()
       if (forgotMode) {
-        const redirectTo = new URL('/my-account-login?mode=recovery', window.location.origin).toString()
+        const redirectTo = new URL(`/${locale}/my-account-login?mode=recovery`, window.location.origin).toString()
         const { error: resetError } = await supabase.auth.resetPasswordForEmail(normalizedEmail, {
           redirectTo,
         })

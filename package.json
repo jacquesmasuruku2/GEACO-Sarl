@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/generate-social-previews.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
     "admin:create-user": "node scripts/create-admin-user.mjs",

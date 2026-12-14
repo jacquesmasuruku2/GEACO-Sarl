@@ -79,7 +79,7 @@ function renderMessageWithLinks(text) {
 }
 
 export function GeacoChatbot({ standalone = false }) {
-  const { t } = useI18n()
+  const { t, locale } = useI18n()
   const [open, setOpen] = useState(standalone)
   const [messages, setMessages] = useState([])
   const [input, setInput] = useState('')
@@ -93,6 +93,7 @@ export function GeacoChatbot({ standalone = false }) {
     () => readStoredValue(SOUND_SETTING_KEY, 'true') === 'true',
   )
   const [menuNotice, setMenuNotice] = useState('')
+  const assistantPath = `/${locale}/assistant-chat`
   const messagesRef = useRef(null)
   const visitorOpenedRef = useRef(false)
   const audioContextRef = useRef(null)
@@ -248,7 +249,7 @@ export function GeacoChatbot({ standalone = false }) {
   function openPopout() {
     markWelcomeShown()
     const popup = window.open(
-      `${window.location.origin}/assistant-chat`,
+      `${window.location.origin}${assistantPath}`,
       'geaco-assistant-chat',
       'popup,width=440,height=760,resizable=yes',
     )
@@ -261,7 +262,7 @@ export function GeacoChatbot({ standalone = false }) {
 
   async function copyChatLink() {
     try {
-      await navigator.clipboard.writeText(`${window.location.origin}/assistant-chat`)
+      await navigator.clipboard.writeText(`${window.location.origin}${assistantPath}`)
       setMenuNotice(t('chatbot.linkCopied'))
     } catch {
       setMenuNotice(t('chatbot.clipboardUnavailable'))

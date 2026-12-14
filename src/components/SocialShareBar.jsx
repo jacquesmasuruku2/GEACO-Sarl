@@ -1,5 +1,4 @@
 import { useId, useMemo, useState } from 'react'
-import { useLocation } from 'react-router-dom'
 import { useI18n } from '../i18n/useI18n'
 
 function IconWhatsApp() {
@@ -40,14 +39,10 @@ function IconLinkedIn() {
  */
 export function SocialShareBar({ itemTitle, shareTitle, className = '' }) {
   const { t } = useI18n()
-  const { pathname } = useLocation()
   const [open, setOpen] = useState(false)
   const actionsId = useId()
 
-  const pageUrl = useMemo(() => {
-    if (typeof window === 'undefined') return ''
-    return `${window.location.origin}${pathname}`
-  }, [pathname])
+  const pageUrl = typeof window === 'undefined' ? '' : `${window.location.origin}${window.location.pathname}`
 
   const links = useMemo(() => {
     if (!pageUrl) return { wa: '', fb: '', li: '' }

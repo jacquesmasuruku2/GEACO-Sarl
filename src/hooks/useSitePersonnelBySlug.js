@@ -5,7 +5,7 @@ import { supabase } from '../lib/supabase'
  * Charge une fiche équipe publiée par slug (n’importe quelle locale, FR en priorité).
  * @param {string} slug
  */
-export function useSitePersonnelBySlug(slug) {
+export function useSitePersonnelBySlug(slug, locale = 'fr') {
   const [member, setMember] = useState(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
@@ -43,7 +43,11 @@ export function useSitePersonnelBySlug(slug) {
           setMember(null)
         } else {
           const rows = data ?? []
-          const preferred = rows.find((r) => r.locale === 'fr') ?? rows[0] ?? null
+          const preferred =
+            rows.find((r) => r.locale === (locale === 'en' ? 'en' : 'fr')) ??
+            rows.find((r) => r.locale === 'fr') ??
+            rows[0] ??
+            null
           setError(null)
           setMember(preferred)
         }
@@ -59,7 +63,7 @@ export function useSitePersonnelBySlug(slug) {
     return () => {
       cancelled = true
     }
-  }, [slug])
+  }, [slug, locale])
 
   return { member, loading, error }
 }

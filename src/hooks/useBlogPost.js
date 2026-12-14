@@ -26,22 +26,34 @@ export function useBlogPost(slug, locale) {
     let cancelled = false
     setLoading(true)
     setError(null)
-    supabase
-      .from('site_blog_posts')
-      .select('*')
-      .eq('slug', slug)
-      .eq('locale', locale === 'en' ? 'en' : 'fr')
-      .eq('published', true)
-      .maybeSingle()
-      .then(({ data, error: qErr }) => {
+    async function loadPost() {
+      const requestedLocale = locale === 'en' ? 'en' : 'fr'
+      const { data, error: queryError } = await supabase
+        .from('site_blog_posts')
+        .select('*')
+        .eq('slug', slug)
+        .eq('locale', requestedLocale)
+        .eq('published', true)
+        .maybeSingle()
+      if (queryError) throw queryError
+      if (data || requestedLocale === 'fr') return data
+
+      const { data: fallback, error: fallbackError } = await supabase
+        .from('site_blog_posts')
+        .select('*')
+        .eq('slug', slug)
+        .eq('locale', 'fr')
+        .eq('published', true)
+        .maybeSingle()
+      if (fallbackError) throw fallbackError
+      return fallback
+    }
+
+    loadPost()
+      .then((data) => {
         if (cancelled) return
-        if (qErr) {
-          setError(qErr)
-          setRow(null)
-        } else {
-          setError(null)
-          setRow(data)
-        }
+        setError(null)
+        setRow(data)
         setLoading(false)
       })
       .catch((loadError) => {

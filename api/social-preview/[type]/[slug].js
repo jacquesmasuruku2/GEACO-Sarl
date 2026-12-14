@@ -1,7 +1,7 @@
 import process from 'node:process'
 
 const DEFAULT_OG_IMAGE = '/geaco-logo-transparent.png'
-const DEFAULT_SITE_URL = 'https://www.geacosarl.org'
+const DEFAULT_SITE_URL = 'https://geacosarl.org'
 
 const PREVIEW_TYPES = {
   blog: {
@@ -27,6 +27,14 @@ const PREVIEW_TYPES = {
     path: '/offres/emploi',
     imageField: 'image_url',
     description: (row) => row.summary || row.title || 'Découvrez les offres d’emploi de GEACO SARL.',
+    type: 'article',
+  },
+  project: {
+    table: 'site_projects',
+    select: 'slug,title,tag,description,image_url',
+    path: '/projets',
+    imageField: 'image_url',
+    description: (row) => row.description || row.tag || row.title || 'Découvrez les projets de GEACO SARL.',
     type: 'article',
   },
 }
@@ -108,7 +116,10 @@ export default async function handler(request, response) {
 
   let siteUrl
   try {
-    siteUrl = new URL(process.env.VITE_PUBLIC_SITE_URL || DEFAULT_SITE_URL).origin
+    const configuredSiteUrl = process.env.VITE_PUBLIC_SITE_URL || DEFAULT_SITE_URL
+    siteUrl = new URL(
+      /^https?:\/\//i.test(configuredSiteUrl) ? configuredSiteUrl : `https://${configuredSiteUrl}`,
+    ).origin
   } catch (error) {
     console.error('Social preview has an invalid VITE_PUBLIC_SITE_URL.', error)
     return response.status(500).send('Social preview is not configured')
@@ -150,10 +161,13 @@ export default async function handler(request, response) {
     return response.status(502).send('Unable to load social preview')
   }
 
-  const row = Array.isArray(rows) ? rows.find((item) => item.locale === 'fr') || rows[0] : null
+  const locale = request.query.locale === 'en' ? 'en' : 'fr'
+  const row = Array.isArray(rows)
+    ? rows.find((item) => item.locale === locale) || rows.find((item) => item.locale === 'fr') || rows[0]
+    : null
   if (!row) return response.status(404).send('Published content not found')
 
-  const pageUrl = new URL(`${config.path}/${encodeURIComponent(row.slug)}`, siteUrl).href
+  const pageUrl = new URL(`/${locale}${config.path}/${encodeURIComponent(row.slug)}`, siteUrl).href
   const imageUrl =
     getPublicUrl(row[config.imageField] || '', siteUrl) ||
     getPublicUrl(DEFAULT_OG_IMAGE, siteUrl)

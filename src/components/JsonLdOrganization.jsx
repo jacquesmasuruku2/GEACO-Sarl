@@ -5,14 +5,18 @@ import { SITE_CONTACT } from '../data/siteContact'
  * Données structurées Schema.org — améliore la compréhension par les moteurs de recherche.
  */
 export function JsonLdOrganization() {
-  const base = (import.meta.env.VITE_PUBLIC_SITE_URL || '').replace(/\/$/, '')
+  const configuredSiteUrl = String(import.meta.env.VITE_PUBLIC_SITE_URL || 'https://geacosarl.org').trim()
+  const normalizedSiteUrl = /^https?:\/\//i.test(configuredSiteUrl)
+    ? configuredSiteUrl
+    : `https://${configuredSiteUrl}`
+  const base = new URL(normalizedSiteUrl).origin
   const data = {
     '@context': 'https://schema.org',
     '@type': 'ProfessionalService',
     name: SITE_CONTACT.legalName,
     description:
       'Études, conception et réalisation de projets intégrés en agriculture, construction et WASH — RDC.',
-    url: base || undefined,
+    url: new URL('/fr', base).href,
     email: SITE_CONTACT.emails,
     telephone: [SITE_CONTACT.phonePrimaryTel, SITE_CONTACT.whatsappTel],
     address: [
@@ -42,8 +46,6 @@ export function JsonLdOrganization() {
     priceRange: '$$',
     sameAs: [SOCIAL_LINKS.facebookGeacoAsbl, SOCIAL_LINKS.linkedinCompany],
   }
-
-  if (!data.url) delete data.url
 
   return (
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />

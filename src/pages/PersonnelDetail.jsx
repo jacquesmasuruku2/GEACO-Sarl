@@ -27,7 +27,7 @@ function memberInitials(name) {
 export function PersonnelDetail() {
   const { slug } = useParams()
   const { t, locale } = useI18n()
-  const { member, loading, error } = useSitePersonnelBySlug(slug || '')
+  const { member, loading, error } = useSitePersonnelBySlug(slug || '', locale)
 
   const linkLabels = {
     email: t('personnel.cardLinkEmail'),

@@ -1,5 +1,6 @@
 import { Helmet } from 'react-helmet-async'
 import { SITE_CONTACT } from '../data/siteContact'
+import { localeFromPath } from '../i18n/localeRouting'
 
 const DEFAULT_OG = '/geaco-logo-transparent.png'
 
@@ -18,8 +19,14 @@ function toAbsoluteUrl(value, baseUrl) {
  * @param {{ title: string, description: string, path?: string, image?: string, type?: string, noindex?: boolean }} props — `noindex` évite canonical et indexation (ex. 404).
  */
 export function Seo({ title, description, path = '', image = DEFAULT_OG, type = 'website', noindex = false }) {
-  const siteUrl = (import.meta.env.VITE_PUBLIC_SITE_URL || '').replace(/\/$/, '')
-  const canonical = siteUrl && !noindex ? `${siteUrl}${path}` : undefined
+  const configuredSiteUrl = String(import.meta.env.VITE_PUBLIC_SITE_URL || SITE_CONTACT.websiteUrl).trim()
+  const normalizedSiteUrl = /^https?:\/\//i.test(configuredSiteUrl)
+    ? configuredSiteUrl
+    : `https://${configuredSiteUrl}`
+  const siteUrl = toAbsoluteUrl(normalizedSiteUrl, SITE_CONTACT.websiteUrl)?.replace(/\/$/, '')
+  const locale = localeFromPath(window.location.pathname) || 'fr'
+  const pagePath = path === '/' ? '' : path.startsWith('/') ? path : `/${path}`
+  const canonical = siteUrl && !noindex ? `${siteUrl}/${locale}${pagePath}` : undefined
   const imageUrl =
     toAbsoluteUrl(image, siteUrl || SITE_CONTACT.websiteUrl) ||
     toAbsoluteUrl(DEFAULT_OG, SITE_CONTACT.websiteUrl)

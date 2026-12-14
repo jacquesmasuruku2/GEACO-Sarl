@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useState, useEffect } from 'react'
 import { messages } from './messages'
 import { I18nContext } from './i18nContext'
+import { localizedPath, localeFromPath } from './localeRouting'
 
 const STORAGE_KEY = 'geaco-locale'
 
@@ -10,8 +11,10 @@ function resolvePath(obj, path) {
 
 function readStoredLocale() {
   if (typeof window === 'undefined') return 'fr'
+  const pathLocale = localeFromPath(window.location.pathname)
+  if (pathLocale) return pathLocale
   try {
-    return window.localStorage.getItem(STORAGE_KEY) || 'fr'
+    return window.localStorage.getItem(STORAGE_KEY) === 'en' ? 'en' : 'fr'
   } catch {
     return 'fr'
   }
@@ -26,7 +29,7 @@ function writeStoredLocale(locale) {
 }
 
 export function I18nProvider({ children }) {
-  const [locale, setLocaleState] = useState(() => readStoredLocale())
+  const [locale] = useState(() => readStoredLocale())
 
   useEffect(() => {
     writeStoredLocale(locale)
@@ -34,7 +37,10 @@ export function I18nProvider({ children }) {
   }, [locale])
 
   const setLocale = useCallback((next) => {
-    if (next === 'fr' || next === 'en') setLocaleState(next)
+    if (next !== 'fr' && next !== 'en') return
+    writeStoredLocale(next)
+    const { pathname, search, hash } = window.location
+    window.location.assign(localizedPath(next, pathname, search, hash))
   }, [])
 
   const dict = messages[locale] || messages.fr

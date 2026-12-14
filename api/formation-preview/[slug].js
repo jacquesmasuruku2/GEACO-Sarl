@@ -1,7 +1,7 @@
 import process from 'node:process'
 
 const DEFAULT_OG_IMAGE = '/geaco-logo-transparent.png'
-const DEFAULT_SITE_URL = 'https://www.geacosarl.org'
+const DEFAULT_SITE_URL = 'https://geacosarl.org'
 
 function escapeHtml(value) {
   return String(value)
@@ -76,7 +76,10 @@ export default async function handler(request, response) {
 
   let siteUrl
   try {
-    siteUrl = new URL(process.env.VITE_PUBLIC_SITE_URL || DEFAULT_SITE_URL).origin
+    const configuredSiteUrl = process.env.VITE_PUBLIC_SITE_URL || DEFAULT_SITE_URL
+    siteUrl = new URL(
+      /^https?:\/\//i.test(configuredSiteUrl) ? configuredSiteUrl : `https://${configuredSiteUrl}`,
+    ).origin
   } catch (error) {
     console.error('Formation preview has an invalid VITE_PUBLIC_SITE_URL.', error)
     return response.status(500).send('Formation preview is not configured')
@@ -118,14 +121,17 @@ export default async function handler(request, response) {
     return response.status(502).send('Unable to load formation preview')
   }
 
+  const locale = request.query.locale === 'en' ? 'en' : 'fr'
   const formation = Array.isArray(formations)
-    ? formations.find((item) => item.locale === 'fr') || formations[0]
+    ? formations.find((item) => item.locale === locale) ||
+      formations.find((item) => item.locale === 'fr') ||
+      formations[0]
     : null
   if (!formation) {
     return response.status(404).send('Formation not found')
   }
 
-  const pageUrl = new URL(`/formations/${encodeURIComponent(formation.slug)}`, siteUrl).href
+  const pageUrl = new URL(`/${locale}/formations/${encodeURIComponent(formation.slug)}`, siteUrl).href
   const imageUrl =
     getPublicUrl(formation.image_url || '', siteUrl) ||
     getPublicUrl(DEFAULT_OG_IMAGE, siteUrl)

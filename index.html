@@ -23,6 +23,21 @@
         document.documentElement.dataset.theme = 'light';
       }
     </script>
+    <script>
+      const localeMatch = window.location.pathname.match(/^\/(fr|en)(?:\/|$)/);
+      if (localeMatch) {
+        document.documentElement.lang = localeMatch[1];
+      } else {
+        let locale = 'fr';
+        try {
+          locale = localStorage.getItem('geaco-locale') === 'en' ? 'en' : 'fr';
+        } catch {
+          locale = 'fr';
+        }
+        const path = window.location.pathname === '/' ? '' : window.location.pathname;
+        window.location.replace(`/${locale}${path}${window.location.search}${window.location.hash}`);
+      }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

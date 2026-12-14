@@ -2,6 +2,8 @@
 
 Application [React](https://react.dev/) + [Vite](https://vite.dev/), structurée pour un déploiement statique sur [Vercel](https://vercel.com/).
 
+Toutes les pages publiques utilisent un préfixe de langue : `/fr/...` ou `/en/...`. La racine et les anciennes URL sans préfixe redirigent vers la langue enregistrée dans le navigateur (français par défaut). Le sélecteur de langue conserve le chemin courant. Le déploiement doit servir les fichiers/dossiers présents avant le fallback SPA.
+
 ## Démarrage local
 
 ```bash
@@ -27,6 +29,8 @@ Pour les aperçus sociaux des articles et des formations, les fonctions Vercel `
 Après avoir rempli `.env`, lancer **`npm run check:env`** pour valider la présence des variables sans afficher les secrets.
 
 Pour `/blog/:slug` et `/formations/:slug`, `vercel.json` envoie les robots des médias sociaux vers les fonctions correspondantes, qui retournent les balises Open Graph et Twitter avec l’image publiée de l’article ou de la formation. Les visiteurs continuent d’utiliser l’application SPA ; le fichier `vercel.json` renvoie ses routes vers `index.html` **sans** intercepter `/assets/*` ni les favicons.
+
+Sur un hébergement statique Nginx, `npm run build` génère aussi des fichiers `index.html` avec les métadonnées sociales des contenus publiés (blog, équipe, emplois, formations et projets). Le build nécessite `VITE_SUPABASE_URL` et `VITE_SUPABASE_ANON_KEY`, ainsi que l’URL publique dans `VITE_PUBLIC_SITE_URL`. Nginx doit avoir `index index.html;` et `try_files $uri $uri/ /index.html;` afin de servir les pages générées avant le fallback SPA. Déployer tout le dossier `dist` après chaque publication de contenu ; sinon les robots sociaux ne verront que le HTML générique de l’application. Les crawlers peuvent mettre leurs aperçus en cache : après déploiement, rafraîchir l’URL avec le débogueur de partage du réseau concerné ou partager une URL mise à jour.
 
 ### Formulaires Contact & Partenariats
 

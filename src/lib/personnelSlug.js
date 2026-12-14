@@ -18,8 +18,8 @@ export function slugifyPersonnel(value) {
  * @param {{ slug?: string | null, name?: string | null }} row
  * @param {string} [siteOrigin]
  */
-export function personnelProfileUrl(row, siteOrigin = 'https://www.geacosarl.org') {
+export function personnelProfileUrl(row, siteOrigin = 'https://geacosarl.org') {
   const slug = String(row?.slug ?? '').trim() || slugifyPersonnel(row?.name)
-  const base = String(siteOrigin || '').replace(/\/$/, '') || 'https://www.geacosarl.org'
-  return `${base}/personnel/${slug}`
+  const base = String(siteOrigin || '').replace(/\/$/, '') || 'https://geacosarl.org'
+  return `${base}/fr/personnel/${slug}`
 }

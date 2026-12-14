@@ -2,6 +2,61 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
     {
+      "source": "/:locale(fr|en)/blog/:slug",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": "(?i).*(facebookexternalhit|facebot|twitterbot|linkedinbot|whatsapp|telegrambot|slackbot|discordbot|skypeuripreview|pinterest).*"
+        }
+      ],
+      "destination": "/api/blog-preview/:slug?locale=:locale"
+    },
+    {
+      "source": "/:locale(fr|en)/formations/:slug",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": "(?i).*(facebookexternalhit|facebot|twitterbot|linkedinbot|whatsapp|telegrambot|slackbot|discordbot|skypeuripreview|pinterest).*"
+        }
+      ],
+      "destination": "/api/formation-preview/:slug?locale=:locale"
+    },
+    {
+      "source": "/:locale(fr|en)/personnel/:slug",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": "(?i).*(facebookexternalhit|facebot|twitterbot|linkedinbot|whatsapp|telegrambot|slackbot|discordbot|skypeuripreview|pinterest).*"
+        }
+      ],
+      "destination": "/api/social-preview/personnel/:slug?locale=:locale"
+    },
+    {
+      "source": "/:locale(fr|en)/offres/emploi/:slug",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": "(?i).*(facebookexternalhit|facebot|twitterbot|linkedinbot|whatsapp|telegrambot|slackbot|discordbot|skypeuripreview|pinterest).*"
+        }
+      ],
+      "destination": "/api/social-preview/job/:slug?locale=:locale"
+    },
+    {
+      "source": "/:locale(fr|en)/projets/:slug",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": "(?i).*(facebookexternalhit|facebot|twitterbot|linkedinbot|whatsapp|telegrambot|slackbot|discordbot|skypeuripreview|pinterest).*"
+        }
+      ],
+      "destination": "/api/social-preview/project/:slug?locale=:locale"
+    },
+    {
       "source": "/blog/:slug",
       "has": [
         {

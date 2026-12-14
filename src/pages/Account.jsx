@@ -160,7 +160,7 @@ export function Account() {
     if (mode === 'forgot') {
       setBusy(true)
       try {
-        const redirectTo = new URL('/compte?mode=recovery', window.location.origin).toString()
+        const redirectTo = new URL(`/${locale}/compte?mode=recovery`, window.location.origin).toString()
         const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo })
         if (error) throw error
         setAuthNotice(t('account.resetEmailSent'))

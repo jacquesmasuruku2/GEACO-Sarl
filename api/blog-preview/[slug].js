@@ -1,7 +1,7 @@
 import process from 'node:process'
 
 const DEFAULT_OG_IMAGE = '/geaco-logo-transparent.png'
-const DEFAULT_SITE_URL = 'https://www.geacosarl.org'
+const DEFAULT_SITE_URL = 'https://geacosarl.org'
 
 function escapeHtml(value) {
   return String(value)
@@ -76,7 +76,10 @@ export default async function handler(request, response) {
 
   let siteUrl
   try {
-    siteUrl = new URL(process.env.VITE_PUBLIC_SITE_URL || DEFAULT_SITE_URL).origin
+    const configuredSiteUrl = process.env.VITE_PUBLIC_SITE_URL || DEFAULT_SITE_URL
+    siteUrl = new URL(
+      /^https?:\/\//i.test(configuredSiteUrl) ? configuredSiteUrl : `https://${configuredSiteUrl}`,
+    ).origin
   } catch (error) {
     console.error('Blog preview has an invalid VITE_PUBLIC_SITE_URL.', error)
     return response.status(500).send('Blog preview is not configured')
@@ -118,12 +121,15 @@ export default async function handler(request, response) {
     return response.status(502).send('Unable to load blog preview')
   }
 
-  const post = Array.isArray(posts) ? posts.find((item) => item.locale === 'fr') || posts[0] : null
+  const locale = request.query.locale === 'en' ? 'en' : 'fr'
+  const post = Array.isArray(posts)
+    ? posts.find((item) => item.locale === locale) || posts.find((item) => item.locale === 'fr') || posts[0]
+    : null
   if (!post) {
     return response.status(404).send('Article not found')
   }
 
-  const pageUrl = new URL(`/blog/${encodeURIComponent(post.slug)}`, siteUrl).href
+  const pageUrl = new URL(`/${locale}/blog/${encodeURIComponent(post.slug)}`, siteUrl).href
   const imageUrl =
     getPublicUrl(post.hero_image_url || '', siteUrl) ||
     getPublicUrl(DEFAULT_OG_IMAGE, siteUrl)
