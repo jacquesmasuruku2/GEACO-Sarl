@@ -25,6 +25,7 @@ import { Offers } from './pages/Offers'
 import { JobOfferDetail } from './pages/JobOfferDetail'
 import { CardApplication } from './pages/CardApplication'
 import { Account } from './pages/Account'
+import { ChatbotStandalone } from './pages/ChatbotStandalone'
 import { AuthAdmin } from './pages/admin/AuthAdmin'
 import { AdminPanel } from './pages/admin/AdminPanel'
 import { NotFound } from './pages/NotFound'
@@ -44,6 +45,7 @@ export default function App() {
         <Route path="/my-account-login" element={<AuthAdmin />} />
         <Route path="/auth-admin/panel" element={<AdminPanel />} />
         <Route path="/auth-admin/panel/:moduleSlug" element={<AdminPanel />} />
+        <Route path="/assistant-chat" element={<ChatbotStandalone />} />
         <Route path="/candidature-carte" element={<CardApplication />} />
         <Route path="/compte" element={<Account />} />
         <Route element={<Layout />}>
