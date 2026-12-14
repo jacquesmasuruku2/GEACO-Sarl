@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
-import { useLocation } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { useI18n } from '../i18n/useI18n'
-import { NewsletterSignupForm } from './NewsletterSignupForm'
 
 const SESSION_KEY = 'geaco-newsletter-popup-shown'
 
@@ -61,7 +60,9 @@ export function NewsletterPopup() {
         <p className="section-kicker">GEACO SARL</p>
         <h2 id="newsletter-title">{t('newsletter.title')}</h2>
         <p>{t('newsletter.lead')}</p>
-        <NewsletterSignupForm idPrefix="newsletter-popup" />
+        <Link className="btn btn--primary" to="/newsletter" onClick={close}>
+          {t('newsletter.popupLink')}
+        </Link>
       </section>
     </div>
   )

@@ -14207,6 +14207,22 @@ a.personnel-profile__more {
   }
 }
 
+@media (max-width: 640px) {
+  .site-footer__inner {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'brand'
+      'expertise'
+      'explore'
+      'contact';
+    gap: 1.75rem;
+  }
+
+  .site-footer__brand {
+    grid-column: auto;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .offer-card,
   .offer-card__media img,
@@ -14685,6 +14701,307 @@ a.personnel-profile__more {
 .job-application h2 {
   margin: 0 0 0.75rem;
   color: var(--color-text);
+}
+
+.account-portal {
+  display: grid;
+  gap: clamp(2rem, 5vw, 3.5rem);
+}
+
+.account-portal__intro,
+.account-opportunities__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.account-portal__intro {
+  padding: clamp(1.35rem, 3.5vw, 2.25rem);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background:
+    radial-gradient(ellipse at 92% 10%, rgba(255, 197, 22, 0.16), transparent 35%),
+    var(--color-surface);
+}
+
+.account-portal__intro h2,
+.account-opportunities__head h2 {
+  margin: 0 0 0.6rem;
+  color: var(--color-text);
+  font-size: clamp(1.5rem, 3vw, 2.15rem);
+}
+
+.account-portal__intro p:not(.section-kicker),
+.account-opportunities__head p:not(.section-kicker) {
+  max-width: 46rem;
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.account-portal__guest {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(19rem, 0.9fr);
+  gap: clamp(1.25rem, 4vw, 3rem);
+  align-items: center;
+}
+
+.account-portal__benefits {
+  display: grid;
+  gap: 1rem;
+}
+
+.account-portal__benefits article {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+  padding: 1.15rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.account-portal__benefits article > span {
+  display: grid;
+  width: 2.7rem;
+  height: 2.7rem;
+  place-items: center;
+  border-radius: 50%;
+  background: #ffc516;
+  color: #202a35;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.account-portal__benefits h3,
+.account-opportunity h3 {
+  margin: 0 0 0.4rem;
+  color: var(--color-text);
+}
+
+.account-portal__benefits p {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.account-portal .account-card--auth {
+  width: 100%;
+  margin: 0;
+}
+
+.account-card--auth > div:first-child h2 {
+  margin: 0 0 0.45rem;
+  color: var(--color-text);
+}
+
+.account-card--auth > div:first-child > p:last-child,
+.account-portal__auth-note {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+.account-portal__auth-note {
+  font-size: 0.8rem;
+}
+
+.account-portal__auth-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.account-card label.account-portal__remember {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-text);
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.account-portal__remember small {
+  display: block;
+  margin-top: 0.1rem;
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+
+.account-card .account-portal__remember input {
+  width: 1rem;
+  min-height: 1rem;
+  height: 1rem;
+  margin: 0;
+  accent-color: #bd8700;
+}
+
+.account-portal__text-button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-primary, #bd8700);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+
+.account-portal__text-button:hover {
+  color: var(--color-text);
+}
+
+.account-portal__notice {
+  margin: 0;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid rgba(22, 128, 74, 0.28);
+  border-radius: 0.55rem;
+  background: rgba(22, 128, 74, 0.08);
+  color: var(--color-text);
+}
+
+.account-portal__recovery-invalid {
+  align-items: start;
+  justify-items: start;
+}
+
+.account-portal .account-dashboard {
+  width: 100%;
+  margin: 0;
+}
+
+.account-dashboard__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.account-dashboard__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.account-dashboard__stats article {
+  display: grid;
+  gap: 0.2rem;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.account-dashboard__stats strong {
+  color: var(--color-text);
+  font-size: 1.5rem;
+}
+
+.account-dashboard__stats span {
+  color: var(--color-text-muted);
+  font-size: 0.88rem;
+}
+
+.account-portal .account-panel {
+  width: 100%;
+  margin: 0;
+}
+
+.account-opportunities {
+  display: grid;
+  gap: 1.25rem;
+  padding-top: clamp(1.5rem, 4vw, 2.5rem);
+  border-top: 1px solid var(--color-border);
+}
+
+.account-opportunities__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.account-opportunity {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.2rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.account-opportunity:hover {
+  transform: translateY(-3px);
+  border-color: rgba(215, 152, 0, 0.55);
+  box-shadow: 0 12px 26px rgba(14, 28, 44, 0.09);
+}
+
+.account-opportunity__eyebrow {
+  margin: 0 0 0.6rem;
+  color: var(--color-primary, #bd8700);
+  font-size: 0.75rem;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.account-opportunity h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.account-opportunity h3 a:hover {
+  color: var(--color-primary, #bd8700);
+}
+
+.account-opportunity__summary {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0 0 1rem;
+  color: var(--color-text-muted);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.account-opportunity__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: auto;
+  padding-top: 0.25rem;
+}
+
+.account-opportunity__meta span {
+  padding: 0.3rem 0.5rem;
+  border-radius: 999px;
+  background: var(--color-bg-muted);
+  color: var(--color-text-muted);
+  font-size: 0.76rem;
+}
+
+.account-opportunity__link {
+  display: inline-flex;
+  gap: 0.45rem;
+  margin-top: 1.1rem;
+  color: var(--color-text);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.account-opportunity__link:hover {
+  color: var(--color-primary, #bd8700);
+}
+
+.account-opportunities__empty {
+  padding: 1.2rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
 }
 
 .account-tabs {
@@ -15586,6 +15903,33 @@ a.personnel-profile__more {
     flex-direction: column;
   }
 
+  .account-portal__intro,
+  .account-opportunities__head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .account-portal__guest,
+  .account-opportunities__grid,
+  .account-dashboard__stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .account-dashboard__actions,
+  .account-portal__intro > .btn,
+  .account-opportunities__head > .btn {
+    width: 100%;
+  }
+
+  .account-dashboard__actions > * {
+    flex: 1 1 auto;
+  }
+
+  .account-portal__auth-options {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
   .account-panel__fields,
   .job-application__fields {
     grid-template-columns: minmax(0, 1fr);
@@ -15603,6 +15947,27 @@ a.personnel-profile__more {
 
   .job-application__actions .btn {
     flex: 1;
+  }
+
+  .geaco-chatbot {
+    right: max(0.7rem, env(safe-area-inset-right, 0px));
+    bottom: max(0.7rem, env(safe-area-inset-bottom, 0px));
+  }
+
+  .geaco-chatbot .chatbot__toggle {
+    width: 2.85rem;
+    min-height: 2.85rem;
+    height: 2.85rem;
+    gap: 0;
+    padding: 0;
+  }
+
+  .geaco-chatbot .chatbot__toggle > span:first-child {
+    font-size: 1.15rem;
+  }
+
+  .geaco-chatbot .chatbot__toggle > span:nth-child(2) {
+    display: none;
   }
 }
 

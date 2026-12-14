@@ -47,7 +47,6 @@ export default function App() {
         <Route path="/auth-admin/panel/:moduleSlug" element={<AdminPanel />} />
         <Route path="/assistant-chat" element={<ChatbotStandalone />} />
         <Route path="/candidature-carte" element={<CardApplication />} />
-        <Route path="/compte" element={<Account />} />
         <Route element={<Layout />}>
           <Route path="/" element={<Home />} />
           <Route path="/a-propos" element={<About />} />
@@ -78,6 +77,7 @@ export default function App() {
           <Route path="/partenariats" element={<Partnerships />} />
           <Route path="/devis" element={<QuoteRequest />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/compte" element={<Account />} />
           <Route path="/mentions-legales" element={<Legal />} />
           <Route path="*" element={<NotFound />} />
         </Route>

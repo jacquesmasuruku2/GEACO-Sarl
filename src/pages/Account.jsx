@@ -7,9 +7,20 @@ import { Seo } from '../components/Seo'
 import { useAuthSession } from '../hooks/useAuthSession'
 import { useI18n } from '../i18n/useI18n'
 import { supabase } from '../lib/supabase'
+import { useSiteJobOffers } from '../hooks/useSiteJobOffers'
+import { formatJobOfferDate, jobOfferPath } from '../lib/jobOfferDisplay'
 
 const ACCOUNT_TABS = ['profile', 'applications', 'trainings', 'comments', 'chat']
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+const REMEMBERED_EMAIL_KEY = 'geaco-account-remembered-email'
+
+function readRememberedEmail() {
+  try {
+    return window.localStorage.getItem(REMEMBERED_EMAIL_KEY) ?? ''
+  } catch {
+    return ''
+  }
+}
 
 function safeNextPath(value) {
   const path = String(value ?? '')
@@ -31,14 +42,19 @@ function applicationDate(value, locale) {
 export function Account() {
   const { t, locale } = useI18n()
   const { user, loading: sessionLoading } = useAuthSession()
+  const { rows: jobOffers, loading: jobOffersLoading, error: jobOffersError } = useSiteJobOffers(locale)
   const navigate = useNavigate()
   const [params] = useSearchParams()
-  const [mode, setMode] = useState('login')
+  const [mode, setMode] = useState(() => params.get('mode') === 'recovery' ? 'recovery' : 'login')
   const [tab, setTab] = useState(ACCOUNT_TABS.includes(params.get('tab')) ? params.get('tab') : 'profile')
-  const [email, setEmail] = useState('')
+  const [email, setEmail] = useState(readRememberedEmail)
   const [password, setPassword] = useState('')
+  const [newPassword, setNewPassword] = useState('')
+  const [confirmPassword, setConfirmPassword] = useState('')
   const [authName, setAuthName] = useState('')
   const [authError, setAuthError] = useState('')
+  const [authNotice, setAuthNotice] = useState('')
+  const [rememberMe, setRememberMe] = useState(() => Boolean(readRememberedEmail()))
   const [busy, setBusy] = useState(false)
   const [profile, setProfile] = useState({ fullName: '', phone: '', city: '', address: '', birthDate: '' })
   const [profileError, setProfileError] = useState('')
@@ -120,11 +136,43 @@ export function Account() {
   }, [loadAccountData])
 
   const tabs = useMemo(() => ACCOUNT_TABS.map((key) => ({ key, label: t(`account.${key}`) })), [t])
+  const recentJobOffers = jobOffers.slice(0, 3)
+
+  function saveRememberedEmail() {
+    try {
+      if (rememberMe) window.localStorage.setItem(REMEMBERED_EMAIL_KEY, email.trim())
+      else window.localStorage.removeItem(REMEMBERED_EMAIL_KEY)
+      return true
+    } catch {
+      return false
+    }
+  }
 
   async function submitAuth(event) {
     event.preventDefault()
     setAuthError('')
-    if (!supabase || !EMAIL_PATTERN.test(email.trim()) || password.length < 8) {
+    setAuthNotice('')
+    if (!supabase || !EMAIL_PATTERN.test(email.trim())) {
+      setAuthError(t('account.authError'))
+      return
+    }
+
+    if (mode === 'forgot') {
+      setBusy(true)
+      try {
+        const redirectTo = new URL('/compte?mode=recovery', window.location.origin).toString()
+        const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo })
+        if (error) throw error
+        setAuthNotice(t('account.resetEmailSent'))
+      } catch {
+        setAuthError(t('account.resetEmailError'))
+      } finally {
+        setBusy(false)
+      }
+      return
+    }
+
+    if (password.length < 8) {
       setAuthError(t('account.authError'))
       return
     }
@@ -146,6 +194,7 @@ export function Account() {
           setAuthError(t('account.signupConfirmationRequired'))
           return
         }
+        if (!saveRememberedEmail()) setAuthNotice(t('account.rememberEmailUnavailable'))
         navigate(safeNextPath(params.get('next')), { replace: true })
       } else {
         const { error } = await supabase.auth.signInWithPassword({
@@ -153,6 +202,7 @@ export function Account() {
           password,
         })
         if (error) throw error
+        if (!saveRememberedEmail()) setAuthNotice(t('account.rememberEmailUnavailable'))
         navigate(safeNextPath(params.get('next')), { replace: true })
       }
     } catch (error) {
@@ -169,6 +219,35 @@ export function Account() {
       } else {
         setAuthError(t('account.authError'))
       }
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  async function submitPasswordRecovery(event) {
+    event.preventDefault()
+    setAuthError('')
+    setAuthNotice('')
+    if (!supabase || !user) {
+      setAuthError(t('account.recoveryLinkInvalid'))
+      return
+    }
+    if (newPassword.length < 8 || newPassword !== confirmPassword) {
+      setAuthError(t(newPassword.length < 8 ? 'account.weakPassword' : 'account.passwordsDoNotMatch'))
+      return
+    }
+
+    setBusy(true)
+    try {
+      const { error } = await supabase.auth.updateUser({ password: newPassword })
+      if (error) throw error
+      setAuthNotice(t('account.passwordUpdated'))
+      setNewPassword('')
+      setConfirmPassword('')
+      setMode('login')
+      navigate('/compte', { replace: true })
+    } catch {
+      setAuthError(t('account.passwordUpdateError'))
     } finally {
       setBusy(false)
     }
@@ -271,59 +350,226 @@ export function Account() {
 
   return (
     <>
-      <Seo title={`${t('account.title')} — GEACO SARL`} description={t('account.lead')} path="/compte" />
+      <Seo title={`${t('account.portalTitle')} — GEACO SARL`} description={t('account.portalLead')} path="/compte" />
       <PageHero
         breadcrumbItems={[{ href: '/', label: t('nav.home') }, { label: t('account.title') }]}
-        title={t('account.title')}
-        lead={t('account.lead')}
+        title={t('account.portalTitle')}
+        lead={t('account.portalLead')}
         heroImage="/media/geaco/equipe.jpg"
       />
       <section className="section account-page">
-        <div className="container">
+        <div className="container account-portal">
+          <div className="account-portal__intro">
+            <div>
+              <p className="section-kicker">{t('account.portalEyebrow')}</p>
+              <h2>{user ? t('account.portalWelcomeBack') : t('account.portalWelcome')}</h2>
+              <p>{t('account.portalDescription')}</p>
+            </div>
+            <Link to="/offres" className="btn btn--primary">
+              {t('account.exploreJobs')}
+            </Link>
+          </div>
+
           {sessionLoading ? <ContentSkeleton label={t('account.title')} count={1} variant="article" /> : null}
 
-          {!sessionLoading && !user ? (
-            <form className="account-card account-card--auth" onSubmit={submitAuth}>
-              <div className="account-card__switch" role="group" aria-label={t('account.title')}>
-                <button type="button" className={mode === 'login' ? 'is-active' : ''} onClick={() => { setMode('login'); setAuthError('') }}>
-                  {t('account.signIn')}
+          {!sessionLoading && mode === 'recovery' ? (
+            user ? (
+              <form className="account-card account-card--auth account-card--recovery" onSubmit={submitPasswordRecovery}>
+                <div>
+                  <p className="section-kicker">{t('account.candidateAccess')}</p>
+                  <h2>{t('account.chooseNewPassword')}</h2>
+                  <p>{t('account.recoveryLead')}</p>
+                </div>
+                <label>
+                  {t('account.newPassword')}
+                  <input
+                    type="password"
+                    name="new-password"
+                    autoComplete="new-password"
+                    minLength={8}
+                    value={newPassword}
+                    onChange={(event) => setNewPassword(event.target.value)}
+                    required
+                  />
+                </label>
+                <label>
+                  {t('account.confirmPassword')}
+                  <input
+                    type="password"
+                    name="confirm-password"
+                    autoComplete="new-password"
+                    minLength={8}
+                    value={confirmPassword}
+                    onChange={(event) => setConfirmPassword(event.target.value)}
+                    required
+                  />
+                </label>
+                {authError ? <p className="admin-error" role="alert">{authError}</p> : null}
+                <button type="submit" className="btn btn--primary" disabled={busy}>
+                  {busy ? t('forms.formSending') : t('account.updatePassword')}
                 </button>
-                <button type="button" className={mode === 'signup' ? 'is-active' : ''} onClick={() => { setMode('signup'); setAuthError('') }}>
-                  {t('account.signUp')}
+              </form>
+            ) : (
+              <div className="account-card account-card--auth account-portal__recovery-invalid">
+                <h2>{t('account.recoveryLinkInvalid')}</h2>
+                <button
+                  type="button"
+                  className="btn btn--outline"
+                  onClick={() => {
+                    setMode('forgot')
+                    setAuthError('')
+                    setAuthNotice('')
+                  }}
+                >
+                  {t('account.requestNewResetLink')}
                 </button>
               </div>
-              {mode === 'signup' ? (
-                <label>
-                  {t('account.fullName')}
-                  <input autoComplete="name" maxLength={200} value={authName} onChange={(event) => setAuthName(event.target.value)} required />
-                </label>
-              ) : null}
-              <label>
-                {t('account.email')}
-                <input type="email" autoComplete="email" maxLength={254} value={email} onChange={(event) => setEmail(event.target.value)} required />
-              </label>
-              <label>
-                {t('account.password')}
-                <input type="password" autoComplete={mode === 'signup' ? 'new-password' : 'current-password'} minLength={8} value={password} onChange={(event) => setPassword(event.target.value)} required />
-              </label>
-              {authError ? <p className="admin-error" role="alert">{authError}</p> : null}
-              <button type="submit" className="btn btn--primary" disabled={busy}>
-                {busy ? t('forms.formSending') : t(mode === 'signup' ? 'account.signUp' : 'account.signIn')}
-              </button>
-            </form>
+            )
           ) : null}
 
-          {!sessionLoading && user ? (
+          {!sessionLoading && mode !== 'recovery' && !user ? (
+            <div className="account-portal__guest">
+              <div className="account-portal__benefits">
+                <article>
+                  <span aria-hidden="true">01</span>
+                  <div>
+                    <h3>{t('account.portalStepBrowse')}</h3>
+                    <p>{t('account.portalStepBrowseText')}</p>
+                  </div>
+                </article>
+                <article>
+                  <span aria-hidden="true">02</span>
+                  <div>
+                    <h3>{t('account.portalStepApply')}</h3>
+                    <p>{t('account.portalStepApplyText')}</p>
+                  </div>
+                </article>
+                <article>
+                  <span aria-hidden="true">03</span>
+                  <div>
+                    <h3>{t('account.portalStepTrack')}</h3>
+                    <p>{t('account.portalStepTrackText')}</p>
+                  </div>
+                </article>
+              </div>
+              <form className="account-card account-card--auth" onSubmit={submitAuth}>
+                <div>
+                  <p className="section-kicker">{t('account.candidateAccess')}</p>
+                  <h2>
+                    {mode === 'signup'
+                      ? t('account.createCandidateProfile')
+                      : mode === 'forgot'
+                        ? t('account.forgotPassword')
+                        : t('account.signIn')}
+                  </h2>
+                  <p>
+                    {mode === 'signup'
+                      ? t('account.signupLead')
+                      : mode === 'forgot'
+                        ? t('account.forgotPasswordLead')
+                        : t('account.signinLead')}
+                  </p>
+                </div>
+                {mode === 'login' || mode === 'signup' ? (
+                  <div className="account-card__switch" role="group" aria-label={t('account.title')}>
+                    <button type="button" className={mode === 'login' ? 'is-active' : ''} onClick={() => { setMode('login'); setAuthError(''); setAuthNotice('') }}>
+                      {t('account.signIn')}
+                    </button>
+                    <button type="button" className={mode === 'signup' ? 'is-active' : ''} onClick={() => { setMode('signup'); setAuthError(''); setAuthNotice('') }}>
+                      {t('account.signUp')}
+                    </button>
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    className="account-portal__text-button"
+                    onClick={() => {
+                      setMode('login')
+                      setAuthError('')
+                      setAuthNotice('')
+                    }}
+                  >
+                    {t('account.backToSignIn')}
+                  </button>
+                )}
+                {mode === 'signup' ? (
+                  <label>
+                    {t('account.fullName')}
+                    <input type="text" name="name" autoComplete="name" maxLength={200} value={authName} onChange={(event) => setAuthName(event.target.value)} required />
+                  </label>
+                ) : null}
+                <label>
+                  {t('account.email')}
+                  <input type="email" name="email" autoComplete="email" maxLength={254} value={email} onChange={(event) => setEmail(event.target.value)} required />
+                </label>
+                {mode === 'login' || mode === 'signup' ? (
+                  <>
+                    <label>
+                      {t('account.password')}
+                      <input type="password" name="password" autoComplete={mode === 'signup' ? 'new-password' : 'current-password'} minLength={8} value={password} onChange={(event) => setPassword(event.target.value)} required />
+                    </label>
+                    {mode === 'login' ? (
+                      <>
+                        <div className="account-portal__auth-options">
+                          <label className="account-portal__remember">
+                            <input type="checkbox" checked={rememberMe} onChange={(event) => setRememberMe(event.target.checked)} />
+                            <span>
+                              {t('account.rememberMe')}
+                              <small>{t('account.rememberMeNote')}</small>
+                            </span>
+                          </label>
+                          <button
+                            type="button"
+                            className="account-portal__text-button"
+                            onClick={() => {
+                              setMode('forgot')
+                              setAuthError('')
+                              setAuthNotice('')
+                            }}
+                          >
+                            {t('account.forgotPassword')}
+                          </button>
+                        </div>
+                        <p className="account-portal__auth-note">{t('account.passwordManagerNote')}</p>
+                      </>
+                    ) : null}
+                  </>
+                ) : null}
+                {authError ? <p className="admin-error" role="alert">{authError}</p> : null}
+                {authNotice ? <p className="account-portal__notice" role="status">{authNotice}</p> : null}
+                <button type="submit" className="btn btn--primary" disabled={busy}>
+                  {busy
+                    ? t('forms.formSending')
+                    : mode === 'forgot'
+                      ? t('account.sendResetLink')
+                      : t(mode === 'signup' ? 'account.signUp' : 'account.signIn')}
+                </button>
+                <p className="account-portal__auth-note">{t('account.privacyNote')}</p>
+              </form>
+            </div>
+          ) : null}
+
+          {!sessionLoading && user && mode !== 'recovery' ? (
             <div className="account-dashboard">
               <header className="account-dashboard__head">
                 <div>
-                  <p className="section-kicker">{user.email}</p>
-                  <h2>{t('account.title')}</h2>
+                  <p className="section-kicker">{t('account.candidateSpace')}</p>
+                  <h2>{t('account.portalHello')}</h2>
+                  <p>{user.email}</p>
                 </div>
-                <button type="button" className="btn btn--outline" onClick={signOut} disabled={busy}>
-                  {t('account.signOut')}
-                </button>
+                <div className="account-dashboard__actions">
+                  <Link to="/offres" className="btn btn--primary">{t('account.exploreJobs')}</Link>
+                  <button type="button" className="btn btn--outline" onClick={signOut} disabled={busy}>
+                    {t('account.signOut')}
+                  </button>
+                </div>
               </header>
+              {authNotice ? <p className="account-portal__notice" role="status">{authNotice}</p> : null}
+              <div className="account-dashboard__stats" aria-label={t('account.candidateSummary')}>
+                <article><strong>{accountData.jobs.length}</strong><span>{t('account.applications')}</span></article>
+                <article><strong>{accountData.trainings.length}</strong><span>{t('account.trainings')}</span></article>
+                <article><strong>{accountData.comments.length}</strong><span>{t('account.comments')}</span></article>
+              </div>
               <nav className="account-tabs" aria-label={t('account.title')}>
                 {tabs.map((item) => (
                   <button
@@ -466,6 +712,47 @@ export function Account() {
               {!dataLoading && tab === 'chat' ? <MemberSupportChat user={user} /> : null}
             </div>
           ) : null}
+
+          <section className="account-opportunities" aria-labelledby="account-opportunities-title">
+            <header className="account-opportunities__head">
+              <div>
+                <p className="section-kicker">{t('account.portalEyebrow')}</p>
+                <h2 id="account-opportunities-title">{t('account.latestJobs')}</h2>
+                <p>{t('account.latestJobsLead')}</p>
+              </div>
+              <Link to="/offres" className="btn btn--outline">{t('account.allJobs')}</Link>
+            </header>
+            {jobOffersLoading ? <ContentSkeleton label={t('offers.jobsLoading')} count={2} /> : null}
+            {jobOffersError ? <p className="account-opportunities__empty" role="status">{t('offers.jobsError')}</p> : null}
+            {!jobOffersLoading && !jobOffersError && recentJobOffers.length === 0 ? (
+              <div className="account-opportunities__empty">
+                <p>{t('offers.jobsEmpty')}</p>
+                <Link to="/offres" className="btn btn--outline">{t('account.allOffers')}</Link>
+              </div>
+            ) : null}
+            {!jobOffersLoading && !jobOffersError && recentJobOffers.length > 0 ? (
+              <div className="account-opportunities__grid">
+                {recentJobOffers.map((offer) => {
+                  const deadline = formatJobOfferDate(offer.closes_on, locale)
+                  return (
+                    <article className="account-opportunity" key={offer.id}>
+                      <p className="account-opportunity__eyebrow">{t('offers.jobsTitle')}</p>
+                      <h3><Link to={jobOfferPath(offer.slug)}>{offer.title}</Link></h3>
+                      {offer.summary ? <p className="account-opportunity__summary">{offer.summary}</p> : null}
+                      <div className="account-opportunity__meta">
+                        {offer.location ? <span>{offer.location}</span> : null}
+                        {offer.employment_type ? <span>{offer.employment_type}</span> : null}
+                        {deadline ? <span>{t('offers.deadline')}: {deadline}</span> : null}
+                      </div>
+                      <Link className="account-opportunity__link" to={jobOfferPath(offer.slug)}>
+                        {t('offers.readJob')} <span aria-hidden="true">→</span>
+                      </Link>
+                    </article>
+                  )
+                })}
+              </div>
+            ) : null}
+          </section>
         </div>
       </section>
     </>
