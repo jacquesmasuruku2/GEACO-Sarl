@@ -100,7 +100,7 @@ export function Header() {
       const scrollDelta = currentScrollY - lastScrollY
       if (Math.abs(scrollDelta) < HEADER_SCROLL_DELTA) return
 
-      setIsHeaderHidden(scrollDelta < 0)
+      setIsHeaderHidden(scrollDelta > 0)
       lastScrollY = currentScrollY
     }
 
