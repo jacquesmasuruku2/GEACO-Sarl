@@ -48,7 +48,6 @@ export function Formations() {
 
           <header className="formations-page__head">
             <h2>{t('formations.listTitle')}</h2>
-            <p>{t('formations.listLead')}</p>
           </header>
 
           {loading ? <ContentSkeleton label={t('formations.loading')} /> : null}

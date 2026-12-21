@@ -880,8 +880,6 @@ export const messages = {
       lead:
         'Renforcement des capacités sur le terrain : consultez les sessions ouvertes et inscrivez-vous directement en ligne.',
       listTitle: 'Sessions ouvertes',
-      listLead:
-        'Cliquez sur une offre pour ouvrir sa page partageable (/offres/formation/slug), lire la description, puis vous inscrire.',
       loading: 'Chargement des formations…',
       empty: 'Aucune formation publiée pour le moment. Revenez bientôt.',
       loadError: 'Impossible de charger les formations pour le moment. Réessayez plus tard.',
@@ -2139,8 +2137,6 @@ export const messages = {
       title: 'Training',
       lead: 'Capacity building in the field: browse open sessions and apply online.',
       listTitle: 'Open sessions',
-      listLead:
-        'Open an offer to its shareable page (/offres/formation/slug), read the description, then apply.',
       loading: 'Loading training programmes…',
       empty: 'No training programmes published yet. Please check back soon.',
       loadError: 'Could not load training programmes right now. Please try again later.',

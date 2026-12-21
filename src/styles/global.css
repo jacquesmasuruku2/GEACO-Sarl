@@ -14451,6 +14451,12 @@ a.personnel-profile__more {
   margin-left: 0;
 }
 
+.site-main .formation-article__inner,
+.site-main .job-offer-article__inner {
+  max-width: 50rem;
+  margin-inline: auto;
+}
+
 .site-offline-notice {
   position: fixed;
   z-index: 3000;
@@ -16407,8 +16413,7 @@ a.personnel-profile__more {
   .service-hub-row,
   .partners-showcase__card,
   .personnel-profile,
-  .personnel-detail__visual,
-  .personnel-detail__content
+  .personnel-detail__visual
 ) {
   border-color: var(--color-border);
   border-radius: var(--radius-lg);
@@ -16548,8 +16553,7 @@ a.personnel-profile__more {
   .service-hub-row,
   .partners-showcase__card,
   .personnel-profile,
-  .personnel-detail__visual,
-  .personnel-detail__content
+  .personnel-detail__visual
 ):not([data-home-reveal]) {
   animation: consalt-card-enter 0.55s cubic-bezier(0.2, 0.75, 0.25, 1) both;
 }
@@ -17273,8 +17277,7 @@ a.personnel-profile__more {
     .service-hub-row,
     .partners-showcase__card,
     .personnel-profile,
-      .personnel-detail__visual,
-      .personnel-detail__content,
+    .personnel-detail__visual,
       .personnel-detail__media img
     ) {
       animation: none;
