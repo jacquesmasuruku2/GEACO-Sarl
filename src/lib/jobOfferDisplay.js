@@ -1,6 +1,6 @@
 export function jobOfferPath(slug) {
   const cleanSlug = String(slug ?? '').trim()
-  return cleanSlug ? `/offres/emploi/${encodeURIComponent(cleanSlug)}` : '/offres'
+  return cleanSlug ? `/offres/emploi/${encodeURIComponent(cleanSlug)}` : '/offres/emploi'
 }
 
 export function formatJobOfferDate(value, locale = 'fr') {

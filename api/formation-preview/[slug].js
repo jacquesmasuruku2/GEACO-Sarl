@@ -131,7 +131,7 @@ export default async function handler(request, response) {
     return response.status(404).send('Formation not found')
   }
 
-  const pageUrl = new URL(`/${locale}/formations/${encodeURIComponent(formation.slug)}`, siteUrl).href
+  const pageUrl = new URL(`/${locale}/offres/formation/${encodeURIComponent(formation.slug)}`, siteUrl).href
   const imageUrl =
     getPublicUrl(formation.image_url || '', siteUrl) ||
     getPublicUrl(DEFAULT_OG_IMAGE, siteUrl)

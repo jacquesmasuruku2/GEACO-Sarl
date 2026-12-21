@@ -108,7 +108,7 @@ Deno.serve(async (request) => {
   }
   if (!subscribers?.length) return jsonResponse(request, { error: 'There are no confirmed subscribers.' }, 409)
 
-  const offerUrl = `${siteUrl()}${type === 'job' ? '/offres/emploi/' : '/formations/'}${encodeURIComponent(offer.slug)}`
+  const offerUrl = `${siteUrl()}${type === 'job' ? '/offres/emploi/' : '/offres/formation/'}${encodeURIComponent(offer.slug)}`
   let sent = 0
   let failed = 0
   const titleByType = (locale: string) => type === 'job'

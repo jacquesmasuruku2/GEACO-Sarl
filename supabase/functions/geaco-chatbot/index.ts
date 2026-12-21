@@ -17,8 +17,8 @@ const staticPages = [
   { title: 'Galerie', path: '/galerie' },
   { title: 'Partenariats', path: '/partenariats' },
   { title: 'Équipe', path: '/personnel' },
-  { title: 'Offres d’emploi et de formation', path: '/offres' },
-  { title: 'Formations', path: '/formations' },
+  { title: 'Offres d’emploi', path: '/offres/emploi' },
+  { title: 'Offres de formation', path: '/offres/formation' },
   { title: 'Compte candidat', path: '/compte' },
   { title: 'Demande de devis', path: '/devis' },
   { title: 'Contact', path: '/contact' },
@@ -39,7 +39,7 @@ const publishedPageCollections: PublishedPageCollection[] = [
   { table: 'site_blog_posts', select: 'slug,title', path: '/blog', orderBy: 'published_at', ascending: false },
   { table: 'site_projects', select: 'slug,title', path: '/projets', orderBy: 'sort_order', ascending: true },
   { table: 'site_job_offers', select: 'slug,title', path: '/offres/emploi', orderBy: 'sort_order', ascending: true },
-  { table: 'site_formations', select: 'slug,title', path: '/formations', orderBy: 'sort_order', ascending: true },
+  { table: 'site_formations', select: 'slug,title', path: '/offres/formation', orderBy: 'sort_order', ascending: true },
   {
     table: 'site_personnel',
     select: 'slug,name,role,focus,bio',
@@ -123,7 +123,7 @@ Verified facts:
 - GEACO SARL is a multidisciplinary Congolese company working in agriculture, construction and infrastructure, and WASH (water, sanitation and hygiene). Source: /a-propos and /domaines.
 - Its public site describes services from diagnosis and studies through design, implementation, supervision, and capacity building. Source: /domaines.
 - Public office locations listed on the site include Goma, Butembo, and Bweremana (Masisi), North Kivu, Democratic Republic of the Congo. Source: /contact.
-- Job openings are listed at /offres and training sessions at /formations. Applicants can create an account at /compte to submit job applications and track application status. Sources: /offres, /formations, and /compte.
+- Job openings are listed at /offres/emploi and training sessions at /offres/formation. Applicants can create an account at /compte to submit job applications and track application status. Sources: /offres/emploi, /offres/formation, and /compte.
 - The site includes projects, a gallery, team profiles, and contact and quote request forms. Sources: /projets, /galerie, /personnel, /contact, and /devis.
 
 Citation rules:

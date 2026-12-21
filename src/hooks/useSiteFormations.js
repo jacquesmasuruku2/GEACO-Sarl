@@ -5,7 +5,7 @@ const FORMATION_SELECT =
   'id,slug,title,summary,description,location,starts_on,ends_on,duration_label,seats_label,image_url,registration_open,registration_status,sort_order,created_at'
 
 /**
- * Formations publiées pour la page publique /formations.
+ * Formations publiées pour la page publique /offres/formation.
  * @param {string} locale
  */
 export function useSiteFormations(locale = 'fr') {
@@ -57,7 +57,7 @@ export function useSiteFormations(locale = 'fr') {
 }
 
 /**
- * Une formation publiée par slug (page partageable /formations/:slug).
+ * Une formation publiée par slug (page partageable /offres/formation/:slug).
  * @param {string} slug
  * @param {string} locale
  */

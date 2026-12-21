@@ -60,11 +60,14 @@ export function Header() {
   const [mobileAboutOpen, setMobileAboutOpen] = useState(false)
   const [mobileProjectsOpen, setMobileProjectsOpen] = useState(false)
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false)
+  const [desktopOffersOpen, setDesktopOffersOpen] = useState(false)
+  const [mobileOffersOpen, setMobileOffersOpen] = useState(false)
   const [mobileResourcesOpen, setMobileResourcesOpen] = useState(false)
   const location = useLocation()
 
   const servicesActive = location.pathname.startsWith('/services') || location.pathname.startsWith('/domaines')
   const projectsActive = location.pathname.startsWith('/projets')
+  const offersActive = location.pathname.startsWith('/offres')
   const aboutActive =
     location.pathname.startsWith('/a-propos') ||
     location.pathname.startsWith('/personnel') ||
@@ -72,7 +75,6 @@ export function Header() {
   const resourcesActive =
     location.pathname.startsWith('/blog') ||
     location.pathname === '/newsletter' ||
-    location.pathname.startsWith('/formations') ||
     location.pathname.startsWith('/galerie') ||
     location.pathname.startsWith('/gallery') ||
     location.pathname === '/faq'
@@ -92,15 +94,19 @@ export function Header() {
   }, [location.pathname])
 
   useEffect(() => {
+    setDesktopOffersOpen(false)
+    setMobileOffersOpen(false)
     setMobileServicesOpen(false)
     setMobileResourcesOpen(false)
   }, [location.pathname])
 
   const closeAll = () => {
     setOpen(false)
+    setDesktopOffersOpen(false)
     setMobileAboutOpen(false)
     setMobileProjectsOpen(false)
     setMobileServicesOpen(false)
+    setMobileOffersOpen(false)
     setMobileResourcesOpen(false)
   }
 
@@ -211,7 +217,37 @@ export function Header() {
             </div>
           </div>
 
-          <NavLink to="/offres">{navLabel('nav.offers')}</NavLink>
+          <div
+            className={`nav-dropdown nav-dropdown--click${offersActive ? ' nav-dropdown--active' : ''}${desktopOffersOpen ? ' nav-dropdown--open' : ''}`}
+            onBlur={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget)) setDesktopOffersOpen(false)
+            }}
+            onKeyDown={(event) => {
+              if (event.key === 'Escape') setDesktopOffersOpen(false)
+            }}
+          >
+            <button
+              type="button"
+              className="nav-dropdown__trigger"
+              aria-haspopup="true"
+              aria-expanded={desktopOffersOpen}
+              aria-controls="nav-offers-menu"
+              onClick={() => setDesktopOffersOpen((value) => !value)}
+            >
+              {navLabel('nav.offers')}
+              <span className="nav-dropdown__caret" aria-hidden="true">
+                ▾
+              </span>
+            </button>
+            <div id="nav-offers-menu" className="nav-dropdown__panel" role="menu">
+              <Link className="nav-dropdown__link" to="/offres/emploi" role="menuitem">
+                {t('offers.jobsTitle')}
+              </Link>
+              <Link className="nav-dropdown__link" to="/offres/formation" role="menuitem">
+                {t('offers.trainingsTitle')}
+              </Link>
+            </div>
+          </div>
 
           <div className={`nav-dropdown${resourcesActive ? ' nav-dropdown--active' : ''}`}>
             <button type="button" className="nav-dropdown__trigger" aria-haspopup="true">
@@ -293,9 +329,26 @@ export function Header() {
           ) : null}
         </div>
 
-        <NavLink to="/offres" onClick={closeAll}>
-          {navLabel('nav.offers')}
-        </NavLink>
+        <div className="nav-mobile__group">
+          <button
+            type="button"
+            className="nav-mobile__group-toggle"
+            aria-expanded={mobileOffersOpen}
+            onClick={() => setMobileOffersOpen((value) => !value)}
+          >
+            {navLabel('nav.offers')} {mobileOffersOpen ? '▴' : '▾'}
+          </button>
+          {mobileOffersOpen ? (
+            <div className="nav-mobile__sub">
+              <NavLink to="/offres/emploi" onClick={closeAll}>
+                {t('offers.jobsTitle')}
+              </NavLink>
+              <NavLink to="/offres/formation" onClick={closeAll}>
+                {t('offers.trainingsTitle')}
+              </NavLink>
+            </div>
+          ) : null}
+        </div>
 
         <div className="nav-mobile__group">
           <button

@@ -3,6 +3,7 @@ import { useI18n } from '../i18n/useI18n'
 import { Seo } from '../components/Seo'
 import { PageHero } from '../components/PageHero'
 import { ContentSkeleton } from '../components/ContentSkeleton'
+import { OffersCategoryNavigation } from '../components/OffersCategoryNavigation'
 import { ContactThanksBanner } from '../components/ContactThanksBanner'
 import { useSiteFormations } from '../hooks/useSiteFormations'
 import { publicDataErrorMessage } from '../lib/publicDataMessage'
@@ -21,20 +22,19 @@ export function Formations() {
 
   return (
     <>
-      <Seo title={t('formations.metaTitle')} description={t('formations.metaDesc')} path="/formations" />
+      <Seo title={t('formations.metaTitle')} description={t('formations.metaDesc')} path="/offres/formation" />
 
       <PageHero
-        breadcrumbItems={[
-          { href: '/', label: t('nav.home') },
-          { label: t('formations.title') },
-        ]}
-        title={t('formations.title')}
+        breadcrumbItems={[{ href: '/', label: t('nav.home') }, { label: t('offers.trainingsTitle') }]}
+        title={t('offers.trainingsTitle')}
         lead={t('formations.lead')}
         heroImage="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1800&q=80"
       />
 
       <section className="section formations-page">
         <div className="container formations-page__wrap">
+          <OffersCategoryNavigation active="training" />
+
           {merci ? (
             <div className="formations-page__thanks">
               <ContactThanksBanner

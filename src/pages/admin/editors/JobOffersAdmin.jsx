@@ -139,7 +139,7 @@ export function JobOffersAdmin() {
     setEditingId(null)
     setMessage(
       row.published
-        ? 'Offre enregistrée et publiée sur /offres.'
+        ? 'Offre enregistrée et publiée sur /offres/emploi.'
         : 'Offre enregistrée en brouillon. Cochez « Publiée sur le site » pour l’afficher.',
     )
     await load()
@@ -184,8 +184,8 @@ export function JobOffersAdmin() {
       ) : null}
       <p className="admin-muted">
         Publiez les offres d’emploi sur{' '}
-        <Link to="/offres" target="_blank" rel="noreferrer">
-          /offres
+        <Link to="/offres/emploi" target="_blank" rel="noreferrer">
+          /offres/emploi
         </Link>
         . Chaque fiche possède une URL partageable. L’image et le PDF sont facultatifs.
       </p>

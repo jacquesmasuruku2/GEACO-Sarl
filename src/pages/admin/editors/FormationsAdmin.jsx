@@ -136,7 +136,7 @@ export function FormationsAdmin() {
     setEditingId(null)
     setMessage(
       row.published
-        ? 'Formation enregistrée et publiée sur /formations.'
+        ? 'Formation enregistrée et publiée sur /offres/formation.'
         : 'Formation enregistrée (brouillon — cochez « Publié sur le site » pour l’afficher).',
     )
     load()
@@ -178,10 +178,10 @@ export function FormationsAdmin() {
       ) : null}
       <p className="admin-muted">
         Ici vous créez, éditez et publiez les offres affichées sur{' '}
-        <Link to="/offres" target="_blank" rel="noreferrer">
-          /offres
+        <Link to="/offres/formation" target="_blank" rel="noreferrer">
+          /offres/formation
         </Link>
-        . Chaque offre a une URL partageable <code>/formations/votre-slug</code>. Pour chaque fiche :
+        . Chaque offre a une URL partageable <code>/offres/formation/votre-slug</code>. Pour chaque fiche :
         image, texte, dates, statut d’inscription, puis cochez <strong>Publié sur le site</strong> et
         Enregistrer. Les candidatures arrivent dans « Inscriptions ».
       </p>
@@ -218,7 +218,7 @@ export function FormationsAdmin() {
                   {row.published && row.slug ? (
                     <Link
                       className="btn btn--ghost"
-                      to={`/formations/${row.slug}`}
+                      to={`/offres/formation/${encodeURIComponent(row.slug)}`}
                       target="_blank"
                       rel="noreferrer"
                     >
@@ -263,7 +263,7 @@ export function FormationsAdmin() {
                     storageFolder="formations"
                     previewAlt={`Illustration de ${row.title ?? 'formation'}`}
                     icon="🎓"
-                    help="Téléversez une image ou collez une URL. Elle s’affiche sur /formations."
+                    help="Téléversez une image ou collez une URL. Elle s’affiche sur /offres/formation."
                   />
                   <label>
                     Slug (URL)
@@ -369,7 +369,7 @@ export function FormationsAdmin() {
                       checked={Boolean(row.published)}
                       onChange={(e) => updateLocal(row.id, { published: e.target.checked })}
                     />
-                    Publié sur le site (/formations) — sans cette case, l’offre reste en brouillon
+                    Publié sur le site (/offres/formation) — sans cette case, l’offre reste en brouillon
                   </label>
                 </div>
                 <div className="admin-compact-item__actions" style={{ marginTop: '0.85rem' }}>

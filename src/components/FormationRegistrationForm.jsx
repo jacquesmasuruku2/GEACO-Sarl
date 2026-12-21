@@ -24,7 +24,7 @@ function trimOrNull(v) {
  */
 export function FormationRegistrationForm({
   formations,
-  redirectTo = '/formations?merci=1',
+  redirectTo = '/offres/formation?merci=1',
   preselectId = '',
   lockFormation = false,
   onSuccess,

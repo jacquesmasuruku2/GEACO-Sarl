@@ -372,7 +372,7 @@ export function Home() {
           ) : null}
 
           <p className="home-trainings__all">
-            <Link className="btn btn--outline" to="/offres">
+            <Link className="btn btn--outline" to="/offres/formation">
               {t('offers.viewAll')}
             </Link>
           </p>

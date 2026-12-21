@@ -5,7 +5,7 @@ const JOB_OFFER_SELECT =
   'id,slug,locale,title,summary,description,location,competency_domain,required_experience,employment_type,closes_on,image_url,attachment_url,sort_order,created_at'
 
 /**
- * Offres d'emploi publiées pour la page publique /offres.
+ * Offres d'emploi publiées pour la page publique /offres/emploi.
  * @param {string} locale
  */
 export function useSiteJobOffers(locale = 'fr') {

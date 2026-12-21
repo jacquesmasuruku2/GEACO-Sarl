@@ -34,14 +34,14 @@ export function JobOfferDetail() {
             {publicDataErrorMessage(error, t, 'offers.jobsError')}
           </p>
           <p>
-            <Link to="/offres">{t('offers.backToOffers')}</Link>
+            <Link to="/offres/emploi">{t('offers.jobsTitle')}</Link>
           </p>
         </div>
       </section>
     )
   }
 
-  if (!row) return <Navigate to="/offres" replace />
+  if (!row) return <Navigate to="/offres/emploi" replace />
 
   const cover = String(row.image_url ?? '').trim()
   const pdfUrl = normalizeExternalUrl(row.attachment_url)
@@ -68,7 +68,7 @@ export function JobOfferDetail() {
           <nav className="breadcrumb job-offer-article__breadcrumb" aria-label="Fil d’Ariane">
             <Link to="/">{t('nav.home')}</Link>
             <span className="breadcrumb__sep">›</span>
-            <Link to="/offres">{t('nav.offers')}</Link>
+            <Link to="/offres/emploi">{t('offers.jobsTitle')}</Link>
             <span className="breadcrumb__sep">›</span>
             <span aria-current="page">{row.title}</span>
           </nav>
@@ -116,7 +116,7 @@ export function JobOfferDetail() {
                 {t('offers.downloadPdf')}
               </a>
             ) : null}
-            <Link className="btn btn--outline" to="/offres">
+            <Link className="btn btn--outline" to="/offres/emploi">
               {t('offers.backToOffers')}
             </Link>
           </footer>

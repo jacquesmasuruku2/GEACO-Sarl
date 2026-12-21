@@ -583,6 +583,19 @@ html.site-header-topbar-hidden .site-topbar {
   transform: translateY(0);
 }
 
+.nav-dropdown--click:not(.nav-dropdown--open):hover .nav-dropdown__panel,
+.nav-dropdown--click:not(.nav-dropdown--open):focus-within .nav-dropdown__panel {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(4px);
+}
+
+.nav-dropdown--click.nav-dropdown--open .nav-dropdown__panel {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
 .nav-dropdown__link {
   display: block;
   padding: 0.55rem 1rem;
@@ -13857,6 +13870,93 @@ a.personnel-profile__more {
     max(1.25rem, env(safe-area-inset-right, 0px));
 }
 
+.offers-category-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 2.5vw, 1.75rem);
+}
+
+.offers-category-card {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr) 1.5rem;
+  gap: 1rem;
+  align-items: start;
+  min-width: 0;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--color-border);
+  border-top: 3px solid #ff9800;
+  border-radius: 0.85rem;
+  background: var(--color-surface);
+  color: var(--color-text);
+  text-decoration: none;
+  box-shadow: 0 12px 30px rgba(14, 28, 44, 0.07);
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.offers-category-card:hover {
+  transform: translateY(-4px);
+  border-color: #ff9800;
+  box-shadow: 0 18px 36px rgba(14, 28, 44, 0.13);
+}
+
+.offers-category-card:focus-visible {
+  outline: 3px solid rgba(255, 152, 0, 0.4);
+  outline-offset: 3px;
+}
+
+.offers-category-card__index {
+  display: grid;
+  width: 2.8rem;
+  height: 2.8rem;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255, 152, 0, 0.14);
+  color: #b85b00;
+  font-size: 0.8rem;
+  font-weight: 850;
+}
+
+.offers-category-card__content {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.offers-category-card__content strong {
+  color: var(--color-text);
+  font-size: clamp(1.2rem, 2vw, 1.6rem);
+  line-height: 1.2;
+}
+
+.offers-category-card__content > span:not(.offers-category-card__cta) {
+  color: var(--color-text-muted);
+  line-height: 1.55;
+}
+
+.offers-category-card__cta {
+  margin-top: 0.35rem;
+  color: #b85b00;
+  font-weight: 750;
+}
+
+.offers-category-card__arrow {
+  align-self: center;
+  color: #ff9800;
+  font-size: 1.4rem;
+  font-weight: 700;
+  transition: transform 180ms ease;
+}
+
+.offers-category-card:hover .offers-category-card__arrow {
+  transform: translateX(4px);
+}
+
+:root[data-theme='dark'] .offers-category-card__index,
+:root[data-theme='dark'] .offers-category-card__cta,
+:root[data-theme='dark'] .offers-switcher a:hover,
+:root[data-theme='dark'] .offers-switcher a:focus-visible {
+  color: #ffc044;
+}
+
 .offers-switcher {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -13886,6 +13986,11 @@ a.personnel-profile__more {
 .offers-switcher a:focus-visible {
   border-color: #ff9800;
   color: #b85b00;
+}
+
+.offers-switcher a[aria-current='page'] {
+  background: var(--color-bg-muted);
+  border-color: #ff9800;
 }
 
 .offers-switcher a:focus-visible {
@@ -14781,53 +14886,248 @@ a.personnel-profile__more {
   color: var(--color-text-muted);
 }
 
-.account-portal__guest {
+.account-page--guest {
+  padding-block: clamp(2rem, 5vw, 4.5rem);
+  background:
+    radial-gradient(ellipse at 12% 18%, rgba(255, 152, 0, 0.1), transparent 32%),
+    var(--color-bg-muted);
+}
+
+.account-auth-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(19rem, 0.9fr);
-  gap: clamp(1.25rem, 4vw, 3rem);
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  width: min(100%, 72rem);
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 1.35rem;
+  background: var(--color-surface);
+  box-shadow: 0 24px 70px rgba(13, 30, 48, 0.16);
+}
+
+.account-auth-layout__form {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: clamp(1.35rem, 3vw, 2rem);
+  padding: clamp(1.5rem, 4vw, 3.25rem);
+}
+
+.account-auth-layout__brand {
+  display: flex;
   align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 3.5rem;
+  color: var(--color-text);
+  font-size: 1.15rem;
+  font-weight: 850;
+  letter-spacing: 0.02em;
+  text-decoration: none;
 }
 
-.account-portal__benefits {
-  display: grid;
-  gap: 1rem;
+.account-auth-layout__brand img {
+  display: block;
+  width: 5.2rem;
+  height: 3.5rem;
+  object-fit: contain;
 }
 
-.account-portal__benefits article {
+.account-auth-layout__heading {
+  text-align: center;
+}
+
+.account-auth-layout__heading .section-kicker {
+  margin-bottom: 0.45rem;
+}
+
+.account-auth-layout__heading h1 {
+  margin: 0 0 0.65rem;
+  color: var(--color-text);
+  font-size: clamp(1.65rem, 2.6vw, 2.25rem);
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
+
+.account-auth-layout__heading > p:last-child {
+  max-width: 28rem;
+  margin: 0 auto;
+  color: var(--color-text-muted);
+}
+
+.account-auth-layout__visual {
+  display: flex;
+  min-height: 39rem;
+  align-items: flex-end;
+  padding: clamp(1.6rem, 4vw, 3.25rem);
+  background-color: #132233;
+  background-image:
+    linear-gradient(180deg, rgba(8, 19, 32, 0.08) 0%, rgba(8, 19, 32, 0.42) 36%, rgba(8, 19, 32, 0.96) 100%),
+    url('/media/geaco/equipe.jpg');
+  background-position: center;
+  background-size: cover;
+  color: #fff;
+}
+
+.account-auth-layout__visual-content {
+  width: 100%;
+  max-width: 34rem;
+  margin-inline: auto;
+}
+
+.account-auth-layout__visual-eyebrow {
+  margin: 0 0 0.8rem;
+  color: #ffc044;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.account-auth-layout__visual h2 {
+  max-width: 30rem;
+  margin: 0 0 0.7rem;
+  color: #fff;
+  font-size: clamp(1.75rem, 3vw, 2.6rem);
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+
+.account-auth-layout__visual-lead {
+  max-width: 32rem;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.84);
+  line-height: 1.6;
+}
+
+.account-auth-layout__steps {
   display: grid;
-  grid-template-columns: 3rem minmax(0, 1fr);
-  gap: 1rem;
+  gap: 0.85rem;
+  margin-top: 1.6rem;
+}
+
+.account-auth-layout__steps article {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  gap: 0.85rem;
   align-items: start;
-  padding: 1.15rem 0;
-  border-bottom: 1px solid var(--color-border);
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
 }
 
-.account-portal__benefits article > span {
+.account-auth-layout__steps article > span {
   display: grid;
-  width: 2.7rem;
-  height: 2.7rem;
+  width: 2rem;
+  height: 2rem;
   place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.52);
   border-radius: 50%;
-  background: #ff9800;
-  color: #202a35;
-  font-size: 0.8rem;
+  color: #ffc044;
+  font-size: 0.7rem;
   font-weight: 800;
 }
 
-.account-portal__benefits h3,
-.account-opportunity h3 {
-  margin: 0 0 0.4rem;
-  color: var(--color-text);
+.account-auth-layout__steps h3 {
+  margin: 0 0 0.2rem;
+  color: #fff;
+  font-size: 0.95rem;
 }
 
-.account-portal__benefits p {
+.account-auth-layout__steps p {
   margin: 0;
-  color: var(--color-text-muted);
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.account-auth-layout__offers-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 1.35rem;
+  color: #ffc044;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.account-auth-layout__offers-link:hover {
+  color: #fff;
+}
+
+.account-auth-layout__offers-link:focus-visible {
+  border-radius: 0.2rem;
+  outline: 2px solid #ffc044;
+  outline-offset: 4px;
+}
+
+@media (max-width: 760px) {
+  .account-auth-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .account-auth-layout__visual {
+    min-height: 34rem;
+  }
 }
 
 .account-portal .account-card--auth {
   width: 100%;
   margin: 0;
+}
+
+.account-auth-layout .account-card--auth {
+  gap: 1rem;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.account-auth-layout .account-card--auth > label {
+  gap: 0.45rem;
+  font-size: 0.86rem;
+}
+
+.account-auth-layout .account-card--auth input:not([type='checkbox']) {
+  min-height: 3rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: 0.55rem;
+  background: var(--color-bg-muted);
+}
+
+.account-auth-layout .account-card__switch {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.3rem;
+  padding: 0.3rem;
+  border-radius: 0.72rem;
+  background: var(--color-bg-muted);
+}
+
+.account-auth-layout .account-card__switch button {
+  min-height: 2.8rem;
+  padding-inline: 0.55rem;
+  border-color: transparent;
+  border-radius: 0.5rem;
+  background: transparent;
+  font-size: 0.88rem;
+}
+
+.account-auth-layout .account-card__switch button.is-active {
+  border-color: #d79800;
+  background: #ff9800;
+  color: #202a35;
+  box-shadow: 0 2px 6px rgba(15, 30, 45, 0.12);
+}
+
+.account-auth-layout .account-card--auth > .btn {
+  justify-self: stretch;
+  width: 100%;
+  min-height: 3rem;
+  justify-content: center;
 }
 
 .account-card--auth > div:first-child h2 {
@@ -15951,7 +16251,7 @@ a.personnel-profile__more {
     flex-direction: column;
   }
 
-  .account-portal__guest,
+  .account-auth-layout,
   .account-opportunities__grid,
   .account-dashboard__stats {
     grid-template-columns: minmax(0, 1fr);
@@ -15967,6 +16267,15 @@ a.personnel-profile__more {
     flex: 1 1 auto;
   }
 
+  .account-auth-layout__form {
+    padding: 1.5rem 1.15rem;
+  }
+
+  .account-auth-layout__visual {
+    min-height: 32rem;
+    padding: 1.5rem 1.15rem;
+  }
+
   .account-portal__auth-options {
     align-items: flex-start;
     flex-direction: column;
@@ -15974,6 +16283,10 @@ a.personnel-profile__more {
 
   .account-panel__fields,
   .job-application__fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .offers-category-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 

@@ -1,4 +1,4 @@
-import { Route, Routes, Navigate, useParams } from 'react-router-dom'
+import { Route, Routes, Navigate, useLocation, useParams } from 'react-router-dom'
 import { Layout } from './components/Layout'
 import { ScrollToTop } from './components/ScrollToTop'
 import { Home } from './pages/Home'
@@ -20,7 +20,7 @@ import { PersonnelDetail } from './pages/PersonnelDetail'
 import { Gallery } from './pages/Gallery'
 import { Formations } from './pages/Formations'
 import { FormationDetail } from './pages/FormationDetail'
-import { Offers } from './pages/Offers'
+import { JobOffers } from './pages/JobOffers'
 import { JobOfferDetail } from './pages/JobOfferDetail'
 import { CardApplication } from './pages/CardApplication'
 import { Account } from './pages/Account'
@@ -29,10 +29,23 @@ import { AuthAdmin } from './pages/admin/AuthAdmin'
 import { AdminPanel } from './pages/admin/AdminPanel'
 import { NotFound } from './pages/NotFound'
 import { OfflineNotice } from './components/OfflineNotice'
+import { formationPath } from './lib/formationDisplay'
 
 function LegacyServiceRedirect() {
   const { slug } = useParams()
   return <Navigate to={slug ? `/domaines/${slug}` : '/domaines'} replace />
+}
+
+function LegacyOffersRedirect() {
+  const location = useLocation()
+  return <Navigate to={`/offres/emploi${location.search}${location.hash}`} replace />
+}
+
+function LegacyFormationRedirect() {
+  const { slug } = useParams()
+  const location = useLocation()
+  const path = slug ? formationPath(slug) : '/offres/formation'
+  return <Navigate to={`${path}${location.search}${location.hash}`} replace />
 }
 
 export default function App() {
@@ -55,7 +68,10 @@ export default function App() {
           <Route path="/galerie" element={<Gallery />} />
           <Route path="/gallery" element={<Gallery />} />
           <Route path="/offres/emploi/:slug" element={<JobOfferDetail />} />
-          <Route path="/offres" element={<Offers />} />
+          <Route path="/offres/emploi" element={<JobOffers />} />
+          <Route path="/offres/formation/:slug" element={<FormationDetail />} />
+          <Route path="/offres/formation" element={<Formations />} />
+          <Route path="/offres" element={<LegacyOffersRedirect />} />
           <Route path="/blog/:slug" element={<BlogPost />} />
           <Route path="/blog" element={<Blog />} />
           <Route path="/newsletter" element={<Newsletter />} />
@@ -70,8 +86,8 @@ export default function App() {
           <Route path="/projets/wash" element={<Projects />} />
           <Route path="/projets/:slug" element={<ProjectDetail />} />
           <Route path="/projets" element={<Projects />} />
-          <Route path="/formations/:slug" element={<FormationDetail />} />
-          <Route path="/formations" element={<Formations />} />
+          <Route path="/formations/:slug" element={<LegacyFormationRedirect />} />
+          <Route path="/formations" element={<LegacyFormationRedirect />} />
           <Route path="/partenariats" element={<Partnerships />} />
           <Route path="/devis" element={<QuoteRequest />} />
           <Route path="/contact" element={<Contact />} />

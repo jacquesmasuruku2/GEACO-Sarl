@@ -58,7 +58,7 @@ export function FormationDetail() {
             {publicDataErrorMessage(error, t, 'formations.loadError')}
           </p>
           <p>
-            <Link to="/offres">{t('offers.backToOffers')}</Link>
+            <Link to="/offres/formation">{t('formations.backToList')}</Link>
           </p>
         </div>
       </section>
@@ -66,7 +66,7 @@ export function FormationDetail() {
   }
 
   if (!row) {
-    return <Navigate to="/formations" replace />
+    return <Navigate to="/offres/formation" replace />
   }
 
   const status = resolveFormationRegistrationStatus(row)
@@ -119,7 +119,7 @@ export function FormationDetail() {
           <nav className="breadcrumb formation-article__breadcrumb" aria-label="Fil d’Ariane">
             <Link to="/">{t('nav.home')}</Link>
             <span className="breadcrumb__sep">›</span>
-            <Link to="/offres">{t('nav.offers')}</Link>
+            <Link to="/offres/formation">{t('offers.trainingsTitle')}</Link>
             <span className="breadcrumb__sep">›</span>
             <span aria-current="page">{row.title}</span>
           </nav>
@@ -161,8 +161,8 @@ export function FormationDetail() {
             <button type="button" className="btn btn--outline" onClick={copyShareLink}>
               {t('formations.copyLink')}
             </button>
-            <Link className="btn btn--ghost" to="/offres">
-              {t('offers.backToOffers')}
+            <Link className="btn btn--ghost" to="/offres/formation">
+              {t('formations.backToList')}
             </Link>
           </footer>
         </div>

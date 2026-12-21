@@ -199,7 +199,7 @@ export function AdminPanel() {
       {
         id: 'formationRegs',
         label: 'Inscriptions',
-        description: 'Candidatures aux formations reçues via /formations.',
+        description: 'Candidatures aux formations reçues via /offres/formation.',
         render: FormationRegistrationsAdmin,
         group: 'inbox',
       },
@@ -230,7 +230,7 @@ export function AdminPanel() {
       {
         id: 'formations',
         label: 'Formations',
-        description: 'Créer, éditer, illustrer et publier les formations visibles sur /offres.',
+        description: 'Créer, éditer, illustrer et publier les formations visibles sur /offres/formation.',
         render: FormationsAdmin,
       },
       {

@@ -70,7 +70,7 @@ const previewTypes = [
   },
   {
     table: 'site_formations',
-    path: '/formations',
+    path: '/offres/formation',
     imageField: 'image_url',
     select: 'slug,locale,title,summary,image_url',
     description: (row) => row.summary || row.title,

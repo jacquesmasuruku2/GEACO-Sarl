@@ -137,6 +137,17 @@ export function Account() {
 
   const tabs = useMemo(() => ACCOUNT_TABS.map((key) => ({ key, label: t(`account.${key}`) })), [t])
   const recentJobOffers = jobOffers.slice(0, 3)
+  const isGuestAuth = !user && mode !== 'recovery'
+  const guestAuthTitle = mode === 'signup'
+    ? t('account.createCandidateProfile')
+    : mode === 'forgot'
+      ? t('account.forgotPassword')
+      : t('account.signIn')
+  const guestAuthLead = mode === 'signup'
+    ? t('account.signupLead')
+    : mode === 'forgot'
+      ? t('account.forgotPasswordLead')
+      : t('account.signinLead')
 
   function saveRememberedEmail() {
     try {
@@ -351,24 +362,28 @@ export function Account() {
   return (
     <>
       <Seo title={`${t('account.portalTitle')} — GEACO SARL`} description={t('account.portalLead')} path="/compte" />
-      <PageHero
-        breadcrumbItems={[{ href: '/', label: t('nav.home') }, { label: t('account.title') }]}
-        title={t('account.portalTitle')}
-        lead={t('account.portalLead')}
-        heroImage="/media/geaco/equipe.jpg"
-      />
-      <section className="section account-page">
+      {!isGuestAuth ? (
+        <PageHero
+          breadcrumbItems={[{ href: '/', label: t('nav.home') }, { label: t('account.title') }]}
+          title={t('account.portalTitle')}
+          lead={t('account.portalLead')}
+          heroImage="/media/geaco/equipe.jpg"
+        />
+      ) : null}
+      <section className={`section account-page${isGuestAuth ? ' account-page--guest' : ''}`}>
         <div className="container account-portal">
-          <div className="account-portal__intro">
-            <div>
-              <p className="section-kicker">{t('account.portalEyebrow')}</p>
-              <h2>{user ? t('account.portalWelcomeBack') : t('account.portalWelcome')}</h2>
-              <p>{t('account.portalDescription')}</p>
+          {user ? (
+            <div className="account-portal__intro">
+              <div>
+                <p className="section-kicker">{t('account.portalEyebrow')}</p>
+                <h2>{t('account.portalWelcomeBack')}</h2>
+                <p>{t('account.portalDescription')}</p>
+              </div>
+              <Link to="/offres/emploi" className="btn btn--primary">
+                {t('account.exploreJobs')}
+              </Link>
             </div>
-            <Link to="/offres" className="btn btn--primary">
-              {t('account.exploreJobs')}
-            </Link>
-          </div>
+          ) : null}
 
           {sessionLoading ? <ContentSkeleton label={t('account.title')} count={1} variant="article" /> : null}
 
@@ -428,124 +443,120 @@ export function Account() {
           ) : null}
 
           {!sessionLoading && mode !== 'recovery' && !user ? (
-            <div className="account-portal__guest">
-              <div className="account-portal__benefits">
-                <article>
-                  <span aria-hidden="true">01</span>
-                  <div>
-                    <h3>{t('account.portalStepBrowse')}</h3>
-                    <p>{t('account.portalStepBrowseText')}</p>
-                  </div>
-                </article>
-                <article>
-                  <span aria-hidden="true">02</span>
-                  <div>
-                    <h3>{t('account.portalStepApply')}</h3>
-                    <p>{t('account.portalStepApplyText')}</p>
-                  </div>
-                </article>
-                <article>
-                  <span aria-hidden="true">03</span>
-                  <div>
-                    <h3>{t('account.portalStepTrack')}</h3>
-                    <p>{t('account.portalStepTrackText')}</p>
-                  </div>
-                </article>
-              </div>
-              <form className="account-card account-card--auth" onSubmit={submitAuth}>
-                <div>
+            <div className="account-auth-layout">
+              <div className="account-auth-layout__form">
+                <Link to="/" className="account-auth-layout__brand" aria-label={t('brand.long')}>
+                  <img src="/geaco-logo-transparent.png" alt="" />
+                  <span>GEACO SARL</span>
+                </Link>
+                <div className="account-auth-layout__heading">
                   <p className="section-kicker">{t('account.candidateAccess')}</p>
-                  <h2>
-                    {mode === 'signup'
-                      ? t('account.createCandidateProfile')
-                      : mode === 'forgot'
-                        ? t('account.forgotPassword')
-                        : t('account.signIn')}
-                  </h2>
-                  <p>
-                    {mode === 'signup'
-                      ? t('account.signupLead')
-                      : mode === 'forgot'
-                        ? t('account.forgotPasswordLead')
-                        : t('account.signinLead')}
-                  </p>
+                  <h1>{guestAuthTitle}</h1>
+                  <p>{guestAuthLead}</p>
                 </div>
-                {mode === 'login' || mode === 'signup' ? (
-                  <div className="account-card__switch" role="group" aria-label={t('account.title')}>
-                    <button type="button" className={mode === 'login' ? 'is-active' : ''} onClick={() => { setMode('login'); setAuthError(''); setAuthNotice('') }}>
-                      {t('account.signIn')}
+                <form className="account-card account-card--auth" onSubmit={submitAuth}>
+                  {mode === 'login' || mode === 'signup' ? (
+                    <div className="account-card__switch" role="group" aria-label={t('account.title')}>
+                      <button type="button" className={mode === 'login' ? 'is-active' : ''} onClick={() => { setMode('login'); setAuthError(''); setAuthNotice('') }}>
+                        {t('account.signIn')}
+                      </button>
+                      <button type="button" className={mode === 'signup' ? 'is-active' : ''} onClick={() => { setMode('signup'); setAuthError(''); setAuthNotice('') }}>
+                        {t('account.signUp')}
+                      </button>
+                    </div>
+                  ) : (
+                    <button
+                      type="button"
+                      className="account-portal__text-button"
+                      onClick={() => {
+                        setMode('login')
+                        setAuthError('')
+                        setAuthNotice('')
+                      }}
+                    >
+                      {t('account.backToSignIn')}
                     </button>
-                    <button type="button" className={mode === 'signup' ? 'is-active' : ''} onClick={() => { setMode('signup'); setAuthError(''); setAuthNotice('') }}>
-                      {t('account.signUp')}
-                    </button>
-                  </div>
-                ) : (
-                  <button
-                    type="button"
-                    className="account-portal__text-button"
-                    onClick={() => {
-                      setMode('login')
-                      setAuthError('')
-                      setAuthNotice('')
-                    }}
-                  >
-                    {t('account.backToSignIn')}
-                  </button>
-                )}
-                {mode === 'signup' ? (
-                  <label>
-                    {t('account.fullName')}
-                    <input type="text" name="name" autoComplete="name" maxLength={200} value={authName} onChange={(event) => setAuthName(event.target.value)} required />
-                  </label>
-                ) : null}
-                <label>
-                  {t('account.email')}
-                  <input type="email" name="email" autoComplete="email" maxLength={254} value={email} onChange={(event) => setEmail(event.target.value)} required />
-                </label>
-                {mode === 'login' || mode === 'signup' ? (
-                  <>
+                  )}
+                  {mode === 'signup' ? (
                     <label>
-                      {t('account.password')}
-                      <input type="password" name="password" autoComplete={mode === 'signup' ? 'new-password' : 'current-password'} minLength={8} value={password} onChange={(event) => setPassword(event.target.value)} required />
+                      {t('account.fullName')}
+                      <input type="text" name="name" autoComplete="name" maxLength={200} value={authName} onChange={(event) => setAuthName(event.target.value)} required />
                     </label>
-                    {mode === 'login' ? (
-                      <>
-                        <div className="account-portal__auth-options">
-                          <label className="account-portal__remember">
-                            <input type="checkbox" checked={rememberMe} onChange={(event) => setRememberMe(event.target.checked)} />
-                            <span>
-                              {t('account.rememberMe')}
-                              <small>{t('account.rememberMeNote')}</small>
-                            </span>
-                          </label>
-                          <button
-                            type="button"
-                            className="account-portal__text-button"
-                            onClick={() => {
-                              setMode('forgot')
-                              setAuthError('')
-                              setAuthNotice('')
-                            }}
-                          >
-                            {t('account.forgotPassword')}
-                          </button>
+                  ) : null}
+                  <label>
+                    {t('account.email')}
+                    <input type="email" name="email" autoComplete="email" maxLength={254} value={email} onChange={(event) => setEmail(event.target.value)} required />
+                  </label>
+                  {mode === 'login' || mode === 'signup' ? (
+                    <>
+                      <label>
+                        {t('account.password')}
+                        <input type="password" name="password" autoComplete={mode === 'signup' ? 'new-password' : 'current-password'} minLength={8} value={password} onChange={(event) => setPassword(event.target.value)} required />
+                      </label>
+                      {mode === 'login' ? (
+                        <>
+                          <div className="account-portal__auth-options">
+                            <label className="account-portal__remember">
+                              <input type="checkbox" checked={rememberMe} onChange={(event) => setRememberMe(event.target.checked)} />
+                              <span>
+                                {t('account.rememberMe')}
+                                <small>{t('account.rememberMeNote')}</small>
+                              </span>
+                            </label>
+                            <button
+                              type="button"
+                              className="account-portal__text-button"
+                              onClick={() => {
+                                setMode('forgot')
+                                setAuthError('')
+                                setAuthNotice('')
+                              }}
+                            >
+                              {t('account.forgotPassword')}
+                            </button>
+                          </div>
+                          <p className="account-portal__auth-note">{t('account.passwordManagerNote')}</p>
+                        </>
+                      ) : null}
+                    </>
+                  ) : null}
+                  {authError ? <p className="admin-error" role="alert">{authError}</p> : null}
+                  {authNotice ? <p className="account-portal__notice" role="status">{authNotice}</p> : null}
+                  <button type="submit" className="btn btn--primary" disabled={busy}>
+                    {busy
+                      ? t('forms.formSending')
+                      : mode === 'forgot'
+                        ? t('account.sendResetLink')
+                        : t(mode === 'signup' ? 'account.signUp' : 'account.signIn')}
+                  </button>
+                  <p className="account-portal__auth-note">{t('account.privacyNote')}</p>
+                </form>
+              </div>
+              <aside className="account-auth-layout__visual">
+                <div className="account-auth-layout__visual-content">
+                  <p className="account-auth-layout__visual-eyebrow">{t('account.portalEyebrow')}</p>
+                  <h2>{t('account.portalWelcome')}</h2>
+                  <p className="account-auth-layout__visual-lead">{t('account.portalDescription')}</p>
+                  <div className="account-auth-layout__steps">
+                    {[
+                      ['01', t('account.portalStepBrowse'), t('account.portalStepBrowseText')],
+                      ['02', t('account.portalStepApply'), t('account.portalStepApplyText')],
+                      ['03', t('account.portalStepTrack'), t('account.portalStepTrackText')],
+                    ].map(([number, title, description]) => (
+                      <article key={number}>
+                        <span aria-hidden="true">{number}</span>
+                        <div>
+                          <h3>{title}</h3>
+                          <p>{description}</p>
                         </div>
-                        <p className="account-portal__auth-note">{t('account.passwordManagerNote')}</p>
-                      </>
-                    ) : null}
-                  </>
-                ) : null}
-                {authError ? <p className="admin-error" role="alert">{authError}</p> : null}
-                {authNotice ? <p className="account-portal__notice" role="status">{authNotice}</p> : null}
-                <button type="submit" className="btn btn--primary" disabled={busy}>
-                  {busy
-                    ? t('forms.formSending')
-                    : mode === 'forgot'
-                      ? t('account.sendResetLink')
-                      : t(mode === 'signup' ? 'account.signUp' : 'account.signIn')}
-                </button>
-                <p className="account-portal__auth-note">{t('account.privacyNote')}</p>
-              </form>
+                      </article>
+                    ))}
+                  </div>
+                  <Link to="/offres/emploi" className="account-auth-layout__offers-link">
+                    {t('account.exploreJobs')} <span aria-hidden="true">→</span>
+                  </Link>
+                </div>
+              </aside>
             </div>
           ) : null}
 
@@ -558,7 +569,7 @@ export function Account() {
                   <p>{user.email}</p>
                 </div>
                 <div className="account-dashboard__actions">
-                  <Link to="/offres" className="btn btn--primary">{t('account.exploreJobs')}</Link>
+                  <Link to="/offres/emploi" className="btn btn--primary">{t('account.exploreJobs')}</Link>
                   <button type="button" className="btn btn--outline" onClick={signOut} disabled={busy}>
                     {t('account.signOut')}
                   </button>
@@ -720,14 +731,14 @@ export function Account() {
                 <h2 id="account-opportunities-title">{t('account.latestJobs')}</h2>
                 <p>{t('account.latestJobsLead')}</p>
               </div>
-              <Link to="/offres" className="btn btn--outline">{t('account.allJobs')}</Link>
+              <Link to="/offres/emploi" className="btn btn--outline">{t('account.allJobs')}</Link>
             </header>
             {jobOffersLoading ? <ContentSkeleton label={t('offers.jobsLoading')} count={2} /> : null}
             {jobOffersError ? <p className="account-opportunities__empty" role="status">{t('offers.jobsError')}</p> : null}
             {!jobOffersLoading && !jobOffersError && recentJobOffers.length === 0 ? (
               <div className="account-opportunities__empty">
                 <p>{t('offers.jobsEmpty')}</p>
-                <Link to="/offres" className="btn btn--outline">{t('account.allOffers')}</Link>
+                <Link to="/offres/emploi" className="btn btn--outline">{t('account.allOffers')}</Link>
               </div>
             ) : null}
             {!jobOffersLoading && !jobOffersError && recentJobOffers.length > 0 ? (
