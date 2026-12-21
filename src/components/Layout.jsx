@@ -4,7 +4,6 @@ import { Header } from './Header'
 import { Footer } from './Footer'
 import { JsonLdOrganization } from './JsonLdOrganization'
 import { GeacoChatbot } from './GeacoChatbot'
-import { NewsletterPopup } from './NewsletterPopup'
 
 export function Layout() {
   const { pathname } = useLocation()
@@ -31,7 +30,6 @@ export function Layout() {
         </div>
       </main>
       <Footer />
-      <NewsletterPopup />
       <GeacoChatbot />
     </>
   )

@@ -192,14 +192,11 @@ export const messages = {
       long: "Groupe d'études agronomiques et de construction",
     },
     header: {
-      regionLine: "Groupe d'Etudes Agronomiques et de Construction",
       currentLanguage: 'Langue actuelle',
       switchToEnglish: 'Passer en anglais',
       switchToFrench: 'Passer en français',
       switchToDark: 'Activer le mode sombre',
       switchToLight: 'Activer le mode clair',
-      darkMode: 'Sombre',
-      lightMode: 'Clair',
     },
     nav: {
       home: 'accueil',
@@ -230,10 +227,10 @@ export const messages = {
     home: {
       metaTitle: 'GEACO SARL — Agriculture, Construction & WASH',
       metaDesc:
-        'Entreprise congolaise pluridisciplinaire : agriculture, génie civil et WASH. Études, conception et réalisation de projets à impact — Goma, Butembo & Bweremana, Nord-Kivu.',
+        'Entreprise congolaise pluridisciplinaire : agriculture, génie civil et WASH. Études, conception et réalisation de projets à impact — Goma, Butembo et Bweremana (Nord-Kivu), Bunia (Ituri).',
       heroTitle: 'Produire mieux. Construire durablement. Garantir l’eau et l’assainissement.',
       heroLead:
-        'GEACO SARL accompagne bailleurs, collectivités et opérateurs au Nord-Kivu : agriculture, construction & infrastructures, WASH — du diagnostic à la mise en œuvre.',
+        'GEACO SARL accompagne bailleurs, collectivités et opérateurs au Nord-Kivu et en Ituri : agriculture, construction & infrastructures, WASH — du diagnostic à la mise en œuvre.',
       ctaExpertises: 'Découvrir nos domaines',
       ctaQuote: 'Demander une mission / un devis',
       ctaContact: 'Nous contacter',
@@ -277,7 +274,7 @@ export const messages = {
       strengthsTitle: 'Atouts',
       strengths: [
         { title: 'Équipe multidisciplinaire', text: 'Agronomie, BTP, hydraulique et encadrement de terrain.' },
-        { title: 'Connaissance du terrain', text: 'Présence à Goma, Butembo et Bweremana (Masisi), ancrage Nord-Kivu.' },
+        { title: 'Connaissance du terrain', text: 'Présence à Goma, Butembo et Bweremana (Nord-Kivu), ainsi qu’à Bunia (Ituri).' },
         { title: 'Approche intégrée', text: 'Agriculture et construction coordonnées sur un même chantier de développement.' },
         { title: 'Flexibilité & innovation', text: 'Solutions techniques réalistes et évolutives.' },
       ],
@@ -308,12 +305,12 @@ export const messages = {
       promoEyebrow: 'Essentiel GEACO',
       promoTitle: 'Une entreprise intégrée au service des territoires',
       promoText:
-        'Découvrez notre organisation, nos principes d’intervention, nos implantations à Goma, Butembo et Bweremana (Masisi), et nos engagements envers les communautés et les partenaires techniques.',
+        'Découvrez notre organisation, nos principes d’intervention, nos implantations à Goma, Butembo, Bweremana (Nord-Kivu) et Bunia (Ituri), et nos engagements envers les communautés et les partenaires techniques.',
       promoCta: 'Découvrir l’entreprise',
       statsSectionTitle: 'Chiffres clés',
       stats: [
         { value: '3', label: 'domaines d’expertise — Agriculture, Construction, WASH' },
-        { value: '3', label: 'implantations — Goma, Butembo & Bweremana' },
+        { value: '4', label: 'implantations — Goma, Butembo, Bweremana & Bunia' },
       ],
       ctaBandTitle: 'Construisez votre projet avec nous',
       ctaBandText:
@@ -354,7 +351,7 @@ export const messages = {
       managerLabel: 'Gérant',
       managerValue: 'Baraka Musa Eric — mandat initial de quatre années, renouvelable',
       officesTitle: 'Implantations',
-      officesLead: 'Trois implantations au Nord-Kivu : siège, agence et bureau de terrain.',
+      officesLead: 'Quatre implantations au Nord-Kivu et en Ituri : siège, agences et bureaux de terrain.',
       objectTitle: 'Objet social (synthèse)',
       objectItems: [
         'Bureau d’études techniques et architecturales : bâtiments, routes, ouvrages d’art, WASH, télécommunication, électricité, hydraulique.',
@@ -403,7 +400,7 @@ export const messages = {
       items: [
         {
           q: 'Dans quelles zones GEACO SARL intervient-elle ?',
-          a: 'Nous sommes implantés à Goma, Butembo et Bweremana/Masisi (Nord-Kivu) et intervenons sur des projets en RDC et en Afrique centrale selon les appels d’offres et mandats reçus.',
+          a: 'Nous sommes implantés à Goma, Butembo et Bweremana/Masisi (Nord-Kivu), ainsi qu’à Bunia (Ituri), et intervenons sur des projets en RDC et en Afrique centrale selon les appels d’offres et mandats reçus.',
         },
         {
           q: 'Comment demander un devis ou une étude ?',
@@ -1257,7 +1254,7 @@ export const messages = {
       exploreTitle: 'Entreprise',
       expertiseTitle: 'Solutions',
       socialNav: 'Réseaux sociaux GEACO',
-      region: 'Goma · Butembo · Bweremana (Masisi) · République démocratique du Congo',
+      region: 'Goma · Butembo · Bweremana (Masisi) · Bunia (Ituri) · République démocratique du Congo',
       fullAddresses: 'Voir les adresses complètes →',
       labelEmail: 'Email',
       labelPhone: 'Téléphone',
@@ -1457,14 +1454,11 @@ export const messages = {
       long: 'Agronomic studies & construction group',
     },
     header: {
-      regionLine: "Groupe d'Etudes Agronomiques et de Construction",
       currentLanguage: 'Current language',
       switchToEnglish: 'Switch to English',
       switchToFrench: 'Switch to French',
       switchToDark: 'Switch to dark mode',
       switchToLight: 'Switch to light mode',
-      darkMode: 'Dark',
-      lightMode: 'Light',
     },
     nav: {
       home: 'home',
@@ -1495,10 +1489,10 @@ export const messages = {
     home: {
       metaTitle: 'GEACO SARL — Agriculture, Construction & WASH',
       metaDesc:
-        'Multidisciplinary Congolese firm: agriculture, civil engineering and WASH. Studies, design and delivery of high-impact projects — Goma, Butembo & Bweremana, North Kivu.',
+        'Multidisciplinary Congolese firm: agriculture, civil engineering and WASH. Studies, design and delivery of high-impact projects — Goma, Butembo and Bweremana (North Kivu), Bunia (Ituri).',
       heroTitle: 'Produce better. Build sustainably. Secure water and sanitation.',
       heroLead:
-        'GEACO SARL supports donors, local authorities and operators in North Kivu: agriculture, construction & infrastructure, WASH—from diagnostics to delivery.',
+        'GEACO SARL supports donors, local authorities and operators in North Kivu and Ituri: agriculture, construction & infrastructure, WASH—from diagnostics to delivery.',
       ctaExpertises: 'Discover our areas',
       ctaQuote: 'Request a mission / quote',
       ctaContact: 'Contact us',
@@ -1542,7 +1536,7 @@ export const messages = {
       strengthsTitle: 'Why work with us',
       strengths: [
         { title: 'Multidisciplinary team', text: 'Agronomy, civil works, hydraulics and field coaching.' },
-        { title: 'Local footprint', text: 'Offices in Goma, Butembo and Bweremana (Masisi), deep knowledge of North Kivu.' },
+        { title: 'Local footprint', text: 'Offices in Goma, Butembo and Bweremana (North Kivu), as well as Bunia (Ituri).' },
         { title: 'Integrated delivery', text: 'Agriculture and construction aligned on the same development pathway.' },
         { title: 'Flexibility & innovation', text: 'Pragmatic, scalable technical solutions.' },
       ],
@@ -1573,12 +1567,12 @@ export const messages = {
       promoEyebrow: 'GEACO essentials',
       promoTitle: 'An integrated company serving territories',
       promoText:
-        'Learn about our organisation, operating principles, offices in Goma, Butembo and Bweremana (Masisi), and commitments to communities and technical partners.',
+        'Learn about our organisation, operating principles, offices in Goma, Butembo, Bweremana (North Kivu) and Bunia (Ituri), and commitments to communities and technical partners.',
       promoCta: 'Discover the company',
       statsSectionTitle: 'Key figures',
       stats: [
         { value: '3', label: 'expertise areas — Agriculture, Construction, WASH' },
-        { value: '3', label: 'locations — Goma, Butembo & Bweremana' },
+        { value: '4', label: 'locations — Goma, Butembo, Bweremana & Bunia' },
       ],
       ctaBandTitle: 'Build your project with us',
       ctaBandText:
@@ -1668,7 +1662,7 @@ export const messages = {
       items: [
         {
           q: 'Where does GEACO SARL work?',
-          a: 'We are based in Goma, Butembo and Bweremana/Masisi (North Kivu) and take on projects across the DRC and Central Africa depending on tenders and mandates.',
+          a: 'We are based in Goma, Butembo and Bweremana/Masisi (North Kivu), as well as Bunia (Ituri), and take on projects across the DRC and Central Africa depending on tenders and mandates.',
         },
         {
           q: 'How do I request a quote or a study?',
@@ -2514,7 +2508,7 @@ export const messages = {
       exploreTitle: 'Company',
       expertiseTitle: 'Solutions',
       socialNav: 'GEACO on social media',
-      region: 'Goma · Butembo · Bweremana (Masisi) · Democratic Republic of the Congo',
+      region: 'Goma · Butembo · Bweremana (Masisi) · Bunia (Ituri) · Democratic Republic of the Congo',
       fullAddresses: 'View full addresses →',
       labelEmail: 'Email',
       labelPhone: 'Phone',

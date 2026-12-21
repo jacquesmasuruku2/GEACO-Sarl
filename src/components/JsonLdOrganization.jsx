@@ -1,5 +1,5 @@
 import { SOCIAL_LINKS } from '../data/socialLinks'
-import { SITE_CONTACT } from '../data/siteContact'
+import { SITE_CONTACT, SITE_OFFICES } from '../data/siteContact'
 
 /**
  * Données structurées Schema.org — améliore la compréhension par les moteurs de recherche.
@@ -19,29 +19,13 @@ export function JsonLdOrganization() {
     url: new URL('/fr', base).href,
     email: SITE_CONTACT.emails,
     telephone: [SITE_CONTACT.phonePrimaryTel, SITE_CONTACT.whatsappTel],
-    address: [
-      {
-        '@type': 'PostalAddress',
-        streetAddress: '46, Avenue Erengeti, Quartier Kyeshero',
-        addressLocality: 'Goma',
-        addressRegion: 'Nord-Kivu',
-        addressCountry: 'CD',
-      },
-      {
-        '@type': 'PostalAddress',
-        streetAddress: '275, Cellule MIHAKE, Quartier KAMESI MBONZO, Commune de Bulengera',
-        addressLocality: 'Butembo',
-        addressRegion: 'Nord-Kivu',
-        addressCountry: 'CD',
-      },
-      {
-        '@type': 'PostalAddress',
-        streetAddress: 'Burora, en face de l’enclos de Mwami',
-        addressLocality: 'Bweremana',
-        addressRegion: 'Nord-Kivu, Territoire de Masisi',
-        addressCountry: 'CD',
-      },
-    ],
+    address: SITE_OFFICES.map((office) => ({
+      '@type': 'PostalAddress',
+      ...(office.streetAddress ? { streetAddress: office.streetAddress } : {}),
+      addressLocality: office.city,
+      addressRegion: office.region,
+      addressCountry: 'CD',
+    })),
     areaServed: 'Central Africa',
     priceRange: '$$',
     sameAs: [SOCIAL_LINKS.facebookGeacoAsbl, SOCIAL_LINKS.linkedinCompany],

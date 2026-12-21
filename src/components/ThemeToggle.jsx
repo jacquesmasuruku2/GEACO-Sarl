@@ -15,7 +15,6 @@ export function ThemeToggle() {
       onClick={toggleTheme}
     >
       <span aria-hidden="true">{isDark ? '☀' : '☾'}</span>
-      <span>{t(isDark ? 'header.lightMode' : 'header.darkMode')}</span>
     </button>
   )
 }

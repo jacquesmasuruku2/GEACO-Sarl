@@ -5,6 +5,7 @@ import { supabase } from '../lib/supabase'
 const WELCOME_SESSION_KEY = 'geaco-chatbot-welcome-shown'
 const SOUND_SETTING_KEY = 'geaco-chatbot-sound-enabled'
 const VISITOR_NAME_KEY = 'geaco-chatbot-visitor-name'
+let welcomeClaimedThisPage = false
 
 function readStoredValue(key, fallback = '') {
   try {
@@ -15,10 +16,20 @@ function readStoredValue(key, fallback = '') {
 }
 
 function markWelcomeShown() {
+  welcomeClaimedThisPage = true
   try {
     window.sessionStorage.setItem(WELCOME_SESSION_KEY, '1')
   } catch {
     // The greeting remains available for the current page view.
+  }
+}
+
+function hasWelcomeBeenShown() {
+  if (welcomeClaimedThisPage) return true
+  try {
+    return Boolean(window.sessionStorage.getItem(WELCOME_SESSION_KEY))
+  } catch {
+    return false
   }
 }
 
@@ -125,18 +136,11 @@ export function GeacoChatbot({ standalone = false }) {
     window.addEventListener('keydown', unlockAudio, { once: true })
 
     let timerId
-    let welcomeAlreadyShown = false
-    try {
-      welcomeAlreadyShown = Boolean(window.sessionStorage.getItem(WELCOME_SESSION_KEY))
-    } catch {
-      // The welcome still works when browser storage is unavailable.
-    }
-
-    if (!standalone && !welcomeAlreadyShown) {
+    if (!standalone && !hasWelcomeBeenShown()) {
       timerId = window.setTimeout(() => {
-        if (visitorOpenedRef.current) return
-        setOpen(true)
+        if (visitorOpenedRef.current || hasWelcomeBeenShown()) return
         markWelcomeShown()
+        setOpen(true)
         if (soundEnabledRef.current && audioContextRef.current?.state === 'running') {
           playWelcomeSound(audioContextRef.current)
         }

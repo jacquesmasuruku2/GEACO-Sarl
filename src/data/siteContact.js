@@ -28,6 +28,8 @@ export const SITE_CONTACT = {
       label: 'Siège social — Goma',
       labelEn: 'Head office — Goma',
       city: 'Goma',
+      streetAddress: '46, Avenue Erengeti, Quartier Kyeshero',
+      region: 'Nord-Kivu',
       shortAddress: '46, Av. Erengeti, Kyeshero',
       address:
         '46, Avenue Erengeti, Quartier Kyeshero, Commune de Goma, Ville de Goma, Nord-Kivu, RDC.',
@@ -36,6 +38,8 @@ export const SITE_CONTACT = {
       label: 'Agence — Butembo',
       labelEn: 'Branch — Butembo',
       city: 'Butembo',
+      streetAddress: '275, Cellule MIHAKE, Quartier KAMESI MBONZO, Commune de Bulengera',
+      region: 'Nord-Kivu',
       shortAddress: '275, Cellule Mihake, Kamesi Mbonzo',
       address:
         '275, Cellule MIHAKE, Quartier KAMESI MBONZO, Commune de Bulengera, Ville de Butembo, Nord-Kivu, RDC.',
@@ -44,9 +48,19 @@ export const SITE_CONTACT = {
       label: 'Bureau — Masisi / Bweremana',
       labelEn: 'Office — Masisi / Bweremana',
       city: 'Bweremana',
+      streetAddress: 'Burora, en face de l’enclos de Mwami',
+      region: 'Nord-Kivu, Territoire de Masisi',
       shortAddress: 'Burora, face à l’enclos de Mwami',
       address:
         'Burora, en face de l’enclos de Mwami, Bweremana, Territoire de Masisi, Nord-Kivu, RDC.',
+    },
+    bunia: {
+      label: 'Bureau — Bunia, Ituri',
+      labelEn: 'Office — Bunia, Ituri',
+      city: 'Bunia',
+      region: 'Ituri',
+      shortAddress: 'Ituri',
+      address: 'Bunia, Province de l’Ituri, RDC.',
     },
   },
   map: {
@@ -58,5 +72,5 @@ export const SITE_CONTACT = {
     'La page Facebook historique porte le libellé « GEACO ASBL ». À clarifier juridiquement (SARL vs ASBL).',
 }
 
-/** Liste ordonnée des implantations (Goma, Butembo, Bweremana). */
+/** Liste ordonnée des implantations (Goma, Butembo, Bweremana, Bunia). */
 export const SITE_OFFICES = Object.values(SITE_CONTACT.offices)
