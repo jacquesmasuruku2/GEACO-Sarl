@@ -14476,6 +14476,18 @@ a.personnel-profile__more {
   font-weight: 650;
 }
 
+.site-offline-notice__link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.18em;
+}
+
+.site-offline-notice__link:hover,
+.site-offline-notice__link:focus-visible {
+  color: var(--color-vinci-red);
+}
+
 .content-skeleton {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));

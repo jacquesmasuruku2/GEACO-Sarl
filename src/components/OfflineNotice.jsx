@@ -19,7 +19,9 @@ export function OfflineNotice() {
 
   return (
     <div className="site-offline-notice" role="alert" aria-live="assertive">
-      {t('common.noInternet')}
+      <a className="site-offline-notice__link" href="ms-settings:network-status">
+        {t('common.noInternet')}
+      </a>
     </div>
   )
 }
