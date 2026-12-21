@@ -17297,3 +17297,109 @@ a.personnel-profile__more {
       transform: none;
     }
 }
+
+@media (max-width: 1120px) {
+  :root {
+    --site-header-offset: 8rem;
+    --site-header-offset-compact: 8rem;
+  }
+
+  .site-header .site-topbar,
+  html.site-header-topbar-hidden .site-header .site-topbar {
+    display: block;
+    max-height: 2.5rem;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .site-header .site-topbar__inner {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 2.5rem;
+    padding: 0.3rem 1rem;
+  }
+
+  .site-header .site-topbar__contact,
+  .site-header .site-topbar__social {
+    display: none;
+  }
+
+  .site-header .site-topbar__welcome {
+    width: 100%;
+    max-width: 30rem;
+    margin-inline: auto;
+    font-size: clamp(0.65rem, 2.4vw, 0.8rem);
+    text-align: center;
+  }
+
+  .site-header .nav-mobile .theme-toggle {
+    align-self: flex-start;
+    width: 2.75rem;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    margin: 0.75rem 0 0.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .site-header .nav-mobile .theme-toggle:hover,
+  .site-header .nav-mobile .theme-toggle:focus-visible {
+    border-color: transparent;
+    background: rgba(255, 152, 0, 0.12);
+    color: var(--color-accent-orange);
+    box-shadow: none;
+  }
+
+  .site-header .nav-mobile__utilities {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin: 0.75rem 0;
+  }
+
+  .site-header .nav-mobile .nav-mobile__utilities .nav-mobile__account {
+    display: inline-flex;
+    flex: 0 0 2.75rem;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    min-height: 2.75rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--color-text);
+    box-shadow: none;
+  }
+
+  .site-header .nav-mobile .nav-mobile__utilities .nav-mobile__account:hover,
+  .site-header .nav-mobile .nav-mobile__utilities .nav-mobile__account:focus-visible,
+  .site-header .nav-mobile .nav-mobile__utilities .nav-mobile__account[aria-current='page'] {
+    border: 0;
+    background: rgba(255, 152, 0, 0.12);
+    color: var(--color-accent-orange);
+    box-shadow: none;
+  }
+
+  .site-header .nav-mobile .nav-mobile__utilities .lang-switch--mobile {
+    margin: 0;
+  }
+
+  .site-header .nav-mobile .nav-mobile__utilities .lang-switch--mobile button {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+  }
+
+  .site-header .nav-mobile .nav-mobile__utilities .theme-toggle {
+    align-self: center;
+    margin: 0;
+  }
+
+  :root[data-theme='dark'] .site-header .nav-mobile .nav-mobile__utilities .nav-mobile__account {
+    background: transparent;
+    color: var(--color-text);
+  }
+}

@@ -433,13 +433,19 @@ export function Header() {
         <NavLink to="/devis" onClick={closeAll}>
           {navLabel('nav.quote')}
         </NavLink>
-        <NavLink className="nav-mobile__account" to="/compte" onClick={closeAll}>
-          <IconAccount />
-          {navLabel('nav.account')}
-        </NavLink>
-
-        <LanguageToggle className="lang-switch lang-switch--mobile" />
-        <ThemeToggle />
+        <div className="nav-mobile__utilities">
+          <NavLink
+            className="nav-mobile__account"
+            to="/compte"
+            onClick={closeAll}
+            aria-label={navLabel('nav.account')}
+            title={navLabel('nav.account')}
+          >
+            <IconAccount />
+          </NavLink>
+          <LanguageToggle className="lang-switch lang-switch--mobile" />
+          <ThemeToggle />
+        </div>
         <SocialFollowBlock
           variant="iconsOnly"
           navLabel={t('footer.socialNav')}
