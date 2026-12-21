@@ -255,7 +255,7 @@ export function Home() {
         </div>
       </section>
 
-      <section className="home-impact" aria-labelledby="home-impact-title">
+      <section className="home-impact" aria-labelledby="home-impact-title" data-home-reveal>
         <div className="container">
           <h2 className="visually-hidden" id="home-impact-title">
             {t('home.statsSectionTitle')}
@@ -282,7 +282,7 @@ export function Home() {
         </div>
       </section>
 
-      <section className="section" id="expertises" aria-labelledby="pillars-title">
+      <section className="section" id="expertises" aria-labelledby="pillars-title" data-home-reveal>
         <div className="container">
           <div className="section__head section__head--wide" data-home-reveal>
             <p className="section-kicker">{t('nav.solutions')}</p>
@@ -313,7 +313,7 @@ export function Home() {
         </div>
       </section>
 
-      <section className="section home-trainings" aria-labelledby="home-trainings-title">
+      <section className="section home-trainings" aria-labelledby="home-trainings-title" data-home-reveal>
         <div className="container">
           <header className="section__head section__head--wide home-trainings__head" data-home-reveal>
             <p className="section-kicker">{t('home.trainingKicker')}</p>
@@ -386,7 +386,7 @@ export function Home() {
       ) : null}
       {blogLoading ? <ContentSkeleton label={t('blog.loading')} count={3} /> : null}
       {!blogLoading && !blogError && latestImageBlogPosts.length ? (
-        <section className="section home-blog" aria-labelledby="home-blog-title">
+        <section className="section home-blog" aria-labelledby="home-blog-title" data-home-reveal>
           <div className="container">
             <header className="section__head section__head--wide home-blog__head" data-home-reveal>
               <h2 id="home-blog-title" className="section__title">
@@ -417,7 +417,7 @@ export function Home() {
       ) : null}
 
       {personnelMembers.length ? (
-        <section className="section home-personnel" aria-labelledby="home-personnel-title">
+        <section className="section home-personnel" aria-labelledby="home-personnel-title" data-home-reveal>
           <div className="container">
             <header className="personnel-page__intro home-personnel__intro" data-home-reveal>
               <p className="personnel-page__kicker">{t('personnel.expertsKicker')}</p>
@@ -469,7 +469,7 @@ export function Home() {
         </section>
       ) : null}
 
-      <section className="section section--muted" aria-labelledby="integrated-title">
+      <section className="section section--muted" aria-labelledby="integrated-title" data-home-reveal>
         <div className="container home-integrated">
           <div className="section__head section__head--wide" data-home-reveal>
             <p className="section-kicker">{locale === 'en' ? 'Approach' : 'Approche'}</p>
@@ -486,7 +486,7 @@ export function Home() {
         </div>
       </section>
 
-      <section className="section home-projects" aria-labelledby="trust-title">
+      <section className="section home-projects" aria-labelledby="trust-title" data-home-reveal>
         <div className="container">
           <div className="section__head section__head--wide" data-home-reveal>
             <p className="section-kicker">{t('nav.projects')}</p>

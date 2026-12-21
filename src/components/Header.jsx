@@ -10,6 +10,7 @@ import { SocialFollowBlock } from './SocialFollowBlock'
 
 /** Au-delà de ce décalage vertical, la topbar (ligne RDC + email/tél.) se replie. */
 const TOPBAR_HIDE_SCROLL_Y = 36
+const HEADER_SCROLL_DELTA = 8
 
 function IconPhone() {
   return (
@@ -63,6 +64,7 @@ export function Header() {
   const [desktopOffersOpen, setDesktopOffersOpen] = useState(false)
   const [mobileOffersOpen, setMobileOffersOpen] = useState(false)
   const [mobileResourcesOpen, setMobileResourcesOpen] = useState(false)
+  const [isHeaderHidden, setIsHeaderHidden] = useState(false)
   const location = useLocation()
 
   const servicesActive = location.pathname.startsWith('/services') || location.pathname.startsWith('/domaines')
@@ -80,12 +82,29 @@ export function Header() {
     location.pathname === '/faq'
 
   useLayoutEffect(() => {
+    let lastScrollY = window.scrollY
+
     const sync = () => {
+      const currentScrollY = window.scrollY
       document.documentElement.classList.toggle(
         'site-header-topbar-hidden',
-        window.scrollY > TOPBAR_HIDE_SCROLL_Y,
+        currentScrollY > TOPBAR_HIDE_SCROLL_Y,
       )
+
+      if (currentScrollY <= TOPBAR_HIDE_SCROLL_Y) {
+        setIsHeaderHidden(false)
+        lastScrollY = currentScrollY
+        return
+      }
+
+      const scrollDelta = currentScrollY - lastScrollY
+      if (Math.abs(scrollDelta) < HEADER_SCROLL_DELTA) return
+
+      setIsHeaderHidden(scrollDelta < 0)
+      lastScrollY = currentScrollY
     }
+
+    setIsHeaderHidden(false)
     sync()
     window.addEventListener('scroll', sync, { passive: true })
     return () => {
@@ -113,7 +132,10 @@ export function Header() {
   const navLabel = (key) => formatNavLabel(t(key), locale)
 
   return (
-    <header className={`site-header${location.pathname === '/' ? ' site-header--home' : ''}`}>
+    <header
+      className={`site-header${location.pathname === '/' ? ' site-header--home' : ''}${isHeaderHidden ? ' site-header--scroll-hidden' : ''}`}
+      inert={isHeaderHidden}
+    >
       <div className="site-topbar">
         <div className="site-topbar__inner">
           <div className="site-topbar__contact">
