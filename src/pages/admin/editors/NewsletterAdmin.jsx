@@ -184,7 +184,11 @@ export function NewsletterAdmin() {
     setSubscriberActionSuccess('')
     try {
       const data = await invokeSubscriberAction({ action: 'delete', id: subscriber.id })
-      if (data?.deleted !== true) throw new Error('La suppression n’a pas été confirmée.')
+      if (data?.deleted !== true) {
+        throw new Error(
+          'La fonction Supabase ne confirme pas la suppression. Redéployez newsletter-admin-subscribers, puis actualisez la page.',
+        )
+      }
 
       setSubscriberActionSuccess(`${subscriber.email} a été supprimé de la liste.`)
       if (subscribers.length === 1 && subscriberPage > 1) {
