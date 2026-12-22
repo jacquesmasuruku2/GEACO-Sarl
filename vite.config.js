@@ -5,6 +5,9 @@ import react from '@vitejs/plugin-react'
 export default defineConfig({
   plugins: [react()],
   build: {
+    target: ['chrome70', 'safari12'],
+    // Keep legacy fallback declarations before modern CSS values.
+    cssMinify: false,
     rolldownOptions: {
       output: {
         codeSplitting: {
