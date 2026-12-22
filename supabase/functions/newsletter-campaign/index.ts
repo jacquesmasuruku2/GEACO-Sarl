@@ -199,7 +199,7 @@ async function sendToSubscriber(
               </td></tr>
               ${contentBlocks}
               <tr><td bgcolor="#111820" style="padding:16px 14px;background:#111820;color:#fff">
-                <p style="margin:0 0 10px;font:13px/1.6 Arial,sans-serif;color:#fff">${escapeHtml(systemNotice)}</p>
+                <p style="margin:0 0 10px;font:13px/1.6 Arial,sans-serif;color:#b8c0c8">${escapeHtml(systemNotice)}</p>
                 <p style="margin:0 0 10px;font:13px/1.6 Arial,sans-serif;color:#fff">${escapeHtml(socialFollowLabel)} : ${socialLinksHtml}</p>
                 <p style="margin:0;font:13px/1.6 Arial,sans-serif"><a href="${escapeHtml(unsubscribeUrl)}" style="color:#fff">${escapeHtml(unsubscribeLabel)}</a></p>
               </td></tr>

@@ -16215,6 +16215,10 @@ a.personnel-profile__more {
   color: #fff;
 }
 
+.newsletter-admin__email-footer .newsletter-admin__email-system-note {
+  color: #b8c0c8;
+}
+
 .newsletter-admin__email-social {
   display: flex;
   align-items: center;

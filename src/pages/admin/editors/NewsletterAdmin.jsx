@@ -886,7 +886,9 @@ export function NewsletterAdmin() {
                 </div>
               )}
               <footer className="newsletter-admin__email-footer">
-                <p>Ce message a été envoyé automatiquement par le système GEACO. Merci de ne pas y répondre.</p>
+                <p className="newsletter-admin__email-system-note">
+                  Ce message a été envoyé automatiquement par le système GEACO. Merci de ne pas y répondre.
+                </p>
                 <div className="newsletter-admin__email-social">
                   <p>Suivez-nous sur :</p>
                   <SocialFollowBlock
