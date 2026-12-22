@@ -1,5 +1,6 @@
-import { useId, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useI18n } from '../i18n/useI18n'
+import { useUniqueId } from '../hooks/useUniqueId'
 
 function IconWhatsApp() {
   return (
@@ -40,7 +41,7 @@ function IconLinkedIn() {
 export function SocialShareBar({ itemTitle, shareTitle, className = '' }) {
   const { t } = useI18n()
   const [open, setOpen] = useState(false)
-  const actionsId = useId()
+  const actionsId = useUniqueId()
 
   const pageUrl = typeof window === 'undefined' ? '' : `${window.location.origin}${window.location.pathname}`
 

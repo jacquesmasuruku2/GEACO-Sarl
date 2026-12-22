@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate } from '../lib/routerCompat.jsx'
+import { sha256 } from 'js-sha256'
 import { useI18n } from '../i18n/useI18n'
 import { supabase, isSupabaseConfigured } from '../lib/supabase'
 import { SITE_CONTACT } from '../data/siteContact'
@@ -69,15 +70,6 @@ export function PersonnelApplicationForm({
   const [bloodGroup, setBloodGroup] = useState('')
   const [notes, setNotes] = useState('')
 
-  async function hashAccessToken(token) {
-    if (!window.crypto?.subtle) {
-      throw new Error('Ce navigateur ne permet pas de sécuriser le téléversement.')
-    }
-    const bytes = new TextEncoder().encode(token)
-    const digest = await window.crypto.subtle.digest('SHA-256', bytes)
-    return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0')).join('')
-  }
-
   if (!isSupabaseConfigured || !supabase) {
     return (
       <div className="gform-card">
@@ -97,7 +89,7 @@ export function PersonnelApplicationForm({
     let path
     let uploadErr
     try {
-      const uploadKey = await hashAccessToken(accessToken)
+      const uploadKey = sha256(accessToken)
       path = `applications/${uploadKey}/${Date.now()}-${fileName}.${ext}`
       ;({ error: uploadErr } = await supabase.storage.from('site-media').upload(path, file, {
         cacheControl: '3600',

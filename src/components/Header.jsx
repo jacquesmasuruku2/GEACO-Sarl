@@ -1,5 +1,5 @@
 import { useState, useLayoutEffect, useEffect } from 'react'
-import { NavLink, Link, useLocation } from 'react-router-dom'
+import { NavLink, Link, useLocation } from '../lib/routerCompat.jsx'
 import { useI18n } from '../i18n/useI18n'
 import { SERVICE_ROUTES, serviceNavLabel } from '../data/servicesNav'
 import { formatNavLabel } from '../lib/formatNavLabel'

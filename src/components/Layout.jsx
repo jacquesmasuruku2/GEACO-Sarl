@@ -1,11 +1,11 @@
 import { useLayoutEffect, useState } from 'react'
-import { Outlet, useLocation } from 'react-router-dom'
+import { useLocation } from '../lib/routerCompat'
 import { Header } from './Header'
 import { Footer } from './Footer'
 import { JsonLdOrganization } from './JsonLdOrganization'
 import { GeacoChatbot } from './GeacoChatbot'
 
-export function Layout() {
+export function Layout({ children }) {
   const { pathname } = useLocation()
   const [transition, setTransition] = useState(() => ({ pathname, direction: 'bottom' }))
   const direction =
@@ -26,7 +26,7 @@ export function Layout() {
       <Header />
       <main className={`site-main${pathname === '/' ? ' site-main--home' : ''}`}>
         <div key={pathname} className={`page-transition page-transition--from-${direction}`}>
-          <Outlet />
+          {children}
         </div>
       </main>
       <Footer />

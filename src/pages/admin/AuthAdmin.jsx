@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
+import { Link, Navigate, useLocation, useNavigate } from '../../lib/routerCompat.jsx'
 import { supabase, isSupabaseConfigured } from '../../lib/supabase'
 import { useI18n } from '../../i18n/useI18n'
 

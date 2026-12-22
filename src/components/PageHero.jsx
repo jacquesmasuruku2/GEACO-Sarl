@@ -1,5 +1,5 @@
 import { Fragment } from 'react'
-import { Link } from 'react-router-dom'
+import { Link } from '../lib/routerCompat.jsx'
 
 /**
  * Hero éditorial partagé : fil d’Ariane, titre, chapô et visuel de page.

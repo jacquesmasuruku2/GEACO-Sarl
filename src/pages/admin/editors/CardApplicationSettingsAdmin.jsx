@@ -164,7 +164,7 @@ export function CardApplicationSettingsAdmin() {
             rows={2}
             onFocus={(event) => event.target.select()}
           />
-          <div className="admin-dashboard__actions">
+          <div className="card-application-settings__actions">
             <button type="button" className="btn btn--primary" onClick={copyInvitation} disabled={saving}>
               Copier le lien
             </button>
@@ -179,7 +179,7 @@ export function CardApplicationSettingsAdmin() {
       ) : null}
 
       {!loading ? (
-        <div className="admin-dashboard__actions">
+        <div className="card-application-settings__actions card-application-settings__actions--renew">
           <button type="button" className="btn btn--primary" onClick={generateInvitation} disabled={saving}>
             {saving ? 'Enregistrement…' : invitation ? 'Générer un nouveau lien' : 'Générer le lien sécurisé'}
           </button>

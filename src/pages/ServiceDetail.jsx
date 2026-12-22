@@ -1,4 +1,4 @@
-import { Navigate, useParams, Link } from 'react-router-dom'
+import { Navigate, useParams, Link } from '../lib/routerCompat.jsx'
 import { useI18n } from '../i18n/useI18n'
 import { Seo } from '../components/Seo'
 import { PageHero } from '../components/PageHero'

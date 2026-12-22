@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useSearchParams, Link } from 'react-router-dom'
+import { useSearchParams, Link } from '../lib/routerCompat.jsx'
 import { useI18n } from '../i18n/useI18n'
 import { Seo } from '../components/Seo'
 import { ContactThanksBanner } from '../components/ContactThanksBanner'

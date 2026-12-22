@@ -1,5 +1,5 @@
-import { useEffect, useId, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { Link } from '../lib/routerCompat.jsx'
 import { useI18n } from '../i18n/useI18n'
 import { Seo } from '../components/Seo'
 import { PageHero } from '../components/PageHero'
@@ -10,6 +10,7 @@ import { PersonnelCardLinks } from '../components/PersonnelCardLinks'
 import { slugifyPersonnel } from '../lib/personnelSlug'
 import { personnelContactEmail } from '../data/personnelContacts'
 import { publicDataErrorMessage } from '../lib/publicDataMessage'
+import { useUniqueId } from '../hooks/useUniqueId'
 
 function isPhotoUrl(url) {
   return typeof url === 'string' && /^https?:\/\//i.test(url.trim())
@@ -62,7 +63,7 @@ function MemberPortrait({ member, hasPhoto }) {
 
 export function Personnel() {
   const { t, locale } = useI18n()
-  const dialogTitleId = useId()
+  const dialogTitleId = useUniqueId()
   const staffGroups = t('personnel.staffGroups')
   const fallbackGroups = Array.isArray(staffGroups) ? staffGroups : []
   const { groups: dbGroups, loading, error: personnelError } = useSitePersonnel(locale)

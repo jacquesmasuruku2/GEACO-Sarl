@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link } from '../lib/routerCompat.jsx'
 import { useI18n } from '../i18n/useI18n'
 
 export function OffersCategoryNavigation({ active }) {

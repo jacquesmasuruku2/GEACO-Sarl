@@ -1,4 +1,4 @@
-import { Link, useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from '../lib/routerCompat.jsx'
 import { useI18n } from '../i18n/useI18n'
 import { Seo } from '../components/Seo'
 import { PageHero } from '../components/PageHero'
@@ -70,7 +70,11 @@ export function Formations() {
               const imageUrl = String(formation.image_url ?? '').trim()
               const href = formationPath(formation.slug)
               return (
-                <li className="formations-item" key={formation.id} data-status={status}>
+                <li
+                  className={`formations-item${imageUrl ? '' : ' formations-item--no-media'}`}
+                  key={formation.id}
+                  data-status={status}
+                >
                   {imageUrl ? (
                     <Link
                       className="formations-item__media formations-item__media--button"

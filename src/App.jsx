@@ -1,4 +1,5 @@
-import { Route, Routes, Navigate, useLocation, useParams } from 'react-router-dom'
+import { Route, Switch, useLocation, useParams } from 'wouter'
+import { Navigate } from './lib/routerCompat'
 import { Layout } from './components/Layout'
 import { ScrollToTop } from './components/ScrollToTop'
 import { Home } from './pages/Home'
@@ -48,54 +49,66 @@ function LegacyFormationRedirect() {
   return <Navigate to={`${path}${location.search}${location.hash}`} replace />
 }
 
+function PublicSite() {
+  return (
+    <Layout>
+      <Switch>
+        <Route path="/" component={Home} />
+        <Route path="/a-propos" component={About} />
+        <Route path="/faq" component={Faq} />
+        <Route path="/personnel/:slug" component={PersonnelDetail} />
+        <Route path="/personnel" component={Personnel} />
+        <Route path="/galerie" component={Gallery} />
+        <Route path="/gallery" component={Gallery} />
+        <Route path="/offres/emploi/:slug" component={JobOfferDetail} />
+        <Route path="/offres/emploi" component={JobOffers} />
+        <Route path="/offres/formation/:slug" component={FormationDetail} />
+        <Route path="/offres/formation" component={Formations} />
+        <Route path="/offres" component={LegacyOffersRedirect} />
+        <Route path="/blog/:slug" component={BlogPost} />
+        <Route path="/blog" component={Blog} />
+        <Route path="/newsletter" component={Newsletter} />
+        <Route path="/services/solution-cafe">
+          <Navigate to="/projets/solution-cafe" replace />
+        </Route>
+        <Route path="/domaines" component={Services} />
+        <Route path="/domaines/:slug" component={ServiceDetail} />
+        <Route path="/services/:slug" component={LegacyServiceRedirect} />
+        <Route path="/services">
+          <Navigate to="/domaines" replace />
+        </Route>
+        <Route path="/projets/construction" component={Projects} />
+        <Route path="/projets/agriculture" component={Projects} />
+        <Route path="/projets/agricoles" component={Projects} />
+        <Route path="/projets/wash" component={Projects} />
+        <Route path="/projets/:slug" component={ProjectDetail} />
+        <Route path="/projets" component={Projects} />
+        <Route path="/formations/:slug" component={LegacyFormationRedirect} />
+        <Route path="/formations" component={LegacyFormationRedirect} />
+        <Route path="/partenariats" component={Partnerships} />
+        <Route path="/devis" component={QuoteRequest} />
+        <Route path="/contact" component={Contact} />
+        <Route path="/compte" component={Account} />
+        <Route path="/mentions-legales" component={Legal} />
+        <Route path="*" component={NotFound} />
+      </Switch>
+    </Layout>
+  )
+}
+
 export default function App() {
   return (
     <>
       <ScrollToTop />
       <OfflineNotice />
-      <Routes>
-        <Route path="/my-account-login" element={<AuthAdmin />} />
-        <Route path="/auth-admin/panel" element={<AdminPanel />} />
-        <Route path="/auth-admin/panel/:moduleSlug" element={<AdminPanel />} />
-        <Route path="/assistant-chat" element={<ChatbotStandalone />} />
-        <Route path="/candidature-carte" element={<CardApplication />} />
-        <Route element={<Layout />}>
-          <Route path="/" element={<Home />} />
-          <Route path="/a-propos" element={<About />} />
-          <Route path="/faq" element={<Faq />} />
-          <Route path="/personnel/:slug" element={<PersonnelDetail />} />
-          <Route path="/personnel" element={<Personnel />} />
-          <Route path="/galerie" element={<Gallery />} />
-          <Route path="/gallery" element={<Gallery />} />
-          <Route path="/offres/emploi/:slug" element={<JobOfferDetail />} />
-          <Route path="/offres/emploi" element={<JobOffers />} />
-          <Route path="/offres/formation/:slug" element={<FormationDetail />} />
-          <Route path="/offres/formation" element={<Formations />} />
-          <Route path="/offres" element={<LegacyOffersRedirect />} />
-          <Route path="/blog/:slug" element={<BlogPost />} />
-          <Route path="/blog" element={<Blog />} />
-          <Route path="/newsletter" element={<Newsletter />} />
-          <Route path="/services/solution-cafe" element={<Navigate to="/projets/solution-cafe" replace />} />
-          <Route path="/domaines" element={<Services />} />
-          <Route path="/domaines/:slug" element={<ServiceDetail />} />
-          <Route path="/services/:slug" element={<LegacyServiceRedirect />} />
-          <Route path="/services" element={<Navigate to="/domaines" replace />} />
-          <Route path="/projets/construction" element={<Projects />} />
-          <Route path="/projets/agriculture" element={<Projects />} />
-          <Route path="/projets/agricoles" element={<Projects />} />
-          <Route path="/projets/wash" element={<Projects />} />
-          <Route path="/projets/:slug" element={<ProjectDetail />} />
-          <Route path="/projets" element={<Projects />} />
-          <Route path="/formations/:slug" element={<LegacyFormationRedirect />} />
-          <Route path="/formations" element={<LegacyFormationRedirect />} />
-          <Route path="/partenariats" element={<Partnerships />} />
-          <Route path="/devis" element={<QuoteRequest />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="/compte" element={<Account />} />
-          <Route path="/mentions-legales" element={<Legal />} />
-          <Route path="*" element={<NotFound />} />
-        </Route>
-      </Routes>
+      <Switch>
+        <Route path="/my-account-login" component={AuthAdmin} />
+        <Route path="/auth-admin/panel" component={AdminPanel} />
+        <Route path="/auth-admin/panel/:moduleSlug" component={AdminPanel} />
+        <Route path="/assistant-chat" component={ChatbotStandalone} />
+        <Route path="/candidature-carte" component={CardApplication} />
+        <Route component={PublicSite} />
+      </Switch>
     </>
   )
 }

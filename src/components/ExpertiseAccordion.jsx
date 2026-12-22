@@ -1,10 +1,11 @@
-import { useId, useState } from 'react'
+import { useState } from 'react'
+import { useUniqueId } from '../hooks/useUniqueId'
 
 /**
  * Accordéon type « expertises » (titres larges, ouverture au clic, un panneau ouvert à la fois).
  */
 export function ExpertiseAccordion({ items, sectionLabel }) {
-  const baseId = useId()
+  const baseId = useUniqueId()
   const [openId, setOpenId] = useState(items[0]?.id ?? null)
 
   return (

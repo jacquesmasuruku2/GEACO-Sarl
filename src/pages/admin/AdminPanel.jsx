@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
+import { Link, Navigate, useNavigate, useParams } from '../../lib/routerCompat.jsx'
 import { supabase, isSupabaseConfigured } from '../../lib/supabase'
 import { useAdminAccess } from '../../hooks/useAdminAccess'
 import { useAdminIdleTimeout } from '../../hooks/useAdminIdleTimeout'

@@ -1,5 +1,5 @@
-import { useEffect, useId, useState } from 'react'
-import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { Link, Navigate, useParams, useSearchParams } from '../lib/routerCompat.jsx'
 import { useI18n } from '../i18n/useI18n'
 import { Seo } from '../components/Seo'
 import { ContactThanksBanner } from '../components/ContactThanksBanner'
@@ -16,6 +16,7 @@ import {
   resolveFormationRegistrationStatus,
 } from '../lib/formationDisplay'
 import { publicDataErrorMessage } from '../lib/publicDataMessage'
+import { useUniqueId } from '../hooks/useUniqueId'
 
 export function FormationDetail() {
   const { slug } = useParams()
@@ -24,7 +25,7 @@ export function FormationDetail() {
   const merci = params.get('merci') === '1'
   const { row, loading, error } = useSiteFormation(slug || '', locale)
   const [registerOpen, setRegisterOpen] = useState(false)
-  const registerTitleId = useId()
+  const registerTitleId = useUniqueId()
 
   useEffect(() => {
     if (!registerOpen) return undefined

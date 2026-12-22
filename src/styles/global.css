@@ -59,6 +59,33 @@
   --font-display: 'Outfit', 'Manrope', system-ui, sans-serif;
   --max-width: 1180px;
   --max-text: 42rem;
+
+  --admin-radius: 12px;
+  --admin-radius-sm: 8px;
+  --admin-sidebar-w: 16rem;
+  --admin-btn-h: 2.45rem;
+  --admin-chrome: #142033;
+  --admin-panel: #ffffff;
+  --admin-panel-2: #f7f9fc;
+  --admin-line: #e2e8f0;
+  --admin-ink: #182538;
+  --admin-muted: #68778c;
+  --admin-canvas: #f4f6f9;
+  --admin-accent: #d7a400;
+
+  --sid-red: #e30613;
+  --sid-sky: #5eb8f0;
+  --sid-sky-deep: #1f7fd0;
+  --sid-navy: #0a2748;
+  --sid-ink: #111111;
+
+  --gform-accent: #1a5fd0;
+  --gform-accent-deep: #0d47a8;
+  --gform-bg: #f0f4f8;
+  --gform-card: #ffffff;
+  --gform-ink: #202124;
+  --gform-muted: #5f6368;
+  --gform-line: #dadce0;
 }
 
 *,
@@ -3173,6 +3200,31 @@ html.site-header-topbar-hidden .site-topbar {
   overflow-wrap: anywhere;
 }
 
+.card-application-settings__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0.75rem -0.35rem -0.35rem 0;
+}
+
+.card-application-settings__actions .btn {
+  flex: 0 1 auto;
+  margin: 0 0.35rem 0.35rem 0;
+}
+
+.card-application-settings__actions--renew {
+  margin-top: 1.15rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--admin-line, #e2e8f0);
+}
+
+@media (max-width: 640px) {
+  .card-application-settings__actions .btn {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+}
+
 .admin-form {
   display: flex;
   flex-direction: column;
@@ -3940,6 +3992,7 @@ html.site-header-topbar-hidden .site-topbar {
 .cms-editor__toolbar button:hover,
 .cms-editor__toolbar button.is-active {
   border-color: var(--admin-accent, var(--color-vinci-red));
+  background: rgba(215, 164, 0, 0.15);
   background: color-mix(
     in srgb,
     var(--admin-accent, var(--color-vinci-red)) 15%,
@@ -7497,7 +7550,7 @@ a.personnel-profile__more {
     gap: 1.25rem;
   }
 
-  .formations-item:not(:has(.formations-item__media)) {
+  .formations-item--no-media {
     grid-template-columns: minmax(0, 1fr) auto;
   }
 

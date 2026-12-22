@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { useLocation } from 'react-router-dom'
+import { useLocation } from '../lib/routerCompat.jsx'
 
 /** Remonte en haut de page à chaque changement de route (meilleure UX). */
 export function ScrollToTop() {

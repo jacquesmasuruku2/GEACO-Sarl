@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from '../lib/routerCompat.jsx'
 import { useI18n } from '../i18n/useI18n'
 import { useAuthSession } from '../hooks/useAuthSession'
 import { supabase } from '../lib/supabase'

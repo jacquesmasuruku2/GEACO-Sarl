@@ -136,7 +136,14 @@ Deno.serve(async (request) => {
   }
 
   const siteUrl = (Deno.env.get('SITE_URL') ?? '').replace(/\/+$/, '')
-  if (!siteUrl) return jsonResponse(request, { error: 'Newsletter email settings are missing.' }, 503)
+  const missingEmailSettings: string[] = []
+  if (!siteUrl) missingEmailSettings.push('SITE_URL')
+  if (!Deno.env.get('BREVO_API_KEY')) missingEmailSettings.push('BREVO_API_KEY')
+  if (!Deno.env.get('BREVO_SENDER_EMAIL')) missingEmailSettings.push('BREVO_SENDER_EMAIL')
+  if (missingEmailSettings.length > 0) {
+    console.error(`Newsletter email settings are missing: ${missingEmailSettings.join(', ')}`)
+    return jsonResponse(request, { error: 'Newsletter email settings are missing.' }, 503)
+  }
 
   const supabase = getServiceClient()
   const { data: existing, error: lookupError } = await supabase
@@ -145,7 +152,7 @@ Deno.serve(async (request) => {
     .eq('email', email)
     .maybeSingle()
   if (lookupError) {
-    console.error('Newsletter subscription lookup failed.')
+    console.error('Newsletter subscription lookup failed:', lookupError.code ?? 'unknown')
     return jsonResponse(request, { error: 'Subscription is temporarily unavailable.' }, 503)
   }
   if (existing?.confirmed_at && !existing.unsubscribed_at) {
@@ -165,7 +172,7 @@ Deno.serve(async (request) => {
       unsubscribed_at: null,
     }, { onConflict: 'email' })
   if (upsertError) {
-    console.error('Newsletter subscription could not be saved.')
+    console.error('Newsletter subscription could not be saved:', upsertError.code ?? 'unknown')
     return jsonResponse(request, { error: 'Subscription is temporarily unavailable.' }, 503)
   }
 

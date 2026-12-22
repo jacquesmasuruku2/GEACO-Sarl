@@ -1,4 +1,4 @@
-import { Link, Navigate, useParams } from 'react-router-dom'
+import { Link, Navigate, useParams } from '../lib/routerCompat.jsx'
 import { PageHero } from '../components/PageHero'
 import { ContentSkeleton } from '../components/ContentSkeleton'
 import { JobApplicationForm } from '../components/JobApplicationForm'

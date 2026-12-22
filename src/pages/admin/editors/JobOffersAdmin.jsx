@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link } from '../../../lib/routerCompat.jsx'
 import { ImagePickerField } from '../../../components/admin/ImagePickerField'
 import { PdfFilePickerField } from '../../../components/admin/PdfFilePickerField'
 import { RichTextTextarea } from '../../../components/admin/RichTextTextarea'

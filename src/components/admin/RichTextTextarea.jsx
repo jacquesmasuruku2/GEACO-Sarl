@@ -1,9 +1,10 @@
-import { useEffect, useId, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { EditorContent, useEditor } from '@tiptap/react'
 import StarterKit from '@tiptap/starter-kit'
 import { marked } from 'marked'
 import { RichTextContent } from '../RichTextContent'
 import { sanitizeRichTextHtml } from '../../lib/richTextHtml'
+import { useUniqueId } from '../../hooks/useUniqueId'
 
 function toEditorHtml(value) {
   const source = String(value ?? '')
@@ -37,7 +38,7 @@ export function RichTextTextarea({
   storageKey = '',
   hint = 'Mise en forme : titres, gras, italique, listes, citations et liens.',
 }) {
-  const generatedId = useId()
+  const generatedId = useUniqueId()
   const editorId = id || generatedId
   const emittedValue = useRef(null)
   const restoredDraftKey = useRef('')

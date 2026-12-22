@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Link, useNavigate, useSearchParams } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from '../lib/routerCompat.jsx'
 import { useI18n } from '../i18n/useI18n'
 import { isFormationRegistrationOpen } from '../lib/formationStatus'
 import { supabase, isSupabaseConfigured } from '../lib/supabase'

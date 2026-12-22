@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { Link, useNavigate, useSearchParams } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from '../lib/routerCompat.jsx'
 import { ContentSkeleton } from '../components/ContentSkeleton'
 import { MemberSupportChat } from '../components/MemberSupportChat'
 import { PageHero } from '../components/PageHero'

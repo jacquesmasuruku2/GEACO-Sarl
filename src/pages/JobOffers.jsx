@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link } from '../lib/routerCompat.jsx'
 import { ContentSkeleton } from '../components/ContentSkeleton'
 import { OffersCategoryNavigation } from '../components/OffersCategoryNavigation'
 import { PageHero } from '../components/PageHero'

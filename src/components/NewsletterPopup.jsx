@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { Link, useLocation } from '../lib/routerCompat.jsx'
 import { useI18n } from '../i18n/useI18n'
 
 const DISMISSAL_KEY = 'geaco-newsletter-popup-dismissed'

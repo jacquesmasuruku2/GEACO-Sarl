@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate } from '../lib/routerCompat.jsx'
 import { supabase } from '../lib/supabase'
 
 /** Inactivité admin au premier plan : 8 min, hors périodes en arrière-plan. */

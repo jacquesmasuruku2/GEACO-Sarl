@@ -1,3 +1,6 @@
+import autoprefixer from 'autoprefixer'
+import customProperties from 'postcss-custom-properties'
+
 function splitSelectorList(selector) {
   const selectors = []
   let start = 0
@@ -52,6 +55,12 @@ function legacyCssFallbacks() {
         .join(', ')
     },
     Declaration(declaration) {
+      if (declaration.prop === 'display' && declaration.value === 'grid') {
+        declaration.cloneBefore({ value: 'block' })
+      }
+      if (declaration.prop === 'display' && declaration.value === 'inline-grid') {
+        declaration.cloneBefore({ value: 'inline-block' })
+      }
       if (!/\b(?:clamp|min|max)\(/.test(declaration.value)) return
 
       const originalValue = declaration.value
@@ -127,5 +136,12 @@ function legacyCssFallbacks() {
 }
 
 export default {
-  plugins: [legacyCssFallbacks()],
+  plugins: [
+    customProperties({ preserve: true }),
+    legacyCssFallbacks(),
+    autoprefixer({
+      grid: false,
+      overrideBrowserslist: ['ie 11', 'chrome 45', 'firefox 40', 'safari 9'],
+    }),
+  ],
 }

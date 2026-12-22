@@ -14,28 +14,44 @@
     <meta name="theme-color" content="#0a1628" />
     <script>
       try {
-        const savedTheme = localStorage.getItem('geaco-theme');
-        const theme = savedTheme === 'light' || savedTheme === 'dark'
-          ? savedTheme
-          : 'light';
-        document.documentElement.dataset.theme = theme;
-      } catch {
-        document.documentElement.dataset.theme = 'light';
+        new Event('geaco-test');
+      } catch (eventError) {
+        var NativeEvent = window.Event;
+        window.Event = function (type, options) {
+          options = options || {};
+          var event = document.createEvent('Event');
+          event.initEvent(type, Boolean(options.bubbles), Boolean(options.cancelable));
+          return event;
+        };
+        if (NativeEvent && NativeEvent.prototype) {
+          window.Event.prototype = NativeEvent.prototype;
+        }
       }
     </script>
     <script>
-      const localeMatch = window.location.pathname.match(/^\/(fr|en)(?:\/|$)/);
+      try {
+        var savedTheme = localStorage.getItem('geaco-theme');
+        var theme = savedTheme === 'light' || savedTheme === 'dark'
+          ? savedTheme
+          : 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (error) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    </script>
+    <script>
+      var localeMatch = window.location.pathname.match(/^\/(fr|en)(?:\/|$)/);
       if (localeMatch) {
         document.documentElement.lang = localeMatch[1];
       } else {
-        let locale = 'fr';
+        var locale = 'fr';
         try {
           locale = localStorage.getItem('geaco-locale') === 'en' ? 'en' : 'fr';
-        } catch {
+        } catch (error) {
           locale = 'fr';
         }
-        const path = window.location.pathname === '/' ? '' : window.location.pathname;
-        window.location.replace(`/${locale}${path}${window.location.search}${window.location.hash}`);
+        var path = window.location.pathname === '/' ? '' : window.location.pathname;
+        window.location.replace('/' + locale + path + window.location.search + window.location.hash);
       }
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
