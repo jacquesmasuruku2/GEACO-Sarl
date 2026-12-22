@@ -44,9 +44,13 @@ Appliquer `supabase/migrations/030_member_services.sql` après les migrations `0
 
 Les Edge Functions utilisent des secrets côté serveur uniquement. Dans le projet Supabase, configurer `GEMINI_API_KEY`, `BREVO_API_KEY`, `BREVO_SENDER_EMAIL`, `SITE_URL` (URL publique exacte du site) et `NEWSLETTER_TOKEN_SECRET` (valeur aléatoire longue, générée indépendamment). `SUPABASE_URL`, `SUPABASE_ANON_KEY` et `SUPABASE_SERVICE_ROLE_KEY` sont les variables fournies par Supabase; ne jamais exposer la clé `service_role` dans Vite.
 
+`BREVO_API_KEY` doit être une clé API v3 active de Brevo (et non un identifiant ou mot de passe SMTP), et `BREVO_SENDER_EMAIL` doit être une adresse expéditeur vérifiée dans Brevo. Une réponse Brevo 401 indique généralement que la clé est invalide, révoquée ou mal copiée : remplacez-la dans les secrets Supabase, sans la mettre dans le code ou dans le dépôt.
+
 Déployer `geaco-chatbot`, `newsletter-subscription` et `newsletter-campaign` avec le CLI Supabase. Le fichier `supabase/config.toml` laisse les deux routes publiques sans JWT pour permettre les questions du visiteur et les liens de confirmation/désinscription; la campagne exige un JWT et vérifie aussi le rôle admin. La clé Brevo doit autoriser l’envoi depuis l’adresse configurée comme expéditeur. Le chatbot reçoit le répertoire des pages officielles et des contenus publiés, puis fournit des références sous forme de liens cliquables.
 
 L’inscription à la newsletter est activée dès que le formulaire est envoyé avec le consentement coché ; aucun lien de validation par e-mail n’est nécessaire. Les liens de confirmation déjà envoyés restent utilisables pour les anciens abonnements en attente.
+
+Depuis le panneau Newsletter, une campagne peut réunir plusieurs projets, articles de blog, offres d’emploi et formations publiés dans un seul e-mail. Les contenus sont présentés séparément avec leur catégorie, résumé, lien et image de couverture lorsqu’elle est disponible ; leur ordre peut être ajusté avant l’envoi. L’objet est proposé automatiquement, peut être personnalisé et est visible dans l’aperçu téléphone/ordinateur. Sans personnalisation, il est adapté à la langue du destinataire ; un objet personnalisé est envoyé tel quel à tous les abonnés.
 
 Pour les tests avec un Supabase local, `supabase/config.toml` désactive explicitement la confirmation (`auth.email.enable_confirmations = false`). Sur le projet Supabase hébergé, ce fichier ne change pas les réglages à distance : désactiver **Confirm email** dans **Authentication → Sign In / Providers → Email**. Dans les deux cas, une inscription réussie ouvre directement une session et les adresses e-mail ne sont pas vérifiées.
 

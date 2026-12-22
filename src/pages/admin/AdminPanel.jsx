@@ -258,7 +258,7 @@ export function AdminPanel() {
       {
         id: 'newsletter',
         label: 'Newsletter',
-        description: 'Envoyer une offre publiée aux abonnés confirmés.',
+        description: 'Composer une newsletter avec plusieurs contenus publiés.',
         render: NewsletterAdmin,
       },
       { id: 'personnel', label: 'Équipe', description: 'Fiches équipe, rôles et réseaux.', render: PersonnelAdmin },
