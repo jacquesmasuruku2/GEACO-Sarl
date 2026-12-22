@@ -6,7 +6,6 @@ import {
   isAllowedOrigin,
   jsonResponse,
   preflightResponse,
-  sendBrevoEmail,
   sha256,
   siteHtml,
 } from '../_shared/http.ts'
@@ -22,29 +21,84 @@ function getServiceClient() {
   return createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } })
 }
 
-async function confirmSubscription(token: string) {
+function confirmationPrompt(locale: string, token: string) {
+  const title = localized(locale, 'Confirmer votre inscription', 'Confirm your subscription')
+  const message = localized(
+    locale,
+    'Cliquez sur le bouton ci-dessous pour confirmer votre adresse et recevoir les actualités de GEACO.',
+    'Click the button below to confirm your email address and receive GEACO updates.',
+  )
+  const button = localized(locale, 'Confirmer mon inscription', 'Confirm my subscription')
+
+  return htmlResponse(`<!doctype html>
+<html lang="${locale}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>${escapeHtml(title)} — GEACO SARL</title>
+  </head>
+  <body style="margin:0;background:#f3f5f7;color:#182536;font:16px/1.6 Arial,sans-serif">
+    <main style="max-width:38rem;margin:10vh auto;padding:2rem;background:#fff;border:1px solid #d5dce4;border-radius:12px">
+      <strong style="color:#c28400">GEACO SARL</strong>
+      <h1>${escapeHtml(title)}</h1>
+      <p>${escapeHtml(message)}</p>
+      <form method="post">
+        <input type="hidden" name="action" value="confirm">
+        <input type="hidden" name="token" value="${escapeHtml(token)}">
+        <button type="submit" style="border:0;border-radius:6px;padding:.8rem 1.2rem;background:#c28400;color:#fff;font:inherit;font-weight:700;cursor:pointer">${escapeHtml(button)}</button>
+      </form>
+    </main>
+  </body>
+</html>`)
+}
+
+async function confirmSubscription(token: string, confirm = false) {
+  if (!/^[a-f\d]{64}$/i.test(token)) {
+    return htmlResponse(siteHtml('Lien de confirmation invalide', 'Ce lien est invalide ou a expiré.'), 400)
+  }
+
   const tokenHash = await sha256(token)
   const supabase = getServiceClient()
   const { data: subscriber, error } = await supabase
     .from('site_newsletter_subscribers')
-    .select('id,locale')
+    .select('id,locale,confirmed_at')
     .eq('confirmation_token_hash', tokenHash)
-    .is('confirmed_at', null)
     .maybeSingle()
-  if (error || !subscriber) {
-    return htmlResponse(siteHtml('GEACO SARL', 'Ce lien est invalide ou a déjà été utilisé.'), 400)
+  if (error) {
+    console.error('Newsletter confirmation lookup failed:', error.code ?? 'unknown')
+    return htmlResponse(siteHtml('GEACO SARL', 'La confirmation est temporairement indisponible. Réessayez plus tard.'), 503)
+  }
+  if (!subscriber) {
+    return htmlResponse(siteHtml('Lien de confirmation invalide', 'Ce lien est invalide ou a expiré.'), 400)
+  }
+
+  if (subscriber.confirmed_at) {
+    return htmlResponse(
+      siteHtml(
+        localized(subscriber.locale, 'Inscription déjà confirmée', 'Subscription already confirmed'),
+        localized(
+          subscriber.locale,
+          'Votre adresse est déjà confirmée. Vous recevrez les actualités GEACO et pourrez vous désinscrire à tout moment.',
+          'Your email address is already confirmed. You will receive GEACO updates and can unsubscribe at any time.',
+        ),
+      ),
+    )
+  }
+
+  if (!confirm) {
+    return confirmationPrompt(subscriber.locale, token)
   }
 
   const { error: updateError } = await supabase
     .from('site_newsletter_subscribers')
     .update({
       confirmed_at: new Date().toISOString(),
-      confirmation_token_hash: null,
       unsubscribed_at: null,
     })
     .eq('id', subscriber.id)
+    .is('confirmed_at', null)
   if (updateError) {
-    console.error('Newsletter confirmation could not be saved.')
+    console.error('Newsletter confirmation could not be saved:', updateError.code ?? 'unknown')
     return htmlResponse(siteHtml('GEACO SARL', 'La confirmation a échoué. Réessayez plus tard.'), 503)
   }
 
@@ -101,22 +155,42 @@ async function unsubscribe(request: Request, id: string, token: string) {
 }
 
 Deno.serve(async (request) => {
-  if (!isAllowedOrigin(request)) return jsonResponse(request, { error: 'Request origin is not allowed.' }, 403)
+  const requestUrl = new URL(request.url)
+  const contentType = request.headers.get('content-type') || ''
+  const isSameOriginConfirmationPost =
+    request.method === 'POST'
+    && contentType.startsWith('application/x-www-form-urlencoded')
+    && request.headers.get('origin') === requestUrl.origin
+  if (!isAllowedOrigin(request) && !isSameOriginConfirmationPost) {
+    return jsonResponse(request, { error: 'Request origin is not allowed.' }, 403)
+  }
   if (request.method === 'OPTIONS') return preflightResponse(request)
 
-  const url = new URL(request.url)
-  const action = url.searchParams.get('action')
+  const action = requestUrl.searchParams.get('action')
   if (request.method === 'GET' && action === 'confirm') {
-    return confirmSubscription(url.searchParams.get('token') || '')
+    return confirmSubscription(requestUrl.searchParams.get('token') || '')
   }
   if (request.method === 'GET' && action === 'unsubscribe') {
     return unsubscribe(
       request,
-      url.searchParams.get('id') || '',
-      url.searchParams.get('token') || '',
+      requestUrl.searchParams.get('id') || '',
+      requestUrl.searchParams.get('token') || '',
     )
   }
   if (request.method !== 'POST') return jsonResponse(request, { error: 'Method not allowed.' }, 405)
+
+  if (contentType.startsWith('application/x-www-form-urlencoded')) {
+    let form: FormData
+    try {
+      form = await request.formData()
+    } catch {
+      return jsonResponse(request, { error: 'Invalid request.' }, 400)
+    }
+    if (form.get('action') === 'confirm') {
+      return confirmSubscription(String(form.get('token') || ''), true)
+    }
+    return jsonResponse(request, { error: 'Invalid request.' }, 400)
+  }
 
   let payload: { email?: unknown; locale?: unknown; consent?: unknown }
   try {
@@ -135,16 +209,6 @@ Deno.serve(async (request) => {
     return jsonResponse(request, { error: 'Enter a valid email address and consent to subscribe.' }, 400)
   }
 
-  const siteUrl = (Deno.env.get('SITE_URL') ?? '').replace(/\/+$/, '')
-  const missingEmailSettings: string[] = []
-  if (!siteUrl) missingEmailSettings.push('SITE_URL')
-  if (!Deno.env.get('BREVO_API_KEY')) missingEmailSettings.push('BREVO_API_KEY')
-  if (!Deno.env.get('BREVO_SENDER_EMAIL')) missingEmailSettings.push('BREVO_SENDER_EMAIL')
-  if (missingEmailSettings.length > 0) {
-    console.error(`Newsletter email settings are missing: ${missingEmailSettings.join(', ')}`)
-    return jsonResponse(request, { error: 'Newsletter email settings are missing.' }, 503)
-  }
-
   const supabase = getServiceClient()
   const { data: existing, error: lookupError } = await supabase
     .from('site_newsletter_subscribers')
@@ -156,19 +220,21 @@ Deno.serve(async (request) => {
     return jsonResponse(request, { error: 'Subscription is temporarily unavailable.' }, 503)
   }
   if (existing?.confirmed_at && !existing.unsubscribed_at) {
-    return jsonResponse(request, { message: 'If confirmation is needed, an email will be sent.' })
+    return jsonResponse(request, {
+      message: 'Subscription already confirmed.',
+      already_confirmed: true,
+    })
   }
 
-  const tokenBytes = crypto.getRandomValues(new Uint8Array(32))
-  const token = [...tokenBytes].map((byte) => byte.toString(16).padStart(2, '0')).join('')
+  const consentedAt = new Date().toISOString()
   const { error: upsertError } = await supabase
     .from('site_newsletter_subscribers')
     .upsert({
       email,
       locale,
-      consented_at: new Date().toISOString(),
-      confirmed_at: null,
-      confirmation_token_hash: await sha256(token),
+      consented_at: consentedAt,
+      confirmed_at: consentedAt,
+      confirmation_token_hash: null,
       unsubscribed_at: null,
     }, { onConflict: 'email' })
   if (upsertError) {
@@ -176,25 +242,5 @@ Deno.serve(async (request) => {
     return jsonResponse(request, { error: 'Subscription is temporarily unavailable.' }, 503)
   }
 
-  const confirmationUrl = `${Deno.env.get('SUPABASE_URL')}/functions/v1/newsletter-subscription?action=confirm&token=${encodeURIComponent(token)}`
-  const confirmationLink = `<a href="${escapeHtml(confirmationUrl)}">${localized(locale, 'Confirmer mon inscription', 'Confirm my subscription')}</a>`
-  const lead = localized(
-    locale,
-    'Confirmez votre adresse pour recevoir les actualités de GEACO SARL.',
-    'Confirm your email address to receive GEACO SARL updates.',
-  )
-  try {
-    await sendBrevoEmail({
-      to: [{ email }],
-      subject: localized(locale, 'Confirmez votre inscription à la newsletter GEACO', 'Confirm your GEACO newsletter subscription'),
-      htmlContent: `<p>${escapeHtml(lead)}</p><p>${confirmationLink}</p>`,
-      textContent: `${lead}\n${confirmationUrl}`,
-    })
-  } catch (emailError) {
-    const reason = emailError instanceof Error ? emailError.message : 'Unknown email delivery error.'
-    console.error(`Newsletter confirmation email could not be sent: ${reason}`)
-    return jsonResponse(request, { error: 'Confirmation email could not be sent. Please try again later.' }, 503)
-  }
-
-  return jsonResponse(request, { message: 'If confirmation is needed, an email will be sent.' })
+  return jsonResponse(request, { message: 'Subscription confirmed.' })
 })

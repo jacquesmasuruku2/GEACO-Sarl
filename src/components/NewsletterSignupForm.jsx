@@ -21,11 +21,11 @@ export function NewsletterSignupForm({ idPrefix = 'newsletter-signup' }) {
 
     setBusy(true)
     try {
-      const { error: invokeError } = await supabase.functions.invoke('newsletter-subscription', {
+      const { data, error: invokeError } = await supabase.functions.invoke('newsletter-subscription', {
         body: { email: email.trim(), locale, consent },
       })
       if (invokeError) throw invokeError
-      setResult(t('newsletter.success'))
+      setResult(t(data?.already_confirmed ? 'newsletter.alreadyConfirmed' : 'newsletter.success'))
       setEmail('')
       setConsent(false)
     } catch (submitError) {
@@ -34,9 +34,7 @@ export function NewsletterSignupForm({ idPrefix = 'newsletter-signup' }) {
         try {
           const payload = await response.clone().json()
           const messageKey = {
-            'Newsletter email settings are missing.': 'newsletter.configError',
             'Subscription is temporarily unavailable.': 'newsletter.storageError',
-            'Confirmation email could not be sent. Please try again later.': 'newsletter.deliveryError',
           }[payload?.error]
           setError(messageKey ? t(messageKey) : t('newsletter.error'))
         } catch {

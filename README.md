@@ -46,6 +46,8 @@ Les Edge Functions utilisent des secrets côté serveur uniquement. Dans le proj
 
 Déployer `geaco-chatbot`, `newsletter-subscription` et `newsletter-campaign` avec le CLI Supabase. Le fichier `supabase/config.toml` laisse les deux routes publiques sans JWT pour permettre les questions du visiteur et les liens de confirmation/désinscription; la campagne exige un JWT et vérifie aussi le rôle admin. La clé Brevo doit autoriser l’envoi depuis l’adresse configurée comme expéditeur. Le chatbot reçoit le répertoire des pages officielles et des contenus publiés, puis fournit des références sous forme de liens cliquables.
 
+L’inscription à la newsletter est activée dès que le formulaire est envoyé avec le consentement coché ; aucun lien de validation par e-mail n’est nécessaire. Les liens de confirmation déjà envoyés restent utilisables pour les anciens abonnements en attente.
+
 Pour les tests avec un Supabase local, `supabase/config.toml` désactive explicitement la confirmation (`auth.email.enable_confirmations = false`). Sur le projet Supabase hébergé, ce fichier ne change pas les réglages à distance : désactiver **Confirm email** dans **Authentication → Sign In / Providers → Email**. Dans les deux cas, une inscription réussie ouvre directement une session et les adresses e-mail ne sont pas vérifiées.
 
 Pour un test entièrement local, démarrer Supabase avec le CLI et Docker (`supabase start`), récupérer l’URL API et la clé anon locales avec `supabase status`, puis les utiliser comme `VITE_SUPABASE_URL` et `VITE_SUPABASE_ANON_KEY` dans `.env` avant de redémarrer Vite. Si l’application pointe encore vers l’URL hébergée, le réglage local ne s’applique pas.
