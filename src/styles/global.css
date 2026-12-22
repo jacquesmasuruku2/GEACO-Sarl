@@ -15755,6 +15755,77 @@ a.personnel-profile__more {
   border-color: var(--admin-accent, #d7a400);
 }
 
+.newsletter-admin__add {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  max-width: 44rem;
+  margin: 1.2rem 0;
+  padding: 1rem;
+  border: 1px solid var(--admin-line, #e2e8f0);
+  border-radius: var(--admin-radius, 12px);
+  background: var(--admin-panel-2, #f7f9fc);
+}
+
+.newsletter-admin__add h3 {
+  margin: 0;
+  color: var(--admin-ink, #182538);
+  font-size: 1rem;
+}
+
+.newsletter-admin__add-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(9rem, 0.45fr);
+  gap: 0.75rem;
+}
+
+.newsletter-admin__add-fields > label {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.35rem;
+  color: var(--admin-ink, #182538);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.newsletter-admin__add input[type='email'],
+.newsletter-admin__add select {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 2.65rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--admin-line, #e2e8f0);
+  border-radius: var(--admin-radius-sm, 8px);
+  background: var(--admin-panel, #fff);
+  color: var(--admin-ink, #182538);
+  font: inherit;
+}
+
+.newsletter-admin__add input[type='email']:focus-visible,
+.newsletter-admin__add select:focus-visible {
+  outline: 3px solid rgba(215, 164, 0, 0.2);
+  border-color: var(--admin-accent, #d7a400);
+}
+
+.newsletter-admin__consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  color: var(--admin-ink, #182538);
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+
+.newsletter-admin__consent input {
+  flex: 0 0 auto;
+  margin: 0.2rem 0 0;
+}
+
+.newsletter-admin__add > .btn {
+  align-self: flex-start;
+}
+
 .newsletter-admin__table-wrap {
   overflow-x: auto;
   border: 1px solid var(--admin-line, #e2e8f0);
@@ -15763,7 +15834,7 @@ a.personnel-profile__more {
 
 .newsletter-admin__table {
   width: 100%;
-  min-width: 32rem;
+  min-width: 38rem;
   border-collapse: collapse;
   color: var(--admin-ink, #182538);
   font-size: 0.88rem;
@@ -15819,6 +15890,14 @@ a.personnel-profile__more {
 @media (max-width: 560px) {
   .newsletter-admin__search {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .newsletter-admin__add-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .newsletter-admin__add > .btn {
+    align-self: stretch;
   }
 
   .newsletter-admin__search label {

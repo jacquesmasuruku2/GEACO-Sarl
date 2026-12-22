@@ -9,6 +9,30 @@ function formatConfirmedDate(value) {
   return new Intl.DateTimeFormat('fr-FR', { dateStyle: 'medium' }).format(date)
 }
 
+async function invokeSubscriberAction(body) {
+  const { data, error } = await supabase.functions.invoke('newsletter-admin-subscribers', { body })
+  if (!error) return data
+
+  let serverMessage = ''
+  if (error.context && typeof error.context.clone === 'function') {
+    try {
+      const payload = await error.context.clone().json()
+      serverMessage = typeof payload?.error === 'string' ? payload.error : ''
+    } catch {
+      serverMessage = ''
+    }
+  }
+
+  const messages = {
+    'Subscriber already exists.': 'Cette adresse e-mail est déjà inscrite.',
+    'Subscriber could not be added.': 'Impossible d’ajouter cette adresse pour le moment.',
+    'Subscriber could not be deleted.': 'Impossible de supprimer cet abonné pour le moment.',
+    'Subscriber was not found.': 'Cet abonné n’existe plus dans la liste.',
+    'Not authorized.': 'Votre session administrateur a expiré. Reconnectez-vous.',
+  }
+  throw new Error(messages[serverMessage] || 'La demande n’a pas pu être effectuée. Réessayez.')
+}
+
 export function NewsletterAdmin() {
   const [offers, setOffers] = useState([])
   const [selectedId, setSelectedId] = useState('')
@@ -24,6 +48,13 @@ export function NewsletterAdmin() {
   const [subscriberRefresh, setSubscriberRefresh] = useState(0)
   const [subscriberLoading, setSubscriberLoading] = useState(true)
   const [subscriberError, setSubscriberError] = useState('')
+  const [subscriberActionError, setSubscriberActionError] = useState('')
+  const [subscriberActionSuccess, setSubscriberActionSuccess] = useState('')
+  const [subscriberActionSaving, setSubscriberActionSaving] = useState(false)
+  const [deletingSubscriberId, setDeletingSubscriberId] = useState('')
+  const [newSubscriberEmail, setNewSubscriberEmail] = useState('')
+  const [newSubscriberLocale, setNewSubscriberLocale] = useState('fr')
+  const [newSubscriberConsent, setNewSubscriberConsent] = useState(false)
 
   const subscriberPageCount = Math.max(1, Math.ceil(subscriberTotal / SUBSCRIBERS_PAGE_SIZE))
 
@@ -74,16 +105,11 @@ export function NewsletterAdmin() {
       setSubscriberLoading(true)
       setSubscriberError('')
       try {
-        const { data, error: invokeError } = await supabase.functions.invoke(
-          'newsletter-admin-subscribers',
-          {
-            body: {
-              page: String(subscriberPage),
-              search: subscriberSearch,
-            },
-          },
-        )
-        if (invokeError) throw invokeError
+        const data = await invokeSubscriberAction({
+          action: 'list',
+          page: String(subscriberPage),
+          search: subscriberSearch,
+        })
         if (
           !data ||
           !Array.isArray(data.subscribers) ||
@@ -114,6 +140,66 @@ export function NewsletterAdmin() {
     setSubscriberPage(1)
     setSubscriberSearch(subscriberSearchInput.trim())
     setSubscriberRefresh((current) => current + 1)
+  }
+
+  async function addSubscriber(event) {
+    event.preventDefault()
+    if (!supabase || !newSubscriberConsent) return
+
+    setSubscriberActionSaving(true)
+    setSubscriberActionError('')
+    setSubscriberActionSuccess('')
+    try {
+      const data = await invokeSubscriberAction({
+        action: 'add',
+        email: newSubscriberEmail.trim(),
+        locale: newSubscriberLocale,
+        consent: newSubscriberConsent,
+      })
+      if (!data?.subscriber?.id) throw new Error('La réponse du service est invalide.')
+
+      setSubscriberActionSuccess(`${data.subscriber.email} a été ajouté à la liste.`)
+      setNewSubscriberEmail('')
+      setNewSubscriberLocale('fr')
+      setNewSubscriberConsent(false)
+      setSubscriberSearchInput('')
+      setSubscriberSearch('')
+      setSubscriberPage(1)
+      setSubscriberRefresh((current) => current + 1)
+    } catch (actionError) {
+      setSubscriberActionError(
+        actionError instanceof Error ? actionError.message : 'Impossible d’ajouter cet abonné.',
+      )
+    } finally {
+      setSubscriberActionSaving(false)
+    }
+  }
+
+  async function deleteSubscriber(subscriber) {
+    if (!supabase || !window.confirm(`Supprimer définitivement ${subscriber.email} de la liste ?`)) return
+
+    setSubscriberActionSaving(true)
+    setDeletingSubscriberId(subscriber.id)
+    setSubscriberActionError('')
+    setSubscriberActionSuccess('')
+    try {
+      const data = await invokeSubscriberAction({ action: 'delete', id: subscriber.id })
+      if (data?.deleted !== true) throw new Error('La suppression n’a pas été confirmée.')
+
+      setSubscriberActionSuccess(`${subscriber.email} a été supprimé de la liste.`)
+      if (subscribers.length === 1 && subscriberPage > 1) {
+        setSubscriberPage((page) => page - 1)
+      } else {
+        setSubscriberRefresh((current) => current + 1)
+      }
+    } catch (actionError) {
+      setSubscriberActionError(
+        actionError instanceof Error ? actionError.message : 'Impossible de supprimer cet abonné.',
+      )
+    } finally {
+      setSubscriberActionSaving(false)
+      setDeletingSubscriberId('')
+    }
   }
 
   async function sendCampaign(event) {
@@ -180,6 +266,52 @@ export function NewsletterAdmin() {
           </button>
         </div>
       </form>
+      <form className="newsletter-admin__add" onSubmit={addSubscriber}>
+        <h3>Inscrire une adresse e-mail</h3>
+        <div className="newsletter-admin__add-fields">
+          <label htmlFor="newsletter-new-subscriber-email">
+            <span>Adresse e-mail</span>
+            <input
+              id="newsletter-new-subscriber-email"
+              type="email"
+              autoComplete="email"
+              value={newSubscriberEmail}
+              onChange={(event) => setNewSubscriberEmail(event.target.value)}
+              maxLength={254}
+              required
+            />
+          </label>
+          <label htmlFor="newsletter-new-subscriber-locale">
+            <span>Langue des newsletters</span>
+            <select
+              id="newsletter-new-subscriber-locale"
+              value={newSubscriberLocale}
+              onChange={(event) => setNewSubscriberLocale(event.target.value)}
+            >
+              <option value="fr">Français</option>
+              <option value="en">English</option>
+            </select>
+          </label>
+        </div>
+        <label className="newsletter-admin__consent">
+          <input
+            type="checkbox"
+            checked={newSubscriberConsent}
+            onChange={(event) => setNewSubscriberConsent(event.target.checked)}
+            required
+          />
+          <span>Je confirme que cette personne a donné son accord pour recevoir les actualités de GEACO.</span>
+        </label>
+        <button type="submit" className="btn btn--primary" disabled={subscriberActionSaving}>
+          {subscriberActionSaving ? 'Enregistrement…' : 'Inscrire l’adresse'}
+        </button>
+      </form>
+      {subscriberActionError ? (
+        <p className="admin-error admin-feedback" role="alert">{subscriberActionError}</p>
+      ) : null}
+      {subscriberActionSuccess ? (
+        <p className="admin-success admin-feedback" role="status">{subscriberActionSuccess}</p>
+      ) : null}
       {subscriberError ? (
         <p className="admin-error admin-feedback" role="alert">
           {subscriberError}
@@ -200,6 +332,7 @@ export function NewsletterAdmin() {
                   <th scope="col">Adresse e-mail</th>
                   <th scope="col">Langue</th>
                   <th scope="col">Confirmation</th>
+                  <th scope="col">Action</th>
                 </tr>
               </thead>
               <tbody>
@@ -208,6 +341,16 @@ export function NewsletterAdmin() {
                     <td>{subscriber.email}</td>
                     <td>{subscriber.locale === 'en' ? 'EN' : 'FR'}</td>
                     <td>{formatConfirmedDate(subscriber.confirmed_at)}</td>
+                    <td>
+                      <button
+                        type="button"
+                        className="btn btn--outline"
+                        onClick={() => deleteSubscriber(subscriber)}
+                        disabled={subscriberActionSaving}
+                      >
+                        {deletingSubscriberId === subscriber.id ? 'Suppression…' : 'Supprimer'}
+                      </button>
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -243,7 +386,7 @@ export function NewsletterAdmin() {
         <h2>Envoyer une offre aux abonnés</h2>
       </div>
       <p className="admin-muted">
-        Seules les personnes ayant confirmé leur inscription recevront l’e-mail. Le message inclut un lien de désinscription.
+        Seules les personnes ayant donné leur accord recevront l’e-mail. Le message inclut un lien de désinscription.
       </p>
       {error ? <p className="admin-error admin-feedback" role="alert">{error}</p> : null}
       {result ? <p className="admin-success admin-feedback" role="status">{result}</p> : null}

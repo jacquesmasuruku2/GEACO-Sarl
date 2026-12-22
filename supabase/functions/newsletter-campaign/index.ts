@@ -46,7 +46,7 @@ async function sendToSubscriber(subscriber: { id: string; email: string; locale:
       ${summary ? `<p>${escapeHtml(summary)}</p>` : ''}
       <p><a href="${escapeHtml(offerUrl)}" style="display:inline-block;padding:12px 18px;background:#ffc516;color:#182536;text-decoration:none;border-radius:8px;font-weight:700">${escapeHtml(readLabel)}</a></p>
       <hr style="border:0;border-top:1px solid #d5dce4;margin:28px 0">
-      <p style="font-size:13px;color:#586779">${escapeHtml(localized(subscriber.locale, 'Vous recevez ce message après avoir confirmé votre inscription aux actualités GEACO.', 'You are receiving this message because you confirmed your subscription to GEACO updates.'))}</p>
+      <p style="font-size:13px;color:#586779">${escapeHtml(localized(subscriber.locale, 'Vous recevez ce message après vous être inscrit avec votre accord aux actualités GEACO.', 'You are receiving this message because you signed up and agreed to receive GEACO updates.'))}</p>
       <p style="font-size:13px"><a href="${escapeHtml(unsubscribeUrl)}">${escapeHtml(unsubscribeLabel)}</a></p>
     </main>`
   await sendBrevoEmail({
