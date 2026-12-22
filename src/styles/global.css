@@ -3158,6 +3158,21 @@ html.site-header-topbar-hidden .site-topbar {
   color: #a21738;
 }
 
+.admin-invitation-link {
+  display: block;
+  width: 100%;
+  max-width: 52rem;
+  margin: 0.35rem 0 0.75rem;
+  padding: 0.65rem;
+  border: 1px solid var(--admin-line, #e2e8f0);
+  border-radius: var(--admin-radius-sm, 8px);
+  background: #f8fafc;
+  color: var(--admin-ink, #2c2c2c);
+  font: inherit;
+  font-size: 0.82rem;
+  overflow-wrap: anywhere;
+}
+
 .admin-form {
   display: flex;
   flex-direction: column;

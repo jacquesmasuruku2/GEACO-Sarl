@@ -39,10 +39,11 @@ function GformQuestion({
 }
 
 /**
- * Formulaire public partageable pour candidature carte / fiche équipe.
- * @param {{ redirectTo?: string, variant?: 'simple' | 'gform' }} props
+ * Formulaire sur invitation pour candidature carte / fiche équipe.
+ * @param {{ accessToken?: string, redirectTo?: string, variant?: 'simple' | 'gform' }} props
  */
 export function PersonnelApplicationForm({
+  accessToken = '',
   redirectTo = '/candidature-carte?merci=1',
   variant = 'gform',
 }) {
@@ -68,6 +69,15 @@ export function PersonnelApplicationForm({
   const [bloodGroup, setBloodGroup] = useState('')
   const [notes, setNotes] = useState('')
 
+  async function hashAccessToken(token) {
+    if (!window.crypto?.subtle) {
+      throw new Error('Ce navigateur ne permet pas de sécuriser le téléversement.')
+    }
+    const bytes = new TextEncoder().encode(token)
+    const digest = await window.crypto.subtle.digest('SHA-256', bytes)
+    return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0')).join('')
+  }
+
   if (!isSupabaseConfigured || !supabase) {
     return (
       <div className="gform-card">
@@ -84,9 +94,11 @@ export function PersonnelApplicationForm({
     setError('')
     const ext = file.name.includes('.') ? file.name.split('.').pop() : 'jpg'
     const fileName = sanitizeName(file.name.replace(/\.[^/.]+$/, '')) || `photo-${Date.now()}`
-    const path = `applications/${Date.now()}-${fileName}.${ext}`
+    let path
     let uploadErr
     try {
+      const uploadKey = await hashAccessToken(accessToken)
+      path = `applications/${uploadKey}/${Date.now()}-${fileName}.${ext}`
       ;({ error: uploadErr } = await supabase.storage.from('site-media').upload(path, file, {
         cacheControl: '3600',
         upsert: false,
@@ -129,23 +141,25 @@ export function PersonnelApplicationForm({
     setBusy(true)
     let insErr
     try {
-      ;({ error: insErr } = await supabase.from('site_personnel_applications').insert({
-        locale: locale === 'en' ? 'en' : 'fr',
-        status: 'pending',
-        last_name: ln,
-        post_name: trimOrNull(postName),
-        first_name: fn,
-        sex: trimOrNull(sex),
-        birth_place: trimOrNull(birthPlace),
-        birth_date: birthDate || null,
-        role: roleVal,
-        department: trimOrNull(department),
-        address: trimOrNull(address),
-        email: mail,
-        phone: trimOrNull(phone),
-        photo_url: trimOrNull(photoUrl),
-        blood_group: trimOrNull(bloodGroup),
-        notes: trimOrNull(notes),
+      ;({ error: insErr } = await supabase.rpc('submit_site_personnel_application', {
+        p_token: accessToken,
+        p_application: {
+          locale: locale === 'en' ? 'en' : 'fr',
+          last_name: ln,
+          post_name: trimOrNull(postName),
+          first_name: fn,
+          sex: trimOrNull(sex),
+          birth_place: trimOrNull(birthPlace),
+          birth_date: birthDate || null,
+          role: roleVal,
+          department: trimOrNull(department),
+          address: trimOrNull(address),
+          email: mail,
+          phone: trimOrNull(phone),
+          photo_url: trimOrNull(photoUrl),
+          blood_group: trimOrNull(bloodGroup),
+          notes: trimOrNull(notes),
+        },
       }))
     } catch (submitError) {
       setBusy(false)
@@ -156,7 +170,9 @@ export function PersonnelApplicationForm({
     if (insErr) {
       const errorDetails = String(insErr.message ?? '')
       const needsUpdate =
-        errorDetails.includes('site_personnel_applications') || errorDetails.includes('blood_group')
+        errorDetails.includes('site_personnel_applications') ||
+        errorDetails.includes('submit_site_personnel_application') ||
+        errorDetails.includes('blood_group')
       setError(
         needsUpdate
           ? t('cardApplication.migrationHint')

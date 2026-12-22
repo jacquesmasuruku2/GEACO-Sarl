@@ -15,6 +15,7 @@ import { JobOffersAdmin } from './editors/JobOffersAdmin'
 import { JobApplicationsAdmin } from './editors/JobApplicationsAdmin'
 import { SupportInboxAdmin } from './editors/SupportInboxAdmin'
 import { NewsletterAdmin } from './editors/NewsletterAdmin'
+import { CardApplicationSettingsAdmin } from './editors/CardApplicationSettingsAdmin'
 import {
   ContactMessagesAdmin,
   QuoteMessagesAdmin,
@@ -41,6 +42,7 @@ const ADMIN_MODULE_PATHS = {
   cards: 'cartes',
   gallery: 'galerie',
   services: 'services',
+  settings: 'parametres',
 }
 const ADMIN_MODULE_IDS_BY_PATH = Object.fromEntries(
   Object.entries(ADMIN_MODULE_PATHS).map(([id, path]) => [path, id]),
@@ -51,6 +53,13 @@ function PanelIcon({ name }) {
     return (
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M4 4h7v7H4zM13 4h7v5h-7zM13 11h7v9h-7zM4 13h7v7H4z" />
+      </svg>
+    )
+  }
+  if (name === 'settings') {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Zm0-5v2m0 13v2m9-8h-2m-14 0H3m15.36-6.36-1.42 1.42M7.06 16.94l-1.42 1.42m12.72 0-1.42-1.42M7.06 7.06 5.64 5.64" />
       </svg>
     )
   }
@@ -220,9 +229,16 @@ export function AdminPanel() {
       {
         id: 'cardApps',
         label: 'Candidatures cartes',
-        description: 'Demandes reçues via /candidature-carte — à approuver avant publication.',
+        description: 'Demandes reçues via le lien d’invitation — à approuver avant publication.',
         render: PersonnelApplicationsAdmin,
         group: 'inbox',
+      },
+      {
+        id: 'settings',
+        label: 'Paramètres',
+        description: 'Gérer le lien sécurisé de candidature aux cartes de membre.',
+        render: CardApplicationSettingsAdmin,
+        group: 'settings',
       },
       { id: 'projects', label: 'Projets', description: 'Fiches projets type blog : image, date, description.', render: ProjectsAdmin },
       { id: 'partners', label: 'Partenaires', description: 'Cartes partenaires et publication.', render: PartnersAdmin },
@@ -257,8 +273,12 @@ export function AdminPanel() {
     ],
     [],
   )
-  const contentModules = useMemo(() => modules.filter((m) => m.group !== 'inbox'), [modules])
+  const contentModules = useMemo(
+    () => modules.filter((m) => m.group !== 'inbox' && m.group !== 'settings'),
+    [modules],
+  )
   const inboxModules = useMemo(() => modules.filter((m) => m.group === 'inbox'), [modules])
+  const settingsModules = useMemo(() => modules.filter((m) => m.group === 'settings'), [modules])
   const activeModuleId = moduleSlug ? ADMIN_MODULE_IDS_BY_PATH[moduleSlug] : 'dashboard'
   const [dashboardUpdatedAt, setDashboardUpdatedAt] = useState(null)
   const [navOpen, setNavOpen] = useState(false)
@@ -678,6 +698,21 @@ export function AdminPanel() {
               <span>{module.label}</span>
             </button>
           ))}
+
+          <p className="admin-app__nav-label">Configuration</p>
+          {settingsModules.map((module) => (
+            <button
+              key={module.id}
+              type="button"
+              className={activeModuleId === module.id ? 'is-active' : ''}
+              onClick={() => selectModule(module.id)}
+            >
+              <span className="admin-app__nav-icon" aria-hidden="true">
+                <PanelIcon name={module.id} />
+              </span>
+              <span>{module.label}</span>
+            </button>
+          ))}
         </nav>
 
         <div className="admin-app__sidebar-foot">
@@ -711,7 +746,9 @@ export function AdminPanel() {
               <span />
             </button>
             <div>
-              <p className="admin-app__eyebrow">{isDashboard ? 'Vue d’ensemble' : 'Publication'}</p>
+              <p className="admin-app__eyebrow">
+                {isDashboard ? 'Vue d’ensemble' : activeModule?.group === 'settings' ? 'Configuration' : 'Publication'}
+              </p>
               <h1>{isDashboard ? 'Tableau de bord' : activeModule?.label}</h1>
             </div>
           </div>

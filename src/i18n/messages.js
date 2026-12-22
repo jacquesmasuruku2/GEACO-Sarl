@@ -948,6 +948,10 @@ export const messages = {
       metaTitle: 'Candidature carte de service — GEACO SARL',
       metaDesc:
         'Formulaire externe pour transmettre rapidement vos informations en vue d’une carte de service GEACO.',
+      invitationChecking: 'Vérification du lien d’invitation…',
+      invitationRequiredTitle: 'Accès sur invitation',
+      invitationRequiredBody: 'Ce formulaire est accessible uniquement avec un lien transmis par GEACO.',
+      invitationError: 'Impossible de vérifier ce lien pour le moment. Réessayez plus tard.',
       title: 'Candidature carte',
       lead:
         'Remplissez ce formulaire pour transmettre vos informations à l’équipe GEACO, qui vous contactera pour la suite.',
@@ -2203,6 +2207,10 @@ export const messages = {
     cardApplication: {
       metaTitle: 'Service card application — GEACO SARL',
       metaDesc: 'External form to quickly submit your details for a GEACO service card.',
+      invitationChecking: 'Checking your invitation link…',
+      invitationRequiredTitle: 'Invitation required',
+      invitationRequiredBody: 'This form is only available through an invitation link sent by GEACO.',
+      invitationError: 'The invitation could not be verified right now. Please try again later.',
       title: 'Card application',
       lead:
         'Complete this form to share your details with the GEACO team, who will contact you about the next steps.',

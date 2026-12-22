@@ -1,17 +1,55 @@
+import { useEffect, useState } from 'react'
 import { useSearchParams, Link } from 'react-router-dom'
 import { useI18n } from '../i18n/useI18n'
 import { Seo } from '../components/Seo'
 import { ContactThanksBanner } from '../components/ContactThanksBanner'
 import { PersonnelApplicationForm } from '../components/PersonnelApplicationForm'
 import { LanguageToggle } from '../components/LanguageToggle'
+import { supabase, isSupabaseConfigured } from '../lib/supabase'
 
 /**
- * Page partageable type Google Form pour candidature carte de service.
+ * Page de candidature carte accessible par lien d’invitation.
  */
 export function CardApplication() {
   const { t } = useI18n()
   const [params] = useSearchParams()
+  const token = params.get('access')?.trim() ?? ''
   const merci = params.get('merci') === '1'
+  const [accessStatus, setAccessStatus] = useState('checking')
+
+  useEffect(() => {
+    if (merci) {
+      setAccessStatus('valid')
+      return undefined
+    }
+    if (!token) {
+      setAccessStatus('missing')
+      return undefined
+    }
+    if (!isSupabaseConfigured || !supabase) {
+      setAccessStatus('error')
+      return undefined
+    }
+
+    let active = true
+    setAccessStatus('checking')
+    async function verifyInvitation() {
+      try {
+        const { data, error } = await supabase.rpc('is_personnel_application_link_valid', {
+          p_token: token,
+        })
+        if (!active) return
+        setAccessStatus(error ? 'error' : data === true ? 'valid' : 'invalid')
+      } catch {
+        if (active) setAccessStatus('error')
+      }
+    }
+    verifyInvitation()
+
+    return () => {
+      active = false
+    }
+  }, [merci, token])
 
   return (
     <>
@@ -19,6 +57,7 @@ export function CardApplication() {
         title={t('cardApplication.metaTitle')}
         description={t('cardApplication.metaDesc')}
         path="/candidature-carte"
+        noindex
       />
 
       <div className="gform-page">
@@ -48,8 +87,25 @@ export function CardApplication() {
                 <Link to="/">{t('cardApplication.backHome')}</Link>
               </p>
             </div>
+          ) : accessStatus === 'checking' ? (
+            <div className="gform-card" role="status">
+              <p>{t('cardApplication.invitationChecking')}</p>
+            </div>
+          ) : accessStatus === 'valid' ? (
+            <PersonnelApplicationForm
+              variant="gform"
+              accessToken={token}
+              redirectTo={`/candidature-carte?${new URLSearchParams({ access: token, merci: '1' })}`}
+            />
           ) : (
-            <PersonnelApplicationForm variant="gform" />
+            <div className="gform-card" role="alert">
+              <h2 className="gform-card__title">{t('cardApplication.invitationRequiredTitle')}</h2>
+              <p className="gform-card__desc">
+                {accessStatus === 'error'
+                  ? t('cardApplication.invitationError')
+                  : t('cardApplication.invitationRequiredBody')}
+              </p>
+            </div>
           )}
 
           <footer className="gform-page__footer">

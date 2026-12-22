@@ -896,9 +896,9 @@ export function PersonnelApplicationsAdmin() {
       ) : null}
 
       <p className="admin-muted">
-        Formulaire public : <code>/candidature-carte</code>. Import/export XLS (Nom, Post-nom, Prénom,
-        Sexe, dates, photo URL, fonction, département, téléphone, groupe sanguin). La colonne photo
-        attend une URL http(s), pas une image embarquée.
+        Le lien d’invitation est géré dans les paramètres du panneau admin. Import/export XLS (Nom,
+        Post-nom, Prénom, Sexe, dates, photo URL, fonction, département, téléphone, groupe sanguin).
+        La colonne photo attend une URL http(s), pas une image embarquée.
       </p>
 
       <div className="admin-compact-list">
