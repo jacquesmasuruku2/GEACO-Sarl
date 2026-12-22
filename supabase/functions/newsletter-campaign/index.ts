@@ -40,6 +40,21 @@ function localized(locale: string, fr: string, en: string) {
   return locale === 'en' ? en : fr
 }
 
+const newsletterSocialLinks = [
+  {
+    label: 'Facebook',
+    url: 'https://www.facebook.com/profile.php?id=61569226162513',
+    background: '#1877f2',
+    iconPath: 'M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 1.043.028 1.68.062V8.254h-1.147c-2.862 0-3.639 1.45-3.639 4.69V12.04h4.647l-.619 3.667h-4.028v7.98H9.101z',
+  },
+  {
+    label: 'LinkedIn',
+    url: 'https://www.linkedin.com/company/groupe-d%E2%80%99%C3%A9tudes-agronomiques-et-de-construction',
+    background: '#0a66c2',
+    iconPath: 'M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z',
+  },
+]
+
 const campaignContentConfig = {
   blog: { table: 'site_blog_posts', columns: 'id,slug,locale,title,excerpt,body,hero_image_url,published', path: '/blog/' },
   project: { table: 'site_projects', columns: 'id,slug,title,tag,description,image_url,published', path: '/projets/' },
@@ -56,10 +71,11 @@ const campaignContentConfig = {
 } as const
 
 type CampaignContentType = keyof typeof campaignContentConfig
-type RequestedContent = { type: CampaignContentType; id: string }
+type RequestedContent = { type: CampaignContentType; id: string; displayTitle?: string }
 type NewsletterContent = {
   type: CampaignContentType
   title: string
+  displayTitle?: string
   summary: string
   url: string
   imageUrl: string
@@ -85,8 +101,12 @@ function contentTypeLabel(type: CampaignContentType, locale: string) {
 
 function renderContentBlock(content: NewsletterContent, locale: string) {
   const readLabel = localized(locale, 'Lire la suite', 'Read more')
+  const displayTitle = content.displayTitle || content.title
+  const categoryColors = content.type === 'job'
+    ? { background: '#fff0ef', color: '#a94e4a' }
+    : { background: '#eaf3f8', color: '#155f84' }
   const image = content.imageUrl
-    ? `<tr><td style="padding:0"><a href="${escapeHtml(content.url)}"><img src="${escapeHtml(content.imageUrl)}" alt="${escapeHtml(content.title)}" width="560" style="display:block;width:100%;max-width:560px;height:auto;border:0"></a></td></tr>`
+    ? `<tr><td style="padding:0"><a href="${escapeHtml(content.url)}"><img src="${escapeHtml(content.imageUrl)}" alt="${escapeHtml(displayTitle)}" width="560" style="display:block;width:100%;max-width:560px;height:auto;border:0"></a></td></tr>`
     : ''
   const summary = content.summary
     ? `<tr><td style="padding:10px 20px 2px;font:15px/1.6 Arial,sans-serif;color:#465363">${escapeHtml(content.summary)}</td></tr>`
@@ -95,12 +115,12 @@ function renderContentBlock(content: NewsletterContent, locale: string) {
     <tr><td style="padding:0 0 18px">
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #dfe4ea;border-radius:8px;background:#fff">
         ${image}
-        <tr><td style="padding:17px 20px 0;font:700 11px/1.4 Arial,sans-serif;letter-spacing:1px;color:#a97700">${escapeHtml(contentTypeLabel(content.type, locale))}</td></tr>
-        <tr><td style="padding:5px 20px 0;font:700 21px/1.3 Arial,sans-serif;color:#182536">${escapeHtml(content.title)}</td></tr>
+        <tr><td style="padding:17px 20px 0"><span style="display:inline-block;padding:4px 8px;border-radius:4px;background:${categoryColors.background};font:700 11px/1.4 Arial,sans-serif;letter-spacing:1px;color:${categoryColors.color}">${escapeHtml(contentTypeLabel(content.type, locale))}</span></td></tr>
+        <tr><td style="padding:7px 20px 0;font:700 21px/1.3 Arial,sans-serif;color:#183b56">${escapeHtml(displayTitle)}</td></tr>
         ${summary}
         <tr><td style="padding:16px 20px 20px">
           <table role="presentation" cellpadding="0" cellspacing="0"><tr><td bgcolor="#ffc516" style="border-radius:4px">
-            <a href="${escapeHtml(content.url)}" style="display:inline-block;padding:11px 16px;font:700 14px/1.2 Arial,sans-serif;color:#182536;text-decoration:none">${escapeHtml(readLabel)}</a>
+            <a href="${escapeHtml(content.url)}" style="display:inline-block;padding:11px 16px;font:700 14px/1.2 Arial,sans-serif;color:#183b56;text-decoration:none">${escapeHtml(readLabel)}</a>
           </td></tr></table>
         </td></tr>
       </table>
@@ -133,6 +153,12 @@ async function sendToSubscriber(
   const unsubscribeToken = await hmac(`${subscriber.id}:${subscriber.email}`, tokenSecret)
   const unsubscribeUrl = `${Deno.env.get('SUPABASE_URL')}/functions/v1/newsletter-subscription?action=unsubscribe&id=${encodeURIComponent(subscriber.id)}&token=${unsubscribeToken}`
   const unsubscribeLabel = localized(subscriber.locale, 'Se désinscrire', 'Unsubscribe')
+  const systemNotice = localized(
+    subscriber.locale,
+    'Ce message a été envoyé automatiquement par le système GEACO. Merci de ne pas y répondre.',
+    'This message was sent automatically by the GEACO system. Please do not reply to this email.',
+  )
+  const socialFollowLabel = localized(subscriber.locale, 'Suivez-nous sur', 'Follow us on')
   const emailTitle = localized(subscriber.locale, 'Les actualités GEACO', 'GEACO updates')
   const emailIntro = contents.length === 1
     ? localized(subscriber.locale, 'Découvrez cette actualité GEACO :', 'Discover this GEACO update:')
@@ -151,24 +177,31 @@ async function sendToSubscriber(
   const subject = customSubject || defaultSubject.slice(0, 200)
   const contentBlocks = contents.map((content) => renderContentBlock(content, subscriber.locale)).join('')
   const textBlocks = contents.map((content) => (
-    `${contentTypeLabel(content.type, subscriber.locale)}\n${content.title}\n${content.summary}\n${content.url}`
+    `${contentTypeLabel(content.type, subscriber.locale)}\n${content.displayTitle || content.title}\n${content.summary}\n${content.url}`
   )).join('\n\n')
+  const socialLinksHtml = newsletterSocialLinks
+    .map((link) => `<a href="${escapeHtml(link.url)}" aria-label="${escapeHtml(link.label)}" title="${escapeHtml(link.label)}" style="display:inline-block;width:34px;height:34px;margin-right:8px;border-radius:50%;background:${link.background};text-align:center;line-height:34px;text-decoration:none"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" style="display:inline-block;vertical-align:middle"><path fill="#fff" d="${link.iconPath}"/></svg></a>`)
+  const socialLinksText = newsletterSocialLinks
+    .map((link) => `${link.label}: ${link.url}`)
+    .join('\n')
   const htmlContent = `
     <!doctype html>
     <html lang="${subscriber.locale === 'en' ? 'en' : 'fr'}">
-      <body style="margin:0;padding:0;background:#f2f4f7;color:#182536;font-family:Arial,sans-serif">
-        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#f2f4f7">
+      <body style="margin:0;padding:0;background:#eff5f9;color:#183b56;font-family:Arial,sans-serif">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#eff5f9">
           <tr><td align="center" style="padding:24px 12px">
             <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px">
               <tr><td style="padding:8px 8px 20px">
-                <p style="margin:0 0 8px;font:700 13px/1.4 Arial,sans-serif;letter-spacing:1px;color:#a97700">GEACO SARL</p>
-                <h1 style="margin:0 0 8px;font:700 27px/1.25 Arial,sans-serif;color:#182536">${escapeHtml(emailTitle)}</h1>
+                <p style="margin:0 0 6px;font:700 13px/1.4 Arial,sans-serif;letter-spacing:1px;color:#a97700">GEACO SARL</p>
+                <table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 12px"><tr><td width="38" height="3" bgcolor="#d97872" style="font-size:0;line-height:0">&nbsp;</td></tr></table>
+                <h1 style="margin:0 0 8px;font:700 27px/1.25 Arial,sans-serif;color:#183b56">${escapeHtml(emailTitle)}</h1>
                 <p style="margin:0;font:15px/1.6 Arial,sans-serif;color:#586779">${escapeHtml(emailIntro)}</p>
               </td></tr>
               ${contentBlocks}
-              <tr><td style="padding:12px 8px 8px;border-top:1px solid #d5dce4">
-                <p style="margin:12px 0;font:13px/1.6 Arial,sans-serif;color:#586779">${escapeHtml(localized(subscriber.locale, 'Vous recevez ce message après vous être inscrit avec votre accord aux actualités GEACO.', 'You are receiving this message because you signed up and agreed to receive GEACO updates.'))}</p>
-                <p style="margin:12px 0;font:13px/1.6 Arial,sans-serif"><a href="${escapeHtml(unsubscribeUrl)}" style="color:#1261a0">${escapeHtml(unsubscribeLabel)}</a></p>
+              <tr><td bgcolor="#111820" style="padding:16px 14px;background:#111820;color:#fff">
+                <p style="margin:0 0 10px;font:13px/1.6 Arial,sans-serif;color:#fff">${escapeHtml(systemNotice)}</p>
+                <p style="margin:0 0 10px;font:13px/1.6 Arial,sans-serif;color:#fff">${escapeHtml(socialFollowLabel)} : ${socialLinksHtml}</p>
+                <p style="margin:0;font:13px/1.6 Arial,sans-serif"><a href="${escapeHtml(unsubscribeUrl)}" style="color:#fff">${escapeHtml(unsubscribeLabel)}</a></p>
               </td></tr>
             </table>
           </td></tr>
@@ -179,7 +212,7 @@ async function sendToSubscriber(
     to: [{ email: subscriber.email }],
     subject,
     htmlContent,
-    textContent: `${emailTitle}\n\n${emailIntro}\n\n${textBlocks}\n\n${unsubscribeLabel}: ${unsubscribeUrl}`,
+    textContent: `${emailTitle}\n\n${emailIntro}\n\n${textBlocks}\n\n${systemNotice}\n\n${socialFollowLabel}:\n${socialLinksText}\n\n${unsubscribeLabel}: ${unsubscribeUrl}`,
   })
 }
 
@@ -219,14 +252,27 @@ Deno.serve(async (request) => {
       !isRecord(rawItem) ||
       !isCampaignContentType(rawItem.type) ||
       typeof rawItem.id !== 'string' ||
-      !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(rawItem.id)
+      !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(rawItem.id) ||
+      (
+        rawItem.displayTitle !== undefined &&
+        (
+          typeof rawItem.displayTitle !== 'string' ||
+          !rawItem.displayTitle.trim() ||
+          rawItem.displayTitle.trim().length > 200 ||
+          /[\r\n]/.test(rawItem.displayTitle)
+        )
+      )
     ) {
       return jsonResponse(request, { error: 'Select valid published items.' }, 400)
     }
     const key = `${rawItem.type}:${rawItem.id}`
     if (!seenItems.has(key)) {
       seenItems.add(key)
-      requestedItems.push({ type: rawItem.type, id: rawItem.id })
+      requestedItems.push({
+        type: rawItem.type,
+        id: rawItem.id,
+        ...(typeof rawItem.displayTitle === 'string' ? { displayTitle: rawItem.displayTitle.trim() } : {}),
+      })
     }
   }
 
@@ -275,6 +321,7 @@ Deno.serve(async (request) => {
     contents.push({
       type: requestedItem.type,
       title: String(item.title ?? ''),
+      ...(requestedItem.displayTitle ? { displayTitle: requestedItem.displayTitle } : {}),
       summary,
       url: `${siteUrl()}/${locale}${config.path}${encodeURIComponent(String(item.slug ?? ''))}`,
       imageUrl: publicImageUrl(imageField),

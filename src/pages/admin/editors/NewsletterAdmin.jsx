@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { supabase } from '../../../lib/supabase'
+import { SocialFollowBlock } from '../../../components/SocialFollowBlock'
 
 const SUBSCRIBERS_PAGE_SIZE = 50
 const NEWSLETTER_CONTENT_TYPES = [
@@ -17,6 +18,13 @@ const NEWSLETTER_PREVIEW_SOURCES = {
 
 function newsletterOfferKey(offer) {
   return `${offer.type}:${offer.id}`
+}
+
+function newsletterDisplayTitle(offer, titleOverrides) {
+  const key = newsletterOfferKey(offer)
+  return Object.prototype.hasOwnProperty.call(titleOverrides, key)
+    ? titleOverrides[key]
+    : offer.title
 }
 
 function newsletterDefaultSubject(offers) {
@@ -96,6 +104,7 @@ async function invokeSubscriberAction(body) {
 export function NewsletterAdmin() {
   const [offers, setOffers] = useState([])
   const [selectedOfferKeys, setSelectedOfferKeys] = useState([])
+  const [titleOverrides, setTitleOverrides] = useState({})
   const [offerSearch, setOfferSearch] = useState('')
   const [customSubject, setCustomSubject] = useState('')
   const [subjectCustomized, setSubjectCustomized] = useState(false)
@@ -356,7 +365,14 @@ export function NewsletterAdmin() {
     try {
       const { data, error: invokeError } = await supabase.functions.invoke('newsletter-campaign', {
         body: {
-          items: selectedOffers.map(({ type, id }) => ({ type, id })),
+          items: selectedOffers.map((offer) => {
+            const displayTitle = newsletterDisplayTitle(offer, titleOverrides).trim()
+            return {
+              type: offer.type,
+              id: offer.id,
+              ...(displayTitle !== offer.title ? { displayTitle } : {}),
+            }
+          }),
           ...(subjectCustomized ? { subject } : {}),
         },
       })
@@ -683,7 +699,7 @@ export function NewsletterAdmin() {
             </div>
             {!selectedOffers.length ? (
               <p className="admin-muted">
-                Vos contenus apparaîtront ici. L’e-mail affichera leur catégorie, leur titre, leur résumé et leur photo si elle existe.
+                Vos contenus apparaîtront ici. Vous pourrez adapter le titre affiché pour chacun ; l’e-mail gardera son lien vers le contenu d’origine.
               </p>
             ) : (
               <ol className="newsletter-admin__selected-list">
@@ -691,12 +707,43 @@ export function NewsletterAdmin() {
                   const key = newsletterOfferKey(offer)
                   const typeLabel = NEWSLETTER_CONTENT_TYPES.find((item) => item.type === offer.type)?.label
                   const image = newsletterOfferImage(offer)
+                  const hasTitleOverride = Object.prototype.hasOwnProperty.call(titleOverrides, key)
                   return (
                     <li key={key}>
                       {image ? <img src={image} alt="" loading="lazy" /> : null}
                       <div className="newsletter-admin__selected-copy">
                         <span>{typeLabel}</span>
-                        <strong>{offer.title}</strong>
+                        <label className="newsletter-admin__title-editor">
+                          <span>Titre affiché dans le message</span>
+                          <input
+                            type="text"
+                            value={newsletterDisplayTitle(offer, titleOverrides)}
+                            onChange={(event) => {
+                              setTitleOverrides((current) => ({ ...current, [key]: event.target.value }))
+                              setError('')
+                              setResult('')
+                            }}
+                            maxLength={200}
+                            required
+                            disabled={sending}
+                          />
+                        </label>
+                        {hasTitleOverride ? (
+                          <button
+                            type="button"
+                            className="newsletter-admin__title-reset"
+                            onClick={() => {
+                              setTitleOverrides((current) => {
+                                const next = { ...current }
+                                delete next[key]
+                                return next
+                              })
+                            }}
+                            disabled={sending}
+                          >
+                            Reprendre le titre d’origine
+                          </button>
+                        ) : null}
                       </div>
                       <div className="newsletter-admin__selected-actions">
                         <button
@@ -800,7 +847,8 @@ export function NewsletterAdmin() {
           <div className={`newsletter-admin__preview-stage newsletter-admin__preview-stage--${previewDevice}`}>
             <article className={`newsletter-admin__email newsletter-admin__email--${previewDevice}`}>
               <header className="newsletter-admin__email-header">
-                <span>GEACO SARL</span>
+                <span className="newsletter-admin__email-brand">GEACO SARL</span>
+                <span className="newsletter-admin__email-brand-accent" aria-hidden="true" />
                 <h4>Les actualités GEACO</h4>
                 <p>
                   {!selectedOffers.length
@@ -820,12 +868,15 @@ export function NewsletterAdmin() {
                     const key = newsletterOfferKey(offer)
                     const image = newsletterOfferImage(offer)
                     const summary = newsletterOfferSummary(offer, previewDetails[key])
+                    const displayTitle = newsletterDisplayTitle(offer, titleOverrides)
                     return (
                       <article className="newsletter-admin__email-item" key={key}>
                         {image ? <img src={image} alt="" loading="lazy" /> : null}
                         <div className="newsletter-admin__email-item-copy">
-                          <span>{newsletterEmailTypeLabel(offer.type)}</span>
-                          <h5>{offer.title}</h5>
+                          <span className={`newsletter-admin__email-type newsletter-admin__email-type--${offer.type}`}>
+                            {newsletterEmailTypeLabel(offer.type)}
+                          </span>
+                          <h5>{displayTitle}</h5>
                           {summary ? <p>{summary}</p> : null}
                           <span className="newsletter-admin__email-cta">Lire la suite</span>
                         </div>
@@ -835,8 +886,17 @@ export function NewsletterAdmin() {
                 </div>
               )}
               <footer className="newsletter-admin__email-footer">
-                Vous recevez ce message après vous être inscrit avec votre accord aux actualités GEACO.
-                <span>Se désinscrire</span>
+                <p>Ce message a été envoyé automatiquement par le système GEACO. Merci de ne pas y répondre.</p>
+                <div className="newsletter-admin__email-social">
+                  <p>Suivez-nous sur :</p>
+                  <SocialFollowBlock
+                    variant="iconsOnly"
+                    navLabel="Réseaux sociaux GEACO"
+                    facebookLabel="Suivre GEACO sur Facebook"
+                    linkedinLabel="Suivre GEACO sur LinkedIn"
+                  />
+                </div>
+                <span className="newsletter-admin__email-unsubscribe">Se désinscrire</span>
               </footer>
             </article>
           </div>

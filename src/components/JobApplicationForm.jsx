@@ -16,7 +16,7 @@ function trim(value) {
  * @param {{ offer: { id: string, slug: string, title: string } }} props
  */
 export function JobApplicationForm({ offer }) {
-  const { t } = useI18n()
+  const { t, locale } = useI18n()
   const { user, loading: sessionLoading } = useAuthSession()
   const [searchParams, setSearchParams] = useSearchParams()
   const requestedPage = Number(searchParams.get('page'))
@@ -30,6 +30,8 @@ export function JobApplicationForm({ offer }) {
   const [cv, setCv] = useState(null)
   const [letter, setLetter] = useState(null)
   const [consent, setConsent] = useState(false)
+  const [newsletterConsent, setNewsletterConsent] = useState(false)
+  const [newsletterStatus, setNewsletterStatus] = useState('')
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
   const [submitted, setSubmitted] = useState(false)
@@ -173,8 +175,24 @@ export function JobApplicationForm({ offer }) {
         return
       }
 
+      let nextNewsletterStatus = ''
+      if (newsletterConsent) {
+        try {
+          const { error: subscriptionError } = await supabase.functions.invoke('newsletter-subscription', {
+            body: { email: trim(email), locale, consent: true },
+          })
+          if (subscriptionError) throw subscriptionError
+          nextNewsletterStatus = 'success'
+        } catch (subscriptionError) {
+          console.error('Job applicant newsletter opt-in failed.', subscriptionError)
+          nextNewsletterStatus = 'error'
+        }
+      }
+
+      setNewsletterStatus(nextNewsletterStatus)
       setSubmitted(true)
       setConsent(false)
+      setNewsletterConsent(false)
     } catch (submitError) {
       await removeUploadedFiles(uploadedPaths)
       setError(publicDataErrorMessage(submitError, t, 'jobApplication.submitError'))
@@ -204,6 +222,8 @@ export function JobApplicationForm({ offer }) {
     return (
       <div className="job-application" role="status">
         <h2>{t('jobApplication.success')}</h2>
+        {newsletterStatus === 'success' ? <p>{t('newsletter.optInSuccess')}</p> : null}
+        {newsletterStatus === 'error' ? <p className="admin-error" role="alert">{t('newsletter.optInError')}</p> : null}
         <Link className="btn btn--outline" to="/compte?tab=applications">
           {t('account.applications')}
         </Link>
@@ -279,6 +299,14 @@ export function JobApplicationForm({ offer }) {
           <label className="job-application__consent">
             <input type="checkbox" checked={consent} onChange={(event) => setConsent(event.target.checked)} required />
             <span>{t('jobApplication.consent')}</span>
+          </label>
+          <label className="form-consent__check">
+            <input
+              type="checkbox"
+              checked={newsletterConsent}
+              onChange={(event) => setNewsletterConsent(event.target.checked)}
+            />
+            <span>{t('newsletter.applicationOptIn')}</span>
           </label>
         </div>
       ) : null}

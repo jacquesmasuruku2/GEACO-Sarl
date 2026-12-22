@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from '../lib/routerCompat.jsx'
 import { ContentSkeleton } from '../components/ContentSkeleton'
 import { MemberSupportChat } from '../components/MemberSupportChat'
+import { NewsletterSignupForm } from '../components/NewsletterSignupForm'
 import { PageHero } from '../components/PageHero'
 import { Seo } from '../components/Seo'
 import { useAuthSession } from '../hooks/useAuthSession'
@@ -599,36 +600,47 @@ export function Account() {
               {dataError ? <p className="admin-error" role="alert">{dataError}</p> : null}
 
               {!dataLoading && tab === 'profile' ? (
-                <form className="account-panel" onSubmit={saveProfile}>
-                  <h2>{t('account.profile')}</h2>
-                  <div className="account-panel__fields">
-                    <label>
-                      {t('account.fullName')}
-                      <input autoComplete="name" maxLength={200} required value={profile.fullName} onChange={(event) => setProfile({ ...profile, fullName: event.target.value })} />
-                    </label>
-                    <label>
-                      {t('account.phone')}
-                      <input type="tel" autoComplete="tel" maxLength={60} value={profile.phone} onChange={(event) => setProfile({ ...profile, phone: event.target.value })} />
-                    </label>
-                    <label>
-                      {t('account.city')}
-                      <input autoComplete="address-level2" maxLength={160} required value={profile.city} onChange={(event) => setProfile({ ...profile, city: event.target.value })} />
-                    </label>
-                    <label>
-                      {t('account.address')}
-                      <input autoComplete="street-address" maxLength={400} required value={profile.address} onChange={(event) => setProfile({ ...profile, address: event.target.value })} />
-                    </label>
-                    <label>
-                      {t('account.birthDate')}
-                      <input type="date" autoComplete="bday" value={profile.birthDate} onChange={(event) => setProfile({ ...profile, birthDate: event.target.value })} />
-                    </label>
-                  </div>
-                  {profileError ? <p className="admin-error" role="alert">{profileError}</p> : null}
-                  {profileNotice ? <p className="admin-success" role="status">{profileNotice}</p> : null}
-                  <button type="submit" className="btn btn--primary" disabled={busy}>
-                    {busy ? t('forms.formSending') : t('account.saveProfile')}
-                  </button>
-                </form>
+                <>
+                  <form className="account-panel" onSubmit={saveProfile}>
+                    <h2>{t('account.profile')}</h2>
+                    <div className="account-panel__fields">
+                      <label>
+                        {t('account.fullName')}
+                        <input autoComplete="name" maxLength={200} required value={profile.fullName} onChange={(event) => setProfile({ ...profile, fullName: event.target.value })} />
+                      </label>
+                      <label>
+                        {t('account.phone')}
+                        <input type="tel" autoComplete="tel" maxLength={60} value={profile.phone} onChange={(event) => setProfile({ ...profile, phone: event.target.value })} />
+                      </label>
+                      <label>
+                        {t('account.city')}
+                        <input autoComplete="address-level2" maxLength={160} required value={profile.city} onChange={(event) => setProfile({ ...profile, city: event.target.value })} />
+                      </label>
+                      <label>
+                        {t('account.address')}
+                        <input autoComplete="street-address" maxLength={400} required value={profile.address} onChange={(event) => setProfile({ ...profile, address: event.target.value })} />
+                      </label>
+                      <label>
+                        {t('account.birthDate')}
+                        <input type="date" autoComplete="bday" value={profile.birthDate} onChange={(event) => setProfile({ ...profile, birthDate: event.target.value })} />
+                      </label>
+                    </div>
+                    {profileError ? <p className="admin-error" role="alert">{profileError}</p> : null}
+                    {profileNotice ? <p className="admin-success" role="status">{profileNotice}</p> : null}
+                    <button type="submit" className="btn btn--primary" disabled={busy}>
+                      {busy ? t('forms.formSending') : t('account.saveProfile')}
+                    </button>
+                  </form>
+                  <section className="account-panel">
+                    <h2>{t('newsletter.title')}</h2>
+                    <p>{t('newsletter.lead')}</p>
+                    <NewsletterSignupForm
+                      key={user.id}
+                      idPrefix="account-newsletter"
+                      initialEmail={user.email || ''}
+                    />
+                  </section>
+                </>
               ) : null}
 
               {!dataLoading && tab === 'applications' ? (

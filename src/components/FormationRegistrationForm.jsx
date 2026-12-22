@@ -36,6 +36,7 @@ export function FormationRegistrationForm({
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [consent, setConsent] = useState(false)
+  const [newsletterConsent, setNewsletterConsent] = useState(false)
   const [gotcha, setGotcha] = useState('')
   const [formationId, setFormationId] = useState(preselectId || '')
   const [fullName, setFullName] = useState('')
@@ -112,12 +113,29 @@ export function FormationRegistrationForm({
       setError(publicDataErrorMessage(submitError, t, 'forms.formErrorSend'))
       return
     }
-    setBusy(false)
     if (insErr) {
+      setBusy(false)
       setError(publicDataErrorMessage(insErr, t, 'forms.formErrorSend'))
       return
     }
+
+    let newsletterStatus = ''
+    if (newsletterConsent) {
+      try {
+        const { error: subscriptionError } = await supabase.functions.invoke('newsletter-subscription', {
+          body: { email: mail, locale: locale === 'en' ? 'en' : 'fr', consent: true },
+        })
+        if (subscriptionError) throw subscriptionError
+        newsletterStatus = 'success'
+      } catch (subscriptionError) {
+        console.error('Training registrant newsletter opt-in failed.', subscriptionError)
+        newsletterStatus = 'error'
+      }
+    }
+
+    setBusy(false)
     setConsent(false)
+    setNewsletterConsent(false)
     setGotcha('')
     setFullName('')
     setEmail('')
@@ -125,7 +143,9 @@ export function FormationRegistrationForm({
     setOrganization('')
     setMotivation('')
     if (typeof onSuccess === 'function') onSuccess()
-    navigate(redirectTo, { replace: false })
+    const target = new URL(redirectTo, window.location.origin)
+    if (newsletterStatus) target.searchParams.set('newsletter', newsletterStatus)
+    navigate(`${target.pathname}${target.search}${target.hash}`, { replace: false })
   }
 
   return (
@@ -260,6 +280,15 @@ export function FormationRegistrationForm({
             required
           />
           <span>{t('forms.consentAccept')}</span>
+        </label>
+        <label className="form-consent__check" htmlFor="formation-newsletter-consent">
+          <input
+            id="formation-newsletter-consent"
+            type="checkbox"
+            checked={newsletterConsent}
+            onChange={(e) => setNewsletterConsent(e.target.checked)}
+          />
+          <span>{t('newsletter.applicationOptIn')}</span>
         </label>
       </div>
 

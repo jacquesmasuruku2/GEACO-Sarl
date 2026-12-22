@@ -15758,8 +15758,8 @@ a.personnel-profile__more {
 }
 
 .newsletter-admin__content-search input:focus-visible {
-  outline: 3px solid rgba(215, 164, 0, 0.2);
-  border-color: var(--admin-accent, #d7a400);
+  outline: 3px solid rgba(23, 107, 149, 0.18);
+  border-color: #176b95;
 }
 
 .newsletter-admin__content-group {
@@ -15806,6 +15806,7 @@ a.personnel-profile__more {
 .newsletter-admin__content-option input {
   flex: 0 0 auto;
   margin: 0;
+  accent-color: #176b95;
 }
 
 .newsletter-admin__content-option img,
@@ -15891,7 +15892,7 @@ a.personnel-profile__more {
 }
 
 .newsletter-admin__selected-copy > span {
-  color: var(--admin-accent-ink, #8b6500);
+  color: #155f84;
   font-size: 0.67rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -15902,6 +15903,51 @@ a.personnel-profile__more {
   font-size: 0.82rem;
   line-height: 1.35;
   overflow-wrap: anywhere;
+}
+
+.newsletter-admin__title-editor {
+  display: grid;
+  min-width: 0;
+  gap: 0.3rem;
+  margin-top: 0.2rem;
+}
+
+.newsletter-admin__title-editor > span {
+  color: var(--admin-muted, #586779);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.newsletter-admin__title-editor input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 2.25rem;
+  padding: 0.45rem 0.55rem;
+  border: 1px solid var(--admin-line, #d6e0e8);
+  border-radius: var(--admin-radius-sm, 8px);
+  background: var(--admin-panel, #fff);
+  color: var(--admin-ink, #182538);
+  font: inherit;
+  font-size: 0.82rem;
+}
+
+.newsletter-admin__title-editor input:focus-visible {
+  outline: 3px solid rgba(23, 107, 149, 0.18);
+  border-color: #176b95;
+}
+
+.newsletter-admin__title-reset {
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #176b95;
+  font: inherit;
+  font-size: 0.72rem;
+  text-align: left;
+  text-decoration: underline;
+  cursor: pointer;
 }
 
 .newsletter-admin__selected-actions {
@@ -15950,8 +15996,8 @@ a.personnel-profile__more {
 }
 
 .newsletter-admin__subject-field input:focus-visible {
-  outline: 3px solid rgba(215, 164, 0, 0.2);
-  border-color: var(--admin-accent, #d7a400);
+  outline: 3px solid rgba(23, 107, 149, 0.18);
+  border-color: #176b95;
 }
 
 .newsletter-admin__subject-field small {
@@ -15999,9 +16045,9 @@ a.personnel-profile__more {
 }
 
 .newsletter-admin__preview-controls .btn[aria-pressed='true'] {
-  border-color: var(--admin-accent, #d7a400);
-  background: var(--admin-accent, #ffc516);
-  color: #182536;
+  border-color: #176b95;
+  background: #176b95;
+  color: #fff;
 }
 
 .newsletter-admin__preview-subject {
@@ -16019,12 +16065,12 @@ a.personnel-profile__more {
 .newsletter-admin__preview-stage {
   display: flex;
   justify-content: center;
-  max-height: 48rem;
-  overflow: auto;
+  max-height: none;
+  overflow: visible;
   padding: 1rem;
-  border: 1px solid #d5dce4;
+  border: 1px solid #d6e5ee;
   border-radius: 10px;
-  background: #e8edf2;
+  background: #e9f2f7;
 }
 
 .newsletter-admin__email {
@@ -16033,8 +16079,8 @@ a.personnel-profile__more {
   max-width: 100%;
   align-self: flex-start;
   padding: 1.25rem;
-  background: #f2f4f7;
-  color: #182536;
+  background: #eff5f9;
+  color: #183b56;
   font-family: Arial, sans-serif;
 }
 
@@ -16050,16 +16096,25 @@ a.personnel-profile__more {
   padding: 0.5rem 0.5rem 1rem;
 }
 
-.newsletter-admin__email-header > span {
+.newsletter-admin__email-brand {
+  display: block;
   color: #a97700;
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.08em;
 }
 
+.newsletter-admin__email-brand-accent {
+  display: block;
+  width: 2.4rem;
+  height: 3px;
+  margin: 0.4rem 0 0.75rem;
+  background: #d97872;
+}
+
 .newsletter-admin__email-header h4 {
   margin: 0.45rem 0;
-  color: #182536;
+  color: #183b56;
   font-size: 1.65rem;
   line-height: 1.25;
 }
@@ -16078,7 +16133,7 @@ a.personnel-profile__more {
 
 .newsletter-admin__email-item {
   overflow: hidden;
-  border: 1px solid #dfe4ea;
+  border: 1px solid #d9e7ef;
   border-radius: 8px;
   background: #fff;
 }
@@ -16094,17 +16149,26 @@ a.personnel-profile__more {
   padding: 1rem 1.2rem 1.2rem;
 }
 
-.newsletter-admin__email-item-copy > span:first-child {
-  color: #a97700;
+.newsletter-admin__email-type {
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  background: #eaf3f8;
+  color: #155f84;
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
+.newsletter-admin__email-type--job {
+  background: #fff0ef;
+  color: #a94e4a;
+}
+
 .newsletter-admin__email-item-copy h5 {
   margin: 0.3rem 0 0.45rem;
-  color: #182536;
+  color: #183b56;
   font-size: 1.3rem;
   line-height: 1.3;
   overflow-wrap: anywhere;
@@ -16124,7 +16188,7 @@ a.personnel-profile__more {
   padding: 0.65rem 1rem;
   border-radius: 4px;
   background: #ffc516;
-  color: #182536;
+  color: #183b56;
   font-size: 0.85rem;
   font-weight: 700;
 }
@@ -16139,17 +16203,47 @@ a.personnel-profile__more {
 
 .newsletter-admin__email-footer {
   margin-top: 1rem;
-  padding: 0.9rem 0.5rem 0;
-  border-top: 1px solid #d5dce4;
-  color: #586779;
+  padding: 1rem;
+  background: #111820;
+  color: #fff;
   font-size: 0.78rem;
   line-height: 1.6;
 }
 
-.newsletter-admin__email-footer span {
+.newsletter-admin__email-footer p {
+  margin: 0 0 0.5rem;
+  color: #fff;
+}
+
+.newsletter-admin__email-social {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 0.5rem;
+}
+
+.newsletter-admin__email-social .social-follow__icons {
+  gap: 0.4rem;
+}
+
+.newsletter-admin__email-social .social-icon-btn {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  min-height: 32px;
+  border-radius: 50%;
+  box-shadow: none;
+}
+
+.newsletter-admin__email-social .social-icon-btn__svg {
+  width: 17px;
+  height: 17px;
+}
+
+.newsletter-admin__email-unsubscribe {
   display: block;
   margin-top: 0.5rem;
-  color: #1261a0;
+  color: #fff;
   text-decoration: underline;
 }
 

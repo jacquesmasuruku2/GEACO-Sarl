@@ -2,9 +2,9 @@ import { useState } from 'react'
 import { useI18n } from '../i18n/useI18n'
 import { supabase } from '../lib/supabase'
 
-export function NewsletterSignupForm({ idPrefix = 'newsletter-signup' }) {
+export function NewsletterSignupForm({ idPrefix = 'newsletter-signup', initialEmail = '' }) {
   const { t, locale } = useI18n()
-  const [email, setEmail] = useState('')
+  const [email, setEmail] = useState(initialEmail)
   const [consent, setConsent] = useState(false)
   const [busy, setBusy] = useState(false)
   const [result, setResult] = useState('')

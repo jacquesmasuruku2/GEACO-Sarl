@@ -23,6 +23,12 @@ export function FormationDetail() {
   const { t, locale } = useI18n()
   const [params] = useSearchParams()
   const merci = params.get('merci') === '1'
+  const newsletterStatus = params.get('newsletter')
+  const thanksBody = [
+    t('formations.thanksBody'),
+    newsletterStatus === 'success' ? t('newsletter.optInSuccess') : '',
+    newsletterStatus === 'error' ? t('newsletter.optInError') : '',
+  ].filter(Boolean).join(' ')
   const { row, loading, error } = useSiteFormation(slug || '', locale)
   const [registerOpen, setRegisterOpen] = useState(false)
   const registerTitleId = useUniqueId()
@@ -110,7 +116,7 @@ export function FormationDetail() {
             <div className="formations-page__thanks">
               <ContactThanksBanner
                 title={t('formations.thanksTitle')}
-                body={t('formations.thanksBody')}
+                body={thanksBody}
                 closing={t('formations.thanksClosing')}
                 brand={t('formations.thanksBrand')}
               />
